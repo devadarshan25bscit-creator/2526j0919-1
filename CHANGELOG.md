@@ -2,6 +2,26 @@
 
 ---
 
+## [029fc5e] - 2026-12-30 13:11:00 IST
+
+- **Progression**: `d0e68b5` --> `5a6b17f` --> `029fc5e`
+- **Old Commit Hash**: `d0e68b5`
+- **New Commit Hash**: `029fc5e`
+- **Timestamp (IST)**: `2026-12-30 13:11:00 IST`
+- **Commit Message**: `feat: add illustrative sample form field explanations across all guides`
+
+### Progression Summary
+Added `SampleFieldExplanation` and populated 24 plain-language field explanations (2 per guide across all 12 curated guides) using clearly fictional sample values.
+Built `GuideSampleFieldsSection` with a prominent illustrative-only disclaimer banner, **`Illustrative Example`** pill badges, mock **`SAMPLE ENTRY`** input boxes, and **`Avoid:`** common-mistake tips.
+Wired the section into `GuideDetailScreen` with clean `flutter analyze`, 30/30 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (48.7 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [d0e68b5] - 2026-12-30 13:05:00 IST
 
 - **Progression**: `b9d5c64` --> `4680ef8` --> `d0e68b5`
