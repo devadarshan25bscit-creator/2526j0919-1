@@ -2,6 +2,26 @@
 
 ---
 
+## [e92cc81] - 2026-12-30 12:52:00 IST
+
+- **Progression**: `4fad501` --> `37203b4` --> `e92cc81`
+- **Old Commit Hash**: `4fad501`
+- **New Commit Hash**: `e92cc81`
+- **Timestamp (IST)**: `2026-12-30 12:52:00 IST`
+- **Commit Message**: `feat: add detailed 7-section guide pages and interactive checklist`
+
+### Progression Summary
+Extended `FormGuide` with `OfficialLink`, `purpose`, `eligibility`, `feeSummary`, `deadlineInfo`, and `officialLinks`, and populated full details across all 12 curated guides.
+Built modular guide detail widgets (`guide_detail_sections.dart`) covering **Form purpose**, **Eligibility**, interactive **Required documents** checklist (`X/Y ready`), responsive **Fees & Deadlines** cards, **Official links** with copy-to-clipboard, and numbered **Application instructions**.
+Upgraded `GuideDetailScreen` with interactive checklist state and verified clean `flutter analyze`, 27/27 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (48.5 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [4fad501] - 2026-12-30 12:46:00 IST
 
 - **Progression**: `9f105ff` --> `1b6c8f7` --> `4fad501`
