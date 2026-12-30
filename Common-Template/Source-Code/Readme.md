@@ -61,7 +61,7 @@ lib/
     │       └── screens/          # FormlySearchScreen (multi-field search & empty states)
     ├── quiz/
     │   ├── domain/               # QuizTopic (4 topics) & 16 multiple-choice questions
-    │   └── presentation/         # QuizController & QuizScreen (hub, A–D MCQs, summary)
+    │   └── presentation/         # QuizController, QuizScreen & animated QuizResultsView
     ├── profile/
     │   └── presentation/screens/ # ProfileScreen (stats, theme, shortcuts, account)
     ├── reminders/

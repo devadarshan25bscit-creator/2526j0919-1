@@ -5,6 +5,7 @@ import 'package:formly/core/theme/formly_palette.dart';
 import 'package:formly/features/forms/presentation/widgets/summary_stat_tile.dart';
 import 'package:formly/features/quiz/domain/quiz_models.dart';
 import 'package:formly/features/quiz/presentation/controllers/quiz_controller.dart';
+import 'package:formly/features/quiz/presentation/widgets/quiz_results_view.dart';
 import 'package:formly/shared/widgets/app_button.dart';
 import 'package:formly/shared/widgets/app_card.dart';
 import 'package:formly/shared/widgets/app_icon_badge.dart';
@@ -40,7 +41,7 @@ class QuizScreen extends StatelessWidget {
           body: !quiz.inSession
               ? _QuizHubView(quiz: quiz)
               : (quiz.completed
-                    ? _QuizSummaryView(quiz: quiz)
+                    ? QuizResultsView(quiz: quiz)
                     : _QuizQuestionView(quiz: quiz)),
         );
       },
@@ -495,82 +496,6 @@ class _OptionTile extends StatelessWidget {
                 ],
               ],
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _QuizSummaryView extends StatelessWidget {
-  const _QuizSummaryView({required this.quiz});
-
-  final QuizController quiz;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final palette = FormlyPalette.of(context);
-    final total = quiz.questions.length;
-    final accuracy = quiz.accuracyPercent.round();
-    final headline = accuracy >= 80
-        ? 'Excellent work!'
-        : (accuracy >= 50 ? 'Solid progress!' : 'Good start — keep practicing!');
-
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
-        child: AppCard(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const AppIconBadge(
-                icon: Icons.emoji_events_rounded,
-                style: AppIconBadgeStyle.gradient,
-                size: 68,
-                iconSize: 32,
-                borderRadius: AppSpacing.radiusLg,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                headline,
-                style: textTheme.headlineSmall,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                'You scored ${quiz.score} out of $total in ${quiz.activeTopicLabel}',
-                style: textTheme.titleMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              StatusBadge(
-                label: '$accuracy% accuracy',
-                color: accuracy >= 50
-                    ? palette.success.foreground
-                    : palette.warning.foreground,
-                backgroundColor: accuracy >= 50
-                    ? palette.success.background
-                    : palette.warning.background,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              AppButton(
-                label: 'Retry Quiz',
-                icon: Icons.refresh_rounded,
-                expand: true,
-                onPressed: quiz.restart,
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              AppButton(
-                label: 'Choose Another Topic',
-                variant: AppButtonVariant.secondary,
-                expand: true,
-                onPressed: quiz.exitToHub,
-              ),
-            ],
           ),
         ),
       ),
