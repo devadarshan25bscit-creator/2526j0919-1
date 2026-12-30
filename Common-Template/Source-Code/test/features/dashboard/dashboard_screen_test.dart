@@ -95,8 +95,13 @@ void main() {
     await tester.tap(featuredTitle);
     await tester.pumpAndSettle();
 
-    expect(find.text('What to keep ready'), findsOneWidget);
-    expect(find.text('Key steps'), findsOneWidget);
+    expect(find.text('Form purpose'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Application instructions'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Application instructions'), findsOneWidget);
 
     // Navigate back and verify it now appears under Recently viewed guides
     await tester.pageBack();

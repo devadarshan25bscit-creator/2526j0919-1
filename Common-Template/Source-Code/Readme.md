@@ -41,8 +41,8 @@ lib/
     │   ├── domain/               # GuideCategory & FormGuide models
     │   └── presentation/
     │       ├── controllers/      # DashboardController (search, category, recents, saved)
-    │       ├── screens/          # DashboardScreen & GuideDetailScreen
-    │       └── widgets/          # GreetingBanner, QuickActions, CategoryChip, Featured/Recent cards
+    │       ├── screens/          # DashboardScreen & GuideDetailScreen (7 detailed sections)
+    │       └── widgets/          # GreetingBanner, QuickActions, CategoryChip, GuideDetailSections
     ├── navigation/
     │   └── presentation/
     │       ├── controllers/      # NavigationController (5 bottom tabs)

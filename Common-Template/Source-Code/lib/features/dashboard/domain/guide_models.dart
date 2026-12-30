@@ -2,6 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:formly/core/theme/app_colors.dart';
 import 'package:formly/core/theme/formly_palette.dart';
 
+/// Represents a verified official portal or reference link attached to a guide.
+class OfficialLink {
+  const OfficialLink({
+    required this.label,
+    required this.url,
+    this.note,
+  });
+
+  final String label;
+  final String url;
+  final String? note;
+}
+
 /// Core categories organizing Formly's step-by-step form guides.
 enum GuideCategory {
   government(
@@ -60,7 +73,7 @@ enum GuideCategory {
   }
 }
 
-/// Immutable model representing a Formly guide that helps users understand a form.
+/// Immutable model representing a comprehensive Formly guide.
 class FormGuide {
   const FormGuide({
     required this.id,
@@ -72,6 +85,11 @@ class FormGuide {
     required this.isFeatured,
     required this.checklist,
     required this.keySteps,
+    this.purpose = '',
+    this.eligibility = const [],
+    this.feeSummary = 'Fees vary by region and issuing office.',
+    this.deadlineInfo = 'Open year-round; check local processing times.',
+    this.officialLinks = const [],
     this.keywords = const [],
     this.popularityScore = 75,
     this.publishedDaysAgo = 7,
@@ -86,7 +104,12 @@ class FormGuide {
   final int readMinutes;
   final String difficulty;
   final bool isFeatured;
+  final String purpose;
+  final List<String> eligibility;
   final List<String> checklist;
+  final String feeSummary;
+  final String deadlineInfo;
+  final List<OfficialLink> officialLinks;
   final List<String> keySteps;
   final List<String> keywords;
   final int popularityScore;
@@ -105,7 +128,12 @@ class FormGuide {
       readMinutes: readMinutes,
       difficulty: difficulty,
       isFeatured: isFeatured,
+      purpose: purpose,
+      eligibility: eligibility,
       checklist: checklist,
+      feeSummary: feeSummary,
+      deadlineInfo: deadlineInfo,
+      officialLinks: officialLinks,
       keySteps: keySteps,
       keywords: keywords,
       popularityScore: popularityScore,
