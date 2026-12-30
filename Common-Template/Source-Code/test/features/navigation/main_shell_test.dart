@@ -14,7 +14,6 @@ void main() {
       final navBar = find.byType(NavigationBar);
       expect(navBar, findsOneWidget);
 
-      // Verify all 5 tab labels exist.
       for (final label in ['Home', 'Explore', 'Saved', 'Quiz', 'Profile']) {
         expect(
           find.descendant(of: navBar, matching: find.text(label)),
@@ -37,14 +36,24 @@ void main() {
       expect(find.text('Saved Guides'), findsOneWidget);
       expect(find.text('Passport Application Guide'), findsWidgets);
 
-      // Switch to Quiz tab and answer Question 1.
+      // Switch to Quiz tab -> hub -> launch Forms quiz and answer Q1.
       await tester.tap(
         find.descendant(of: navBar, matching: find.text('Quiz')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Question 1 of 4'), findsOneWidget);
+      expect(find.text('Form Quizzes'), findsOneWidget);
 
-      await tester.tap(find.text('Exactly as printed on your official ID'));
+      final formsCard = find.descendant(
+        of: find.byType(QuizScreen),
+        matching: find.text('Forms'),
+      );
+      await tester.ensureVisible(formsCard.first);
+      await tester.pumpAndSettle();
+      await tester.tap(formsCard.first);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Question 1 of 4'), findsOneWidget);
+      await tester.tap(find.text('The form is still being prepared'));
       await tester.pumpAndSettle();
       expect(find.text('Score: 1'), findsOneWidget);
 

@@ -60,8 +60,8 @@ lib/
     │       ├── controllers/      # FormlySearchController (instant search, suggestions, recents)
     │       └── screens/          # FormlySearchScreen (multi-field search & empty states)
     ├── quiz/
-    │   ├── domain/               # QuizQuestion & curated form knowledge quiz
-    │   └── presentation/         # QuizController & QuizScreen
+    │   ├── domain/               # QuizTopic (4 topics) & 16 multiple-choice questions
+    │   └── presentation/         # QuizController & QuizScreen (hub, A–D MCQs, summary)
     ├── profile/
     │   └── presentation/screens/ # ProfileScreen (stats, theme, shortcuts, account)
     ├── reminders/
