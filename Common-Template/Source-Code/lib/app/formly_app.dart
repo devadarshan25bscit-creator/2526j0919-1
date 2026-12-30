@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:formly/app/app_scope.dart';
+import 'package:formly/app/router/app_router.dart';
+import 'package:formly/core/constants/app_constants.dart';
+import 'package:formly/core/theme/app_theme.dart';
+import 'package:formly/features/forms/data/forms_repository.dart';
+import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
+import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
+
+/// Root widget wiring app-wide scope, theming, and navigation.
+class FormlyApp extends StatefulWidget {
+  const FormlyApp({
+    super.key,
+    this.formsRepository,
+  });
+
+  final FormsRepository? formsRepository;
+
+  @override
+  State<FormlyApp> createState() => _FormlyAppState();
+}
+
+class _FormlyAppState extends State<FormlyApp> {
+  late final FormsController _formsController;
+  late final ThemeController _themeController;
+
+  @override
+  void initState() {
+    super.initState();
+    _formsController = FormsController(
+      repository: widget.formsRepository ?? InMemoryFormsRepository(),
+    );
+    _themeController = ThemeController();
+  }
+
+  @override
+  void dispose() {
+    _formsController.dispose();
+    _themeController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppScope(
+      formsController: _formsController,
+      themeController: _themeController,
+      child: ListenableBuilder(
+        listenable: _themeController,
+        builder: (context, _) {
+          return MaterialApp(
+            title: AppConstants.appName,
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: _themeController.themeMode,
+            initialRoute: AppRouter.home,
+            onGenerateRoute: AppRouter.onGenerateRoute,
+          );
+        },
+      ),
+    );
+  }
+}

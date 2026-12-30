@@ -1,1 +1,56 @@
-Source-code
+# Formly
+
+A clean, modular Flutter application configured for Android (and Web) with Material 3 theming, reusable widgets, strict linting, and a scalable feature-first architecture.
+
+## Folder Structure
+
+```text
+lib/
+├── main.dart                     # Application entry point
+├── app/
+│   ├── formly_app.dart           # Root MaterialApp, theming, and route wiring
+│   ├── app_scope.dart            # InheritedWidget exposing app controllers
+│   └── router/
+│       └── app_router.dart       # Centralized named route definitions
+├── core/
+│   ├── constants/                # App metadata, breakpoints, spacing, radius & icon tokens
+│   ├── theme/                    # Accessible blue/white/indigo Material 3 themes,
+│   │                             # FormlyPalette extension, AppShadows & typography scale
+│   └── utils/                    # Reusable validators and helpers
+├── shared/
+│   └── widgets/                  # Reusable UI components (AppButton, AppCard, AppIconBadge,
+│                                 # AppScaffold, AppSectionHeader, AppTextField, EmptyStateView,
+│                                 # StatusBadge)
+└── features/
+    ├── forms/
+    │   ├── data/                 # Repository interface, in-memory impl, seed data
+    │   ├── domain/               # Immutable FormItem model and FormStatus enum
+    │   └── presentation/
+    │       ├── controllers/      # FormsController (ChangeNotifier)
+    │       ├── screens/          # FormsHomeScreen, FormEditorScreen
+    │       └── widgets/          # FormItemCard, SummaryStatTile
+    └── settings/
+        └── presentation/
+            ├── controllers/      # ThemeController (ChangeNotifier)
+            └── screens/          # SettingsScreen
+```
+
+## Common Commands
+
+Run from `Common-Template/Source-Code/`:
+
+```powershell
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release
+```
+
+Note: If `flutter` is not on your `PATH`, invoke `D:\flutter\bin\flutter.bat` or add `D:\flutter\bin` to your user `PATH`.
+
+## Android Compatibility
+
+- Package / Application ID: `com.formly.formly`
+- Display label: `Formly`
+- Gradle Kotlin DSL configured with Java 17 / Kotlin JVM 17 and Flutter's managed `minSdk`, `compileSdk`, and `targetSdk` versions.
+- Release builds currently use the debug signing key; configure a release keystore in `android/app/build.gradle.kts` before store publishing.
