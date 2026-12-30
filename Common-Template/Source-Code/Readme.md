@@ -59,6 +59,10 @@ lib/
     │   └── presentation/
     │       ├── controllers/      # FormlySearchController (instant search, suggestions, recents)
     │       └── screens/          # FormlySearchScreen (multi-field search & empty states)
+    ├── assistant/
+    │   ├── domain/               # AssistantMessage, AssistantIntent & suggestion models
+    │   ├── data/                 # FormlyAssistantEngine (offline, verified-guide Q&A)
+    │   └── presentation/         # AssistantController & conversational AssistantScreen
     ├── quiz/
     │   ├── domain/               # QuizTopic (4 topics) & 16 multiple-choice questions
     │   └── presentation/         # QuizController, QuizScreen & animated QuizResultsView

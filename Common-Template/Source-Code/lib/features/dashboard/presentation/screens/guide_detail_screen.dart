@@ -54,6 +54,14 @@ class GuideDetailScreen extends StatelessWidget {
           title: 'Guide Details',
           actions: [
             IconButton(
+              tooltip: 'Ask about this guide',
+              icon: const Icon(Icons.auto_awesome_outlined),
+              onPressed: () => Navigator.of(context).pushNamed(
+                AppRouter.assistant,
+                arguments: guide,
+              ),
+            ),
+            IconButton(
               tooltip: 'Add reminder',
               icon: const Icon(Icons.notifications_none_rounded),
               onPressed: () => showAddReminderSheet(

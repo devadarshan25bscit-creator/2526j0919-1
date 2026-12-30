@@ -324,6 +324,14 @@ class ProfileScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     _ProfileActionRow(
+                      icon: Icons.auto_awesome_outlined,
+                      title: 'Formly Assistant',
+                      subtitle: 'Ask questions using verified guides',
+                      onTap: () =>
+                          Navigator.of(context).pushNamed(AppRouter.assistant),
+                    ),
+                    Divider(color: palette.border, height: 1),
+                    _ProfileActionRow(
                       icon: Icons.folder_outlined,
                       title: 'My Forms',
                       subtitle: 'Manage and edit your saved forms',

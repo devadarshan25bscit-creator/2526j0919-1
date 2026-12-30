@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:formly/features/assistant/presentation/screens/assistant_screen.dart';
 import 'package:formly/features/auth/presentation/screens/auth_screen.dart';
 import 'package:formly/features/auth/presentation/screens/guest_access_screen.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
@@ -21,6 +22,7 @@ abstract final class AppRouter {
   static const String auth = '/auth';
   static const String guestAccess = '/auth/guest';
   static const String home = '/';
+  static const String assistant = '/assistant';
   static const String search = '/search';
   static const String forms = '/forms';
   static const String guideDetail = '/guides/detail';
@@ -44,6 +46,14 @@ abstract final class AppRouter {
         return _fadeSlideRoute(routeSettings, const GuestAccessScreen());
       case home:
         return _fadeRoute(routeSettings, const MainShellScreen());
+      case assistant:
+        final guide = routeSettings.arguments is FormGuide
+            ? routeSettings.arguments! as FormGuide
+            : null;
+        return _fadeSlideRoute(
+          routeSettings,
+          AssistantScreen(initialGuide: guide),
+        );
       case search:
         final initialQuery = routeSettings.arguments is String
             ? routeSettings.arguments! as String

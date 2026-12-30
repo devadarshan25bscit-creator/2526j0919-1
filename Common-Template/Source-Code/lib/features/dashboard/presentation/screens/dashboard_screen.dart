@@ -162,6 +162,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           actions: [
             IconButton.outlined(
+              tooltip: 'Ask Formly Assistant',
+              style: IconButton.styleFrom(
+                side: BorderSide(color: palette.border),
+                backgroundColor: colorScheme.surface,
+              ),
+              icon: const Icon(
+                Icons.auto_awesome_outlined,
+                size: AppSpacing.iconMd,
+              ),
+              onPressed: () =>
+                  Navigator.of(context).pushNamed(AppRouter.assistant),
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            IconButton.outlined(
               tooltip: 'Open search',
               style: IconButton.styleFrom(
                 side: BorderSide(color: palette.border),
