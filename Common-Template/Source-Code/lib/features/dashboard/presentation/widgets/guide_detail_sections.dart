@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/core/theme/formly_palette.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
+import 'package:formly/features/dashboard/presentation/controllers/document_checklist_controller.dart';
 import 'package:formly/shared/widgets/app_card.dart';
 import 'package:formly/shared/widgets/app_icon_badge.dart';
 import 'package:formly/shared/widgets/app_section_header.dart';
@@ -106,93 +107,272 @@ class GuideEligibilitySection extends StatelessWidget {
   }
 }
 
-/// Interactive checklist allowing users to tick off required documents.
+/// Interactive checklist allowing users to mark each required document as
+/// Ready, Missing, or Not Applicable (N/A), with live readiness summary.
 class GuideDocumentsSection extends StatelessWidget {
   const GuideDocumentsSection({
     super.key,
+    required this.guideId,
     required this.documents,
-    required this.checkedIndices,
-    required this.onToggle,
-    required this.accentColor,
-    required this.accentBackground,
+    required this.controller,
   });
 
+  final String guideId;
   final List<String> documents;
-  final Set<int> checkedIndices;
-  final ValueChanged<int> onToggle;
-  final Color accentColor;
-  final Color accentBackground;
+  final DocumentChecklistController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final palette = FormlyPalette.of(context);
+    final textTheme = Theme.of(context).textTheme;
+
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final ready = controller.readyCount(guideId);
+        final missing = controller.missingCount(guideId);
+        final na = controller.notApplicableCount(guideId);
+        final applicable = controller.applicableTotal(guideId, documents.length);
+        final fraction = controller.progressFor(guideId, documents.length);
+        final hasSelection = controller.hasAnySelection(guideId);
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AppSectionHeader(
+              title: 'Required documents',
+              subtitle: 'Mark each item Ready, Missing, or Not Applicable',
+              trailing: hasSelection
+                  ? TextButton(
+                      onPressed: () => controller.resetGuide(guideId),
+                      child: const Text('Reset'),
+                    )
+                  : StatusBadge(
+                      label: '$ready/$applicable ready',
+                      color: colorScheme.primary,
+                      backgroundColor: colorScheme.primaryContainer,
+                    ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            // Summary status pills + readiness progress bar
+            Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
+              children: [
+                StatusBadge(
+                  label: '$ready Ready',
+                  color: palette.success.foreground,
+                  backgroundColor: palette.success.background,
+                  icon: Icons.check_circle_rounded,
+                ),
+                StatusBadge(
+                  label: '$missing Missing',
+                  color: palette.danger.foreground,
+                  backgroundColor: palette.danger.background,
+                  icon: Icons.error_outline_rounded,
+                ),
+                StatusBadge(
+                  label: '$na N/A',
+                  color: palette.neutral.foreground,
+                  backgroundColor: palette.neutral.background,
+                  icon: Icons.remove_circle_outline_rounded,
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs + 2),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+              child: LinearProgressIndicator(
+                value: fraction,
+                minHeight: 6,
+                backgroundColor: palette.surfaceMuted,
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  fraction >= 1 && documents.isNotEmpty
+                      ? palette.success.foreground
+                      : colorScheme.primary,
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            for (var i = 0; i < documents.length; i++) ...[
+              _DocumentStatusCard(
+                label: documents[i],
+                status: controller.statusFor(guideId, i),
+                onSelect: (status) =>
+                    controller.setStatus(guideId, i, status),
+              ),
+              if (i < documents.length - 1)
+                const SizedBox(height: AppSpacing.sm),
+            ],
+            if (documents.isEmpty)
+              AppCard(
+                variant: AppCardVariant.tonal,
+                child: Text(
+                  'No documents listed for this guide.',
+                  style: textTheme.bodyMedium,
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _DocumentStatusCard extends StatelessWidget {
+  const _DocumentStatusCard({
+    required this.label,
+    required this.status,
+    required this.onSelect,
+  });
+
+  final String label;
+  final DocumentStatus status;
+  final ValueChanged<DocumentStatus> onSelect;
 
   @override
   Widget build(BuildContext context) {
     final palette = FormlyPalette.of(context);
     final textTheme = Theme.of(context).textTheme;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AppSectionHeader(
-          title: 'Required documents',
-          subtitle: 'Tap each item as you gather it',
-          trailing: StatusBadge(
-            label: '${checkedIndices.length}/${documents.length} ready',
-            color: accentColor,
-            backgroundColor: accentBackground,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        AppCard(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.xs,
-          ),
-          child: Column(
+    final (icon, iconTone) = switch (status) {
+      DocumentStatus.ready => (Icons.check_circle_rounded, palette.success),
+      DocumentStatus.missing => (Icons.error_outline_rounded, palette.danger),
+      DocumentStatus.notApplicable => (
+        Icons.remove_circle_outline_rounded,
+        palette.neutral,
+      ),
+      DocumentStatus.pending => (
+        Icons.radio_button_unchecked_rounded,
+        palette.neutral,
+      ),
+    };
+
+    return AppCard(
+      padding: const EdgeInsets.all(AppSpacing.sm + 2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (var i = 0; i < documents.length; i++) ...[
-                if (i > 0) Divider(color: palette.border),
-                InkWell(
-                  onTap: () => onToggle(i),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.xs,
-                      vertical: AppSpacing.sm,
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          checkedIndices.contains(i)
-                              ? Icons.check_box_rounded
-                              : Icons.check_box_outline_blank_rounded,
-                          size: 22,
-                          color: checkedIndices.contains(i)
-                              ? palette.success.foreground
-                              : palette.textTertiary,
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: Text(
-                            documents[i],
-                            style: textTheme.bodyLarge?.copyWith(
-                              decoration: checkedIndices.contains(i)
-                                  ? TextDecoration.lineThrough
-                                  : null,
-                              color: checkedIndices.contains(i)
-                                  ? palette.textTertiary
-                                  : null,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+              Icon(
+                icon,
+                size: 20,
+                color: status == DocumentStatus.pending
+                    ? palette.textTertiary
+                    : iconTone.foreground,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  label,
+                  style: textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: status == DocumentStatus.notApplicable
+                        ? palette.textTertiary
+                        : null,
+                    decoration: status == DocumentStatus.notApplicable
+                        ? TextDecoration.lineThrough
+                        : null,
                   ),
                 ),
-              ],
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: [
+              _StatusChoicePill(
+                label: 'Ready',
+                icon: Icons.check_rounded,
+                selected: status == DocumentStatus.ready,
+                tone: palette.success,
+                onTap: () => onSelect(DocumentStatus.ready),
+              ),
+              _StatusChoicePill(
+                label: 'Missing',
+                icon: Icons.priority_high_rounded,
+                selected: status == DocumentStatus.missing,
+                tone: palette.danger,
+                onTap: () => onSelect(DocumentStatus.missing),
+              ),
+              _StatusChoicePill(
+                label: 'N/A',
+                icon: Icons.remove_rounded,
+                selected: status == DocumentStatus.notApplicable,
+                tone: palette.neutral,
+                onTap: () => onSelect(DocumentStatus.notApplicable),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatusChoicePill extends StatelessWidget {
+  const _StatusChoicePill({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.tone,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final SemanticTone tone;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FormlyPalette.of(context);
+    final radius = BorderRadius.circular(AppSpacing.radiusPill);
+
+    return Material(
+      color: selected ? tone.background : palette.surfaceMuted,
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: 6,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(
+              color: selected ? tone.foreground : palette.border,
+              width: selected ? 1.4 : 1,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 14,
+                color: selected ? tone.foreground : palette.textTertiary,
+              ),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: selected ? tone.foreground : palette.textTertiary,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                ),
+              ),
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 }

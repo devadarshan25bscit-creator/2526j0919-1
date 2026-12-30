@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:formly/app/app_scope.dart';
 import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_spacing.dart';
-import 'package:formly/core/theme/formly_palette.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
 import 'package:formly/features/dashboard/presentation/widgets/guide_detail_sections.dart';
 import 'package:formly/shared/widgets/app_button.dart';
@@ -12,9 +11,9 @@ import 'package:formly/shared/widgets/app_scaffold.dart';
 import 'package:formly/shared/widgets/status_badge.dart';
 
 /// Comprehensive guide detail page covering form purpose, eligibility,
-/// interactive required documents checklist, fees, deadlines, official links,
-/// and numbered application instructions.
-class GuideDetailScreen extends StatefulWidget {
+/// tri-state required documents checklist (Ready / Missing / N/A), fees,
+/// deadlines, official links, and interactive application instructions.
+class GuideDetailScreen extends StatelessWidget {
   const GuideDetailScreen({
     super.key,
     required this.guide,
@@ -23,33 +22,13 @@ class GuideDetailScreen extends StatefulWidget {
   final FormGuide guide;
 
   @override
-  State<GuideDetailScreen> createState() => _GuideDetailScreenState();
-}
-
-class _GuideDetailScreenState extends State<GuideDetailScreen> {
-  final Set<int> _checkedDocuments = <int>{};
-
-  void _toggleDocument(int index) {
-    setState(() {
-      if (!_checkedDocuments.add(index)) {
-        _checkedDocuments.remove(index);
-      }
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final guide = widget.guide;
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
-    final palette = FormlyPalette.of(context);
-    final tone = guide.category.toneFor(
-      palette,
-      isDark: Theme.of(context).brightness == Brightness.dark,
-    );
     final scope = AppScope.of(context);
     final dashboard = scope.dashboardController;
     final progress = scope.guideProgressController;
+    final checklist = scope.documentChecklistController;
 
     return ListenableBuilder(
       listenable: Listenable.merge([dashboard, progress]),
@@ -69,6 +48,7 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
             : (completedSteps.isEmpty
                   ? 'Start Step-by-Step Guide'
                   : 'Continue Step ${nextStep + 1}');
+
         return AppScaffold(
           title: 'Guide Details',
           actions: [
@@ -155,16 +135,12 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                 GuideEligibilitySection(items: guide.eligibility),
               ],
 
-              if (guide.checklist.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.lg),
-                GuideDocumentsSection(
-                  documents: guide.checklist,
-                  checkedIndices: _checkedDocuments,
-                  onToggle: _toggleDocument,
-                  accentColor: tone.foreground,
-                  accentBackground: tone.background,
-                ),
-              ],
+              const SizedBox(height: AppSpacing.lg),
+              GuideDocumentsSection(
+                guideId: guide.id,
+                documents: guide.checklist,
+                controller: checklist,
+              ),
 
               const SizedBox(height: AppSpacing.lg),
               GuideFeesAndDeadlinesSection(

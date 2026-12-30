@@ -7,6 +7,7 @@ import 'package:formly/features/auth/data/auth_repository.dart';
 import 'package:formly/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:formly/features/dashboard/data/guides_repository.dart';
 import 'package:formly/features/dashboard/presentation/controllers/dashboard_controller.dart';
+import 'package:formly/features/dashboard/presentation/controllers/document_checklist_controller.dart';
 import 'package:formly/features/dashboard/presentation/controllers/guide_progress_controller.dart';
 import 'package:formly/features/forms/data/forms_repository.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
@@ -39,6 +40,7 @@ class _FormlyAppState extends State<FormlyApp> {
   late final AuthController _authController;
   late final DashboardController _dashboardController;
   late final GuideProgressController _guideProgressController;
+  late final DocumentChecklistController _documentChecklistController;
   late final FormsController _formsController;
   late final QuizController _quizController;
   late final FormlySearchController _searchController;
@@ -55,6 +57,7 @@ class _FormlyAppState extends State<FormlyApp> {
       repository: widget.guidesRepository ?? InMemoryGuidesRepository(),
     );
     _guideProgressController = GuideProgressController();
+    _documentChecklistController = DocumentChecklistController();
     _formsController = FormsController(
       repository: widget.formsRepository ?? InMemoryFormsRepository(),
     );
@@ -69,6 +72,7 @@ class _FormlyAppState extends State<FormlyApp> {
     _authController.dispose();
     _dashboardController.dispose();
     _guideProgressController.dispose();
+    _documentChecklistController.dispose();
     _formsController.dispose();
     _quizController.dispose();
     _searchController.dispose();
@@ -83,6 +87,7 @@ class _FormlyAppState extends State<FormlyApp> {
       authController: _authController,
       dashboardController: _dashboardController,
       guideProgressController: _guideProgressController,
+      documentChecklistController: _documentChecklistController,
       formsController: _formsController,
       quizController: _quizController,
       searchController: _searchController,

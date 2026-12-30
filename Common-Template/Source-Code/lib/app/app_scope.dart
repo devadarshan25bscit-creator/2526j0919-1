@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:formly/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:formly/features/dashboard/presentation/controllers/dashboard_controller.dart';
+import 'package:formly/features/dashboard/presentation/controllers/document_checklist_controller.dart';
 import 'package:formly/features/dashboard/presentation/controllers/guide_progress_controller.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
 import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
@@ -16,6 +17,7 @@ class AppScope extends InheritedWidget {
     required this.authController,
     required this.dashboardController,
     required this.guideProgressController,
+    required this.documentChecklistController,
     required this.formsController,
     required this.quizController,
     required this.searchController,
@@ -27,6 +29,7 @@ class AppScope extends InheritedWidget {
   final AuthController authController;
   final DashboardController dashboardController;
   final GuideProgressController guideProgressController;
+  final DocumentChecklistController documentChecklistController;
   final FormsController formsController;
   final QuizController quizController;
   final FormlySearchController searchController;
@@ -44,6 +47,7 @@ class AppScope extends InheritedWidget {
         authController != oldWidget.authController ||
         dashboardController != oldWidget.dashboardController ||
         guideProgressController != oldWidget.guideProgressController ||
+        documentChecklistController != oldWidget.documentChecklistController ||
         formsController != oldWidget.formsController ||
         quizController != oldWidget.quizController ||
         searchController != oldWidget.searchController ||
