@@ -2,6 +2,27 @@
 
 ---
 
+## [4fad501] - 2026-12-30 12:46:00 IST
+
+- **Progression**: `9f105ff` --> `1b6c8f7` --> `4fad501`
+- **Old Commit Hash**: `9f105ff`
+- **New Commit Hash**: `4fad501`
+- **Timestamp (IST)**: `2026-12-30 12:46:00 IST`
+- **Commit Message**: `feat: enhance Explore screen with popular, latest, recommended, and sorting`
+
+### Progression Summary
+Added `popularityScore`, `publishedDaysAgo`, and `isRecommended` metadata to `FormGuide` across all 12 curated guides.
+Created `ExploreFeedFilter` (**All**, **Popular**, **Latest**, **Recommended**), `GuideSortOption` (**Most Popular**, **Newest First**, **Quickest Read**, **Title (A–Z)**), `ExploreGuideCard`, and a scrollable `showExploreSortSheet`.
+Upgraded `ExploreGuidesScreen` with curated Popular/Recommended/Latest sections, category browse cards, feed tabs, sorting, and clean bookmarkable card layouts.
+Verified clean `flutter analyze`, 26/26 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (48.4 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [9f105ff] - 2026-12-30 12:38:00 IST
 
 - **Progression**: `5616bc6` --> `7a75f8e` --> `9f105ff`
