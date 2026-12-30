@@ -2,6 +2,27 @@
 
 ---
 
+## [fc20f84] - 2026-12-30 15:21:54 IST
+
+- **Progression**: `924493d` --> `958a4a9` --> `fc20f84`
+- **Old Commit Hash**: `924493d`
+- **New Commit Hash**: `fc20f84`
+- **Timestamp (IST)**: `2026-12-30 15:21:54 IST`
+- **Commit Message**: `feat: add profile management with editable details, language, theme, and alerts`
+
+### Progression Summary
+Added `readProfilePrefsJson()` / `writeProfilePrefsJson()` to `FormlyLocalStore` and introduced `AppLanguage`, `ProfileDetails`, and `ProfileController` with local persistence.
+Added `AuthUser.copyWith()` and `AuthController.updateProfile()` so edits immediately update active user sessions.
+Built `ProfileSettingsScreen` (`/profile/manage`) featuring editable personal details with validation, language selector bottom sheet (6 languages), theme selection (`System` / `Light` / `Dark`), notification preference switches, and logout confirmation dialog.
+Wired into `AppScope`, `FormlyApp`, `AppRouter`, `ProfileScreen`, added `profile_management_test.dart`, updated `Readme.md`, verified clean `flutter analyze`, 45/45 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (51.1 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [924493d] - 2026-12-30 15:15:40 IST
 
 - **Progression**: `98819b0` --> `72abd8b` --> `924493d`
