@@ -558,6 +558,179 @@ class GuideOfficialLinksSection extends StatelessWidget {
   }
 }
 
+/// Displays clearly labelled illustrative sample entries explaining commonly
+/// confusing form fields in simple, everyday language.
+class GuideSampleFieldsSection extends StatelessWidget {
+  const GuideSampleFieldsSection({
+    super.key,
+    required this.fields,
+  });
+
+  final List<SampleFieldExplanation> fields;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final palette = FormlyPalette.of(context);
+    final textTheme = theme.textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const AppSectionHeader(
+          title: 'Sample form explanations',
+          subtitle: 'Confusing fields explained in simple language',
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Container(
+          padding: const EdgeInsets.all(AppSpacing.sm),
+          decoration: BoxDecoration(
+            color: palette.info.background,
+            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+            border: Border.all(
+              color: palette.info.foreground.withValues(alpha: 0.25),
+            ),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.info_outline_rounded,
+                size: 18,
+                color: palette.info.foreground,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Text(
+                  'Illustrative examples only — replace every sample value '
+                  'with your own real details on official forms.',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: palette.info.foreground,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        for (var i = 0; i < fields.length; i++) ...[
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: AppSpacing.xs,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.help_outline_rounded,
+                          size: 18,
+                          color: colorScheme.primary,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            fields[i].fieldLabel,
+                            style: textTheme.titleSmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                    StatusBadge(
+                      label: 'Illustrative Example',
+                      color: colorScheme.primary,
+                      backgroundColor: colorScheme.primaryContainer,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xs + 2),
+                Text(
+                  fields[i].simpleExplanation,
+                  style: textTheme.bodyMedium,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                // Mock rounded form field clearly displaying the fictional sample
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                    vertical: AppSpacing.sm,
+                  ),
+                  decoration: BoxDecoration(
+                    color: palette.surfaceMuted,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                    border: Border.all(
+                      color: colorScheme.primary.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'SAMPLE ENTRY',
+                        style: textTheme.labelSmall?.copyWith(
+                          color: palette.textTertiary,
+                          fontSize: 10,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        fields[i].sampleValue,
+                        style: textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: colorScheme.onSurface,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (fields[i].commonMistake != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Container(
+                    padding: const EdgeInsets.all(AppSpacing.xs + 2),
+                    decoration: BoxDecoration(
+                      color: palette.warning.background,
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.warning_amber_rounded,
+                          size: 16,
+                          color: palette.warning.foreground,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            'Avoid: ${fields[i].commonMistake}',
+                            style: textTheme.bodySmall?.copyWith(
+                              color: palette.warning.foreground,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (i < fields.length - 1) const SizedBox(height: AppSpacing.sm),
+        ],
+      ],
+    );
+  }
+}
+
 /// Numbered step-by-step application instructions with live completion toggles.
 class GuideInstructionsSection extends StatelessWidget {
   const GuideInstructionsSection({

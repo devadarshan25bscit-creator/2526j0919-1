@@ -142,6 +142,11 @@ class GuideDetailScreen extends StatelessWidget {
                 controller: checklist,
               ),
 
+              if (guide.sampleFields.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.lg),
+                GuideSampleFieldsSection(fields: guide.sampleFields),
+              ],
+
               const SizedBox(height: AppSpacing.lg),
               GuideFeesAndDeadlinesSection(
                 feeSummary: guide.feeSummary,

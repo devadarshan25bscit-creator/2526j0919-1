@@ -70,6 +70,26 @@ class InMemoryGuidesRepository implements GuidesRepository {
             note: 'Official portal reference (check your region)',
           ),
         ],
+        sampleFields: const [
+          SampleFieldExplanation(
+            fieldLabel: 'Surname / Given Names',
+            simpleExplanation:
+                'Surname is your family or last name. Given names are your first '
+                'and middle names exactly as shown on your birth record.',
+            sampleValue: 'Surname: SAMPLE  |  Given: JANE ALEX',
+            commonMistake:
+                'Do not use initials, nicknames, or reorder first and last names.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Place of Birth',
+            simpleExplanation:
+                'Write the city or town and country where you were born—not '
+                'necessarily where you currently live.',
+            sampleValue: 'Example City, Example State',
+            commonMistake:
+                'Entering your current home city instead of your birth city.',
+          ),
+        ],
         keySteps: const [
           'Select new application or renewal based on expiry date.',
           'Fill name fields exactly as printed on official IDs.',
@@ -123,6 +143,25 @@ class InMemoryGuidesRepository implements GuidesRepository {
             note: 'Registration guidance & deadlines',
           ),
         ],
+        sampleFields: [
+          SampleFieldExplanation(
+            fieldLabel: 'Electoral District / Constituency',
+            simpleExplanation:
+                'The local voting area tied to your current home address. '
+                'Look it up automatically with your postal code.',
+            sampleValue: 'District 04 – North Example Ward',
+            commonMistake:
+                'Selecting your previous neighborhood after moving homes.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Residential Address',
+            simpleExplanation:
+                'Your permanent physical living address where you actually sleep, '
+                'not a P.O. box.',
+            sampleValue: '123 Example Street, Apt 4B, 10001',
+            commonMistake: 'Entering a mailing-only P.O. box as your residence.',
+          ),
+        ],
         keySteps: [
           'Verify your constituency name using your postal code.',
           'Check spelling of parents or guardian names carefully.',
@@ -170,6 +209,26 @@ class InMemoryGuidesRepository implements GuidesRepository {
             label: 'Federal Student Aid',
             url: 'https://studentaid.gov',
             note: 'Official grants & aid forms',
+          ),
+        ],
+        sampleFields: const [
+          SampleFieldExplanation(
+            fieldLabel: 'Annual Household Income',
+            simpleExplanation:
+                'Total yearly income earned by the household before taxes, '
+                'matching official tax slips or employer letters.',
+            sampleValue: '\$42,000 (illustrative yearly total)',
+            commonMistake:
+                'Entering a single month of pay instead of the full 12-month total.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Enrollment Status',
+            simpleExplanation:
+                'Shows whether you attend classes full-time or part-time '
+                'for the upcoming academic term.',
+            sampleValue: 'Full-Time (12+ credits/term)',
+            commonMistake:
+                'Marking graduated when you are still enrolled in courses.',
           ),
         ],
         keySteps: const [
@@ -227,6 +286,24 @@ class InMemoryGuidesRepository implements GuidesRepository {
             note: 'Accreditation & higher education resources',
           ),
         ],
+        sampleFields: [
+          SampleFieldExplanation(
+            fieldLabel: 'Cumulative GPA / Grade Scale',
+            simpleExplanation:
+                'Your overall average across completed semesters, written along '
+                'with the scale your school uses.',
+            sampleValue: '3.6 / 4.0 (or 84% equivalent)',
+            commonMistake:
+                'Converting grades manually when the form asks for your original scale.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Program Preference Code',
+            simpleExplanation:
+                'A short identifier representing your first-choice degree or major.',
+            sampleValue: 'CS-UG-01 (Computer Science)',
+            commonMistake: 'Entering a campus code instead of the degree code.',
+          ),
+        ],
         keySteps: [
           'List program preferences in exact priority order.',
           'Enter grades accurately as shown on your mark sheet.',
@@ -281,6 +358,26 @@ class InMemoryGuidesRepository implements GuidesRepository {
             note: 'Worker rights & employment guidance',
           ),
         ],
+        sampleFields: [
+          SampleFieldExplanation(
+            fieldLabel: 'Notice Period / Earliest Start',
+            simpleExplanation:
+                'How much time you need to finish your current role before '
+                'joining the new employer.',
+            sampleValue: '2 weeks (or Immediate)',
+            commonMistake:
+                'Leaving this blank when recruiters filter by availability.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Expected Compensation',
+            simpleExplanation:
+                'Your realistic target pay expressed clearly as a yearly or '
+                'hourly range before tax.',
+            sampleValue: '\$55,000 – \$62,000 / year (example)',
+            commonMistake:
+                'Forgetting to specify whether the number is monthly or annual.',
+          ),
+        ],
         keySteps: [
           'Read the job description and tailor your summary.',
           'Align employment dates exactly with your attached resume.',
@@ -330,6 +427,25 @@ class InMemoryGuidesRepository implements GuidesRepository {
             label: 'U.S. Department of Labor',
             url: 'https://www.dol.gov',
             note: 'Employment compliance & workplace standards',
+          ),
+        ],
+        sampleFields: [
+          SampleFieldExplanation(
+            fieldLabel: 'Bank Routing Number',
+            simpleExplanation:
+                'A bank identifier code that directs your paycheck to the right '
+                'branch or institution (different from your personal account number).',
+            sampleValue: '000000000 (9-digit sample format)',
+            commonMistake:
+                'Swapping the routing number with your personal account number.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Emergency Contact Relationship',
+            simpleExplanation:
+                'Who HR should call in an urgent situation and how they know you.',
+            sampleValue: 'Sam Sample (Sibling) – 555-0100',
+            commonMistake:
+                'Listing yourself instead of another reachable person.',
           ),
         ],
         keySteps: [
@@ -387,6 +503,26 @@ class InMemoryGuidesRepository implements GuidesRepository {
             note: 'Independent banking & account fee guides',
           ),
         ],
+        sampleFields: const [
+          SampleFieldExplanation(
+            fieldLabel: 'Nominee / Beneficiary',
+            simpleExplanation:
+                'A trusted family member or person designated to handle account '
+                'funds if anything happens to the account holder.',
+            sampleValue: 'Taylor Sample (Parent)',
+            commonMistake:
+                'Skipping this optional field and leaving records incomplete.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'KYC Verification Address',
+            simpleExplanation:
+                'The address that matches your submitted utility bill, lease, '
+                'or official ID for "Know Your Customer" verification.',
+            sampleValue: '100 Main Sample Rd, Suite 2',
+            commonMistake:
+                'Uploading an ID whose address differs from what you typed.',
+          ),
+        ],
         keySteps: const [
           'Choose savings, checking, or joint account type.',
           'Review fee schedules and minimum balance rules.',
@@ -439,6 +575,26 @@ class InMemoryGuidesRepository implements GuidesRepository {
             label: 'Consumer Financial Protection Bureau',
             url: 'https://www.consumerfinance.gov',
             note: 'Loan comparison & borrower rights',
+          ),
+        ],
+        sampleFields: [
+          SampleFieldExplanation(
+            fieldLabel: 'Net Monthly Income',
+            simpleExplanation:
+                'Your actual take-home pay deposited into your bank each month '
+                'after taxes and mandatory deductions.',
+            sampleValue: '\$3,400 / month (after tax)',
+            commonMistake:
+                'Entering pre-tax gross pay when the form asks for take-home pay.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Existing Monthly Obligations',
+            simpleExplanation:
+                'Sum of current recurring debt payments such as car loans, '
+                'student loans, or minimum credit card dues.',
+            sampleValue: '\$450 / month (example)',
+            commonMistake:
+                'Forgetting existing EMIs or installment plans.',
           ),
         ],
         keySteps: [
@@ -494,6 +650,25 @@ class InMemoryGuidesRepository implements GuidesRepository {
             note: 'Where to write for birth & vital records',
           ),
         ],
+        sampleFields: [
+          SampleFieldExplanation(
+            fieldLabel: 'Parent Full Birth Name',
+            simpleExplanation:
+                'The parent’s full legal name prior to any marriage or name '
+                'change, matching the original hospital record.',
+            sampleValue: 'Robin Lee Example',
+            commonMistake:
+                'Using a shortened name or married surname when birth name is requested.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Date Format (MM/DD vs DD/MM)',
+            simpleExplanation:
+                'Check the tiny hint beneath the box before entering day and month.',
+            sampleValue: '2026-04-15 (April 15, 2026)',
+            commonMistake:
+                'Reversing day and month when numbers are 12 or under.',
+          ),
+        ],
         keySteps: [
           'Double-check date, time, and place of birth fields.',
           'Ensure parent names match their ID proofs verbatim.',
@@ -542,6 +717,25 @@ class InMemoryGuidesRepository implements GuidesRepository {
             label: 'Government Services Directory',
             url: 'https://www.usa.gov',
             note: 'Find your local civic/district issuing portal',
+          ),
+        ],
+        sampleFields: [
+          SampleFieldExplanation(
+            fieldLabel: 'Financial Year',
+            simpleExplanation:
+                'The 12-month tax or accounting period the certificate covers '
+                '(often April–March or January–December depending on region).',
+            sampleValue: 'FY 2025–2026 (illustrative)',
+            commonMistake:
+                'Selecting the current ongoing year when the previous completed year is needed.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Duration of Residence',
+            simpleExplanation:
+                'Total uninterrupted years you have lived in the district or state.',
+            sampleValue: '5 years, 6 months',
+            commonMistake:
+                'Writing only the time at your newest apartment if you lived in the same city.',
           ),
         ],
         keySteps: [
@@ -600,6 +794,26 @@ class InMemoryGuidesRepository implements GuidesRepository {
             note: 'Coverage basics & appeal rights',
           ),
         ],
+        sampleFields: const [
+          SampleFieldExplanation(
+            fieldLabel: 'Member ID vs. Group Number',
+            simpleExplanation:
+                'Member ID uniquely identifies you on the plan; Group Number '
+                'identifies your employer or organization policy.',
+            sampleValue: 'Member: ABC1234567  |  Group: GRP-001',
+            commonMistake:
+                'Typing the Group Number into the Member ID box.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Itemized Invoice Total',
+            simpleExplanation:
+                'A breakdown listing each medical service and cost individually, '
+                'not just a credit-card slip showing one lump sum.',
+            sampleValue: 'Invoice #SAMPLE-88: \$240.00 itemized',
+            commonMistake:
+                'Attaching a payment receipt without the detailed clinic bill.',
+          ),
+        ],
         keySteps: const [
           'Confirm policyholder and patient details are both filled.',
           'List dates of service alongside itemized invoice totals.',
@@ -650,6 +864,26 @@ class InMemoryGuidesRepository implements GuidesRepository {
             label: 'HUD Renting Guidance',
             url: 'https://www.hud.gov',
             note: 'Tenant rights & fair housing information',
+          ),
+        ],
+        sampleFields: [
+          SampleFieldExplanation(
+            fieldLabel: 'Security Deposit vs. Monthly Rent',
+            simpleExplanation:
+                'The security deposit is a refundable upfront sum held for damage '
+                'protection, separate from your recurring monthly rent.',
+            sampleValue: 'Rent: \$1,200/mo  |  Deposit: \$1,200 refundable',
+            commonMistake:
+                'Assuming the security deposit automatically pays your last month’s rent.',
+          ),
+          SampleFieldExplanation(
+            fieldLabel: 'Notice-to-Vacate Window',
+            simpleExplanation:
+                'How many days in advance you must tell the landlord in writing '
+                'before moving out to avoid automatic renewal fees.',
+            sampleValue: '30 days written notice before lease end',
+            commonMistake:
+                'Giving verbal notice instead of the written notice specified in the lease.',
           ),
         ],
         keySteps: [

@@ -15,6 +15,22 @@ class OfficialLink {
   final String? note;
 }
 
+/// Plain-language explanation of a confusing form field paired with a clearly
+/// labelled illustrative (fictional) example value.
+class SampleFieldExplanation {
+  const SampleFieldExplanation({
+    required this.fieldLabel,
+    required this.simpleExplanation,
+    required this.sampleValue,
+    this.commonMistake,
+  });
+
+  final String fieldLabel;
+  final String simpleExplanation;
+  final String sampleValue;
+  final String? commonMistake;
+}
+
 /// Core categories organizing Formly's step-by-step form guides.
 enum GuideCategory {
   government(
@@ -90,6 +106,7 @@ class FormGuide {
     this.feeSummary = 'Fees vary by region and issuing office.',
     this.deadlineInfo = 'Open year-round; check local processing times.',
     this.officialLinks = const [],
+    this.sampleFields = const [],
     this.keywords = const [],
     this.popularityScore = 75,
     this.publishedDaysAgo = 7,
@@ -110,6 +127,7 @@ class FormGuide {
   final String feeSummary;
   final String deadlineInfo;
   final List<OfficialLink> officialLinks;
+  final List<SampleFieldExplanation> sampleFields;
   final List<String> keySteps;
   final List<String> keywords;
   final int popularityScore;
@@ -134,6 +152,7 @@ class FormGuide {
       feeSummary: feeSummary,
       deadlineInfo: deadlineInfo,
       officialLinks: officialLinks,
+      sampleFields: sampleFields,
       keySteps: keySteps,
       keywords: keywords,
       popularityScore: popularityScore,

@@ -101,6 +101,19 @@ void main() {
       expect(find.text('1 N/A'), findsOneWidget);
 
       await tester.scrollUntilVisible(
+        find.text('Sample form explanations'),
+        200,
+        scrollable: listScrollable,
+      );
+      expect(find.text('Sample form explanations'), findsOneWidget);
+      expect(find.text('Illustrative Example'), findsWidgets);
+      expect(find.text('Surname / Given Names'), findsOneWidget);
+      expect(
+        find.text('Surname: SAMPLE  |  Given: JANE ALEX'),
+        findsOneWidget,
+      );
+
+      await tester.scrollUntilVisible(
         find.text('Fees'),
         200,
         scrollable: listScrollable,
