@@ -2,6 +2,27 @@
 
 ---
 
+## [6727fc1] - 2026-12-30 12:25:00 IST
+
+- **Progression**: `bcda42a` --> `9c86d2c` --> `6727fc1`
+- **Old Commit Hash**: `bcda42a`
+- **New Commit Hash**: `6727fc1`
+- **Timestamp (IST)**: `2026-12-30 12:25:00 IST`
+- **Commit Message**: `feat: add 5-tab bottom navigation shell with state preservation`
+
+### Progression Summary
+Added `MainShellScreen` and `NavigationController` with a themed Material 3 `NavigationBar` for **Home**, **Explore**, **Saved**, **Quiz**, and **Profile** using modern outlined/filled icons and a live Saved count badge.
+Wrapped all 5 tabs in `IndexedStack` with `AnimatedOpacity` and `TickerMode` so scroll positions, search/filter inputs, and quiz progress persist cleanly across tab switches.
+Built `ExploreGuidesScreen` (catalog + bookmarking), `SavedGuidesScreen`, interactive `QuizScreen` (`QuizController` + `QuizQuestion`), and `ProfileScreen` (stats, theme selector, shortcuts, account).
+Verified clean `flutter analyze`, 22/22 passing tests (including state preservation across tabs), and rebuilt `Common-Template/apk/formly-1.0.0.apk` (48.3 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [bcda42a] - 2026-12-30 12:18:00 IST
 
 - **Progression**: `9e06470` --> `f5bddec` --> `bcda42a`
