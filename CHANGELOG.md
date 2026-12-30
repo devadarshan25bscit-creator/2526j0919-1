@@ -2,6 +2,27 @@
 
 ---
 
+## [924493d] - 2026-12-30 15:15:40 IST
+
+- **Progression**: `98819b0` --> `72abd8b` --> `924493d`
+- **Old Commit Hash**: `98819b0`
+- **New Commit Hash**: `924493d`
+- **Timestamp (IST)**: `2026-12-30 15:15:40 IST`
+- **Commit Message**: `feat: add calm learning streaks, badges, milestones, and rewards`
+
+### Progression Summary
+Added `readLearningActivityJson()` / `writeLearningActivityJson()` to `FormlyLocalStore` and introduced `features/achievements/` (`AchievementBadge`, `LearningMilestone`, `CompletionReward`, `DayActivity`, `MilestoneStatus`, `AchievementMetrics`).
+Built `LearningRewardsController` to persist unique active learning dates, compute current/longest streaks and 7-day activity dots, evaluate 6 badges, 5 calm milestone tiers (`Getting Started` to `Formly Scholar`), and 4 claimable completion rewards.
+Created `LearningStreaksBadgesSection` with encouraging, non-distracting styling and wired `LearningRewardsController` into `AppScope`, `FormlyApp` (auto-recording activity on completed steps, ready docs, and quiz rounds), and `ProfileScreen`.
+Added `learning_rewards_test.dart`, updated `Readme.md`, verified clean `flutter analyze`, 43/43 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (50.8 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [98819b0] - 2026-12-30 15:09:04 IST
 
 - **Progression**: `0584e9b` --> `a1e444d` --> `98819b0`
