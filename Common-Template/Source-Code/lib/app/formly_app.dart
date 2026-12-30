@@ -14,6 +14,7 @@ import 'package:formly/features/dashboard/presentation/controllers/guide_progres
 import 'package:formly/features/forms/data/forms_repository.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
 import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
+import 'package:formly/features/profile/presentation/controllers/profile_controller.dart';
 import 'package:formly/features/quiz/presentation/controllers/quiz_controller.dart';
 import 'package:formly/features/reminders/presentation/controllers/reminders_controller.dart';
 import 'package:formly/features/search/presentation/controllers/formly_search_controller.dart';
@@ -44,6 +45,7 @@ class _FormlyAppState extends State<FormlyApp> {
   late final FormlyLocalStore _localStore;
   late final NavigationController _navigationController;
   late final AuthController _authController;
+  late final ProfileController _profileController;
   late final DashboardController _dashboardController;
   late final GuideProgressController _guideProgressController;
   late final DocumentChecklistController _documentChecklistController;
@@ -106,6 +108,7 @@ class _FormlyAppState extends State<FormlyApp> {
     _authController = AuthController(
       repository: widget.authRepository ?? InMemoryAuthRepository(),
     );
+    _profileController = ProfileController(localStore: _localStore);
     _dashboardController = DashboardController(
       repository: widget.guidesRepository ?? InMemoryGuidesRepository(),
       localStore: _localStore,
@@ -142,6 +145,7 @@ class _FormlyAppState extends State<FormlyApp> {
     _quizController.removeListener(_onQuizChanged);
     _navigationController.dispose();
     _authController.dispose();
+    _profileController.dispose();
     _dashboardController.dispose();
     _guideProgressController.dispose();
     _documentChecklistController.dispose();
@@ -159,6 +163,7 @@ class _FormlyAppState extends State<FormlyApp> {
     return AppScope(
       navigationController: _navigationController,
       authController: _authController,
+      profileController: _profileController,
       dashboardController: _dashboardController,
       guideProgressController: _guideProgressController,
       documentChecklistController: _documentChecklistController,

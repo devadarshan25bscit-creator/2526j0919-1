@@ -28,6 +28,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     final auth = scope.authController;
+    final profile = scope.profileController;
     final dashboard = scope.dashboardController;
     final guideProgress = scope.guideProgressController;
     final checklist = scope.documentChecklistController;
@@ -58,6 +59,7 @@ class ProfileScreen extends StatelessWidget {
       body: ListenableBuilder(
         listenable: Listenable.merge([
           auth,
+          profile,
           dashboard,
           guideProgress,
           checklist,
@@ -69,6 +71,8 @@ class ProfileScreen extends StatelessWidget {
         ]),
         builder: (context, _) {
           final user = auth.currentUser;
+          final displayName = profile.resolveDisplayName(user);
+          final resolvedEmail = profile.resolveEmail(user);
           final allGuides = dashboard.allGuides;
 
           final completedGuides = <FormGuide>[];
@@ -152,7 +156,9 @@ class ProfileScreen extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            (user?.firstName ?? 'G')[0].toUpperCase(),
+                            displayName.trim().isEmpty
+                                ? 'G'
+                                : displayName.trim()[0].toUpperCase(),
                             style: textTheme.headlineSmall?.copyWith(
                               color: Colors.white,
                             ),
@@ -164,7 +170,7 @@ class ProfileScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                user?.displayName ?? 'Guest Explorer',
+                                displayName,
                                 style: textTheme.titleLarge?.copyWith(
                                   color: Colors.white,
                                 ),
@@ -172,11 +178,11 @@ class ProfileScreen extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                               ),
                               Text(
-                                user == null
-                                    ? 'Sign in to personalize Formly'
-                                    : (user.isGuest
-                                          ? 'Guest session (local only)'
-                                          : (user.email ?? '')),
+                                resolvedEmail.isNotEmpty
+                                    ? resolvedEmail
+                                    : (user == null
+                                          ? 'Sign in to personalize Formly'
+                                          : 'Guest session (local only)'),
                                 style: textTheme.bodySmall?.copyWith(
                                   color: Colors.white.withValues(alpha: 0.88),
                                 ),
@@ -185,6 +191,22 @@ class ProfileScreen extends StatelessWidget {
                               ),
                             ],
                           ),
+                        ),
+                        IconButton(
+                          tooltip: 'Manage profile',
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.white.withValues(
+                              alpha: 0.16,
+                            ),
+                          ),
+                          icon: const Icon(
+                            Icons.edit_outlined,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                          onPressed: () => Navigator.of(
+                            context,
+                          ).pushNamed(AppRouter.profileManagement),
                         ),
                       ],
                     ),
@@ -367,6 +389,16 @@ class ProfileScreen extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 child: Column(
                   children: [
+                    _ProfileActionRow(
+                      icon: Icons.manage_accounts_outlined,
+                      title: 'Profile Management',
+                      subtitle:
+                          'Edit details • ${profile.language.label} • alerts',
+                      onTap: () => Navigator.of(
+                        context,
+                      ).pushNamed(AppRouter.profileManagement),
+                    ),
+                    Divider(color: palette.border, height: 1),
                     _ProfileActionRow(
                       icon: Icons.auto_awesome_outlined,
                       title: 'Formly Assistant',

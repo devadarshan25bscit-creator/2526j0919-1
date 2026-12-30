@@ -6,6 +6,7 @@ import 'package:formly/features/dashboard/presentation/controllers/document_chec
 import 'package:formly/features/dashboard/presentation/controllers/guide_progress_controller.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
 import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
+import 'package:formly/features/profile/presentation/controllers/profile_controller.dart';
 import 'package:formly/features/quiz/presentation/controllers/quiz_controller.dart';
 import 'package:formly/features/reminders/presentation/controllers/reminders_controller.dart';
 import 'package:formly/features/search/presentation/controllers/formly_search_controller.dart';
@@ -17,6 +18,7 @@ class AppScope extends InheritedWidget {
     super.key,
     required this.navigationController,
     required this.authController,
+    required this.profileController,
     required this.dashboardController,
     required this.guideProgressController,
     required this.documentChecklistController,
@@ -31,6 +33,7 @@ class AppScope extends InheritedWidget {
 
   final NavigationController navigationController;
   final AuthController authController;
+  final ProfileController profileController;
   final DashboardController dashboardController;
   final GuideProgressController guideProgressController;
   final DocumentChecklistController documentChecklistController;
@@ -51,6 +54,7 @@ class AppScope extends InheritedWidget {
   bool updateShouldNotify(covariant AppScope oldWidget) {
     return navigationController != oldWidget.navigationController ||
         authController != oldWidget.authController ||
+        profileController != oldWidget.profileController ||
         dashboardController != oldWidget.dashboardController ||
         guideProgressController != oldWidget.guideProgressController ||
         documentChecklistController != oldWidget.documentChecklistController ||

@@ -10,6 +10,7 @@ import 'package:formly/features/forms/domain/form_item.dart';
 import 'package:formly/features/forms/presentation/screens/form_editor_screen.dart';
 import 'package:formly/features/forms/presentation/screens/forms_home_screen.dart';
 import 'package:formly/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:formly/features/profile/presentation/screens/profile_settings_screen.dart';
 import 'package:formly/features/reminders/presentation/screens/reminders_screen.dart';
 import 'package:formly/features/search/presentation/screens/formly_search_screen.dart';
 import 'package:formly/features/settings/presentation/screens/settings_screen.dart';
@@ -29,6 +30,7 @@ abstract final class AppRouter {
   static const String guideWalkthrough = '/guides/walkthrough';
   static const String formEditor = '/forms/editor';
   static const String reminders = '/reminders';
+  static const String profileManagement = '/profile/manage';
   static const String settings = '/settings';
 
   static Route<dynamic> onGenerateRoute(RouteSettings routeSettings) {
@@ -91,6 +93,11 @@ abstract final class AppRouter {
         return MaterialPageRoute<void>(
           settings: routeSettings,
           builder: (_) => const RemindersScreen(),
+        );
+      case profileManagement:
+        return MaterialPageRoute<void>(
+          settings: routeSettings,
+          builder: (_) => const ProfileSettingsScreen(),
         );
       case settings:
         return MaterialPageRoute<void>(

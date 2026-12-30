@@ -67,8 +67,10 @@ lib/
     │   ├── domain/               # QuizTopic (4 topics) & 16 multiple-choice questions
     │   └── presentation/         # QuizController, QuizScreen & animated QuizResultsView
     ├── profile/
+    │   ├── domain/               # AppLanguage & ProfileDetails models
     │   └── presentation/
-    │       ├── screens/          # ProfileScreen (My Dashboard: progress, guides, scores, saved forms)
+    │       ├── controllers/      # ProfileController (persisted details & language)
+    │       ├── screens/          # ProfileScreen (My Dashboard) & ProfileSettingsScreen
     │       └── widgets/          # LearningProgressCard, GuidesSection, QuizScores & SavedForms sections
     ├── achievements/
     │   ├── domain/               # AchievementBadge, LearningMilestone, CompletionReward & DayActivity

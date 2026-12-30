@@ -16,6 +16,20 @@ class AuthUser {
     final parts = displayName.trim().split(RegExp(r'\s+'));
     return parts.first.isEmpty ? 'Guest' : parts.first;
   }
+
+  AuthUser copyWith({
+    String? id,
+    String? displayName,
+    String? email,
+    bool? isGuest,
+  }) {
+    return AuthUser(
+      id: id ?? this.id,
+      displayName: displayName ?? this.displayName,
+      email: email ?? this.email,
+      isGuest: isGuest ?? this.isGuest,
+    );
+  }
 }
 
 /// Typed exception surfaced when authentication fails with a user-facing message.

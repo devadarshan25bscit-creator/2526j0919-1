@@ -53,6 +53,19 @@ class AuthController extends ChangeNotifier {
     );
   }
 
+  void updateProfile({
+    required String displayName,
+    String? email,
+  }) {
+    final active = _currentUser;
+    if (active == null) return;
+    _currentUser = active.copyWith(
+      displayName: displayName.trim(),
+      email: email?.trim().isEmpty ?? true ? active.email : email!.trim(),
+    );
+    notifyListeners();
+  }
+
   void signOut() {
     _currentUser = null;
     _errorMessage = null;
