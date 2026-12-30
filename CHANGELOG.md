@@ -2,6 +2,26 @@
 
 ---
 
+## [b9d5c64] - 2026-12-30 13:00:00 IST
+
+- **Progression**: `e92cc81` --> `5367865` --> `b9d5c64`
+- **Old Commit Hash**: `e92cc81`
+- **New Commit Hash**: `b9d5c64`
+- **Timestamp (IST)**: `2026-12-30 13:00:00 IST`
+- **Commit Message**: `feat: add interactive step-by-step guide walkthrough and progress tracking`
+
+### Progression Summary
+Added `GuideProgressController` to track completed steps, active step index, progress percentage, and next pending step per guide across the app.
+Built `GuideWalkthroughScreen` with a gradient progress bar, tappable step timeline, animated focused step card with **Why this matters** explanations, **Next action** preview, and completion celebration card.
+Synced live step progress and a **Start / Continue / Review** button into `GuideDetailScreen` and `GuideInstructionsSection`, with clean `flutter analyze`, 29/29 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (48.7 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [e92cc81] - 2026-12-30 12:52:00 IST
 
 - **Progression**: `4fad501` --> `37203b4` --> `e92cc81`
