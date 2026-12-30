@@ -2,6 +2,27 @@
 
 ---
 
+## [bcda42a] - 2026-12-30 12:18:00 IST
+
+- **Progression**: `9e06470` --> `f5bddec` --> `bcda42a`
+- **Old Commit Hash**: `9e06470`
+- **New Commit Hash**: `bcda42a`
+- **Timestamp (IST)**: `2026-12-30 12:18:00 IST`
+- **Commit Message**: `feat: build Formly dashboard with guides, categories, and quick actions`
+
+### Progression Summary
+Added the modular `dashboard/` feature (`GuideCategory`, `FormGuide`, `GuidesRepository`, `InMemoryGuidesRepository`, `DashboardController`) seeded with 6 plain-English form guides.
+Built `DashboardScreen` with a time-aware greeting hero banner, live search bar, 4 interactive quick actions (including a **My Forms** sheet), selectable popular categories, featured guides carousel, and recently viewed guides list.
+Added `GuideDetailScreen` with a required-documents checklist and numbered key steps that automatically updates **Recently viewed guides** when opened.
+Verified clean `flutter analyze`, 21/21 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (47.9 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [9e06470] - 2026-12-30 12:11:00 IST
 
 - **Progression**: `335c97f` --> `5e83197` --> `9e06470`
