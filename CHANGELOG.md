@@ -2,6 +2,26 @@
 
 ---
 
+## [eca0391] - 2026-12-30 14:37:00 IST
+
+- **Progression**: `07667f8` --> `d5e8be4` --> `eca0391`
+- **Old Commit Hash**: `07667f8`
+- **New Commit Hash**: `eca0391`
+- **Timestamp (IST)**: `2026-12-30 14:37:00 IST`
+- **Commit Message**: `feat: add optional reminders and notification preferences`
+
+### Progression Summary
+Added `ReminderType`, `ReminderLeadTime`, `ReminderItem`, `NotificationPreferences`, and `RemindersController` backed by `FormlyLocalStore` persistence keys.
+Built `RemindersScreen` (master toggle, deadline/checklist/task toggles, quiet hours, lead time chips, and CRUD reminder cards) plus `showAddReminderSheet`.
+Wired quick entry points into `ProfileScreen`, `SettingsScreen`, and `GuideDetailScreen`'s bell action, with clean `flutter analyze`, 34/34 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (50.3 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [07667f8] - 2026-12-30 14:32:00 IST
 
 - **Progression**: `029fc5e` --> `4de7a8b` --> `07667f8`
