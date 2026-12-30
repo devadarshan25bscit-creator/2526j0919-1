@@ -2,6 +2,26 @@
 
 ---
 
+## [07667f8] - 2026-12-30 14:32:00 IST
+
+- **Progression**: `029fc5e` --> `4de7a8b` --> `07667f8`
+- **Old Commit Hash**: `029fc5e`
+- **New Commit Hash**: `07667f8`
+- **Timestamp (IST)**: `2026-12-30 14:32:00 IST`
+- **Commit Message**: `feat: persist bookmarks, checklists, progress, and recents locally`
+
+### Progression Summary
+Added `shared_preferences` and implemented `FormlyLocalStore` (`SharedPreferencesLocalStore` + `InMemoryLocalStore`) with strictly typed JSON serialization for on-device persistence.
+Wired automatic local persistence into `DashboardController` (bookmarks & recently viewed timestamps), `DocumentChecklistController` (Ready/Missing/N/A statuses), `GuideProgressController` (completed & active steps), and `FormlySearchController` (recent searches).
+Upgraded `SavedGuidesScreen` into a 3-tab hub (**Bookmarks**, **Checklists**, **Recent**) with an **On device** badge, verified clean `flutter analyze`, 32/32 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (50.0 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [029fc5e] - 2026-12-30 13:11:00 IST
 
 - **Progression**: `d0e68b5` --> `5a6b17f` --> `029fc5e`
