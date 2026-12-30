@@ -2,6 +2,27 @@
 
 ---
 
+## [98819b0] - 2026-12-30 15:09:04 IST
+
+- **Progression**: `0584e9b` --> `a1e444d` --> `98819b0`
+- **Old Commit Hash**: `0584e9b`
+- **New Commit Hash**: `98819b0`
+- **Timestamp (IST)**: `2026-12-30 15:09:04 IST`
+- **Commit Message**: `feat: add conversational Formly assistant grounded in verified guides`
+
+### Progression Summary
+Added `assistant` domain models (`AssistantRole`, `AssistantIntent`, `AssistantSuggestion`, `AssistantMessage`, `AssistantReply`) and deterministic offline `FormlyAssistantEngine` grounded strictly in Formly's verified `FormGuide` content.
+Built `AssistantController` and conversational `AssistantScreen` with verified-context banner, typing indicator, **Verified guide content** badges, tappable source guide cards, starter/contextual suggested prompts, and honest fallbacks for unmatched queries.
+Wired `AppRouter.assistant` (`/assistant`) with optional `FormGuide` context and added quick entry points in `DashboardScreen`, `GuideDetailScreen`, and `ProfileScreen`.
+Added `assistant_screen_test.dart`, updated `Readme.md`, verified clean `flutter analyze`, 41/41 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (50.8 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [0584e9b] - 2026-12-30 15:03:24 IST
 
 - **Progression**: `6e6fe49` --> `3888656` --> `0584e9b`
