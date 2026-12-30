@@ -40,8 +40,8 @@ lib/
     │   ├── data/                 # GuidesRepository & curated seed guides
     │   ├── domain/               # GuideCategory & FormGuide models
     │   └── presentation/
-    │       ├── controllers/      # DashboardController (search, category, recents, saved)
-    │       ├── screens/          # DashboardScreen & GuideDetailScreen (7 detailed sections)
+    │       ├── controllers/      # DashboardController & GuideProgressController
+    │       ├── screens/          # DashboardScreen, GuideDetailScreen & GuideWalkthroughScreen
     │       └── widgets/          # GreetingBanner, QuickActions, CategoryChip, GuideDetailSections
     ├── navigation/
     │   └── presentation/

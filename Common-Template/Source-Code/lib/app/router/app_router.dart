@@ -3,6 +3,7 @@ import 'package:formly/features/auth/presentation/screens/auth_screen.dart';
 import 'package:formly/features/auth/presentation/screens/guest_access_screen.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
 import 'package:formly/features/dashboard/presentation/screens/guide_detail_screen.dart';
+import 'package:formly/features/dashboard/presentation/screens/guide_walkthrough_screen.dart';
 import 'package:formly/features/navigation/presentation/screens/main_shell_screen.dart';
 import 'package:formly/features/forms/domain/form_item.dart';
 import 'package:formly/features/forms/presentation/screens/form_editor_screen.dart';
@@ -22,6 +23,7 @@ abstract final class AppRouter {
   static const String search = '/search';
   static const String forms = '/forms';
   static const String guideDetail = '/guides/detail';
+  static const String guideWalkthrough = '/guides/walkthrough';
   static const String formEditor = '/forms/editor';
   static const String settings = '/settings';
 
@@ -58,6 +60,12 @@ abstract final class AppRouter {
         return MaterialPageRoute<void>(
           settings: routeSettings,
           builder: (_) => GuideDetailScreen(guide: guide),
+        );
+      case guideWalkthrough:
+        final guide = routeSettings.arguments! as FormGuide;
+        return _fadeSlideRoute(
+          routeSettings,
+          GuideWalkthroughScreen(guide: guide),
         );
       case formEditor:
         final item = routeSettings.arguments is FormItem

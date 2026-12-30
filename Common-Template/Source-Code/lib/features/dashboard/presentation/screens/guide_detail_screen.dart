@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:formly/app/app_scope.dart';
+import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/core/theme/formly_palette.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
 import 'package:formly/features/dashboard/presentation/widgets/guide_detail_sections.dart';
+import 'package:formly/shared/widgets/app_button.dart';
 import 'package:formly/shared/widgets/app_card.dart';
 import 'package:formly/shared/widgets/app_icon_badge.dart';
 import 'package:formly/shared/widgets/app_scaffold.dart';
@@ -45,12 +47,28 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       palette,
       isDark: Theme.of(context).brightness == Brightness.dark,
     );
-    final dashboard = AppScope.of(context).dashboardController;
+    final scope = AppScope.of(context);
+    final dashboard = scope.dashboardController;
+    final progress = scope.guideProgressController;
 
     return ListenableBuilder(
-      listenable: dashboard,
+      listenable: Listenable.merge([dashboard, progress]),
       builder: (context, _) {
         final saved = dashboard.isSaved(guide.id);
+        final completedSteps = progress.completedStepsFor(guide.id);
+        final allDone = progress.isGuideCompleted(
+          guide.id,
+          guide.keySteps.length,
+        );
+        final nextStep = progress.nextPendingStep(
+          guide.id,
+          guide.keySteps.length,
+        );
+        final ctaLabel = allDone
+            ? 'Review Completed Guide'
+            : (completedSteps.isEmpty
+                  ? 'Start Step-by-Step Guide'
+                  : 'Continue Step ${nextStep + 1}');
         return AppScaffold(
           title: 'Guide Details',
           actions: [
@@ -161,7 +179,26 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
 
               if (guide.keySteps.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.lg),
-                GuideInstructionsSection(steps: guide.keySteps),
+                AppButton(
+                  label: ctaLabel,
+                  icon: allDone
+                      ? Icons.verified_rounded
+                      : Icons.play_arrow_rounded,
+                  expand: true,
+                  onPressed: () {
+                    Navigator.of(context).pushNamed(
+                      AppRouter.guideWalkthrough,
+                      arguments: guide,
+                    );
+                  },
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                GuideInstructionsSection(
+                  steps: guide.keySteps,
+                  completedSteps: completedSteps,
+                  onToggleStep: (index) =>
+                      progress.toggleStep(guide.id, index),
+                ),
               ],
 
               const SizedBox(height: AppSpacing.lg),

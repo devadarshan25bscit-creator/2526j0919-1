@@ -378,30 +378,61 @@ class GuideOfficialLinksSection extends StatelessWidget {
   }
 }
 
-/// Numbered step-by-step application instructions.
+/// Numbered step-by-step application instructions with live completion toggles.
 class GuideInstructionsSection extends StatelessWidget {
   const GuideInstructionsSection({
     super.key,
     required this.steps,
+    this.completedSteps = const <int>{},
+    this.onToggleStep,
   });
 
   final List<String> steps;
+  final Set<int> completedSteps;
+  final ValueChanged<int>? onToggleStep;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final palette = FormlyPalette.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final fraction = steps.isEmpty ? 0.0 : completedSteps.length / steps.length;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const AppSectionHeader(
+        AppSectionHeader(
           title: 'Application instructions',
-          subtitle: 'Follow these steps in order to submit smoothly',
+          subtitle: 'Tap a step to mark it complete',
+          trailing: StatusBadge(
+            label: '${completedSteps.length}/${steps.length} done',
+            color: completedSteps.length == steps.length && steps.isNotEmpty
+                ? palette.success.foreground
+                : colorScheme.primary,
+            backgroundColor:
+                completedSteps.length == steps.length && steps.isNotEmpty
+                ? palette.success.background
+                : colorScheme.primaryContainer,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+          child: LinearProgressIndicator(
+            value: fraction,
+            minHeight: 5,
+            backgroundColor: palette.surfaceMuted,
+            valueColor: AlwaysStoppedAnimation<Color>(
+              completedSteps.length == steps.length && steps.isNotEmpty
+                  ? palette.success.foreground
+                  : colorScheme.primary,
+            ),
+          ),
         ),
         const SizedBox(height: AppSpacing.sm),
         for (var i = 0; i < steps.length; i++) ...[
           AppCard(
+            onTap: onToggleStep == null ? null : () => onToggleStep!(i),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -410,21 +441,36 @@ class GuideInstructionsSection extends StatelessWidget {
                   height: 30,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: colorScheme.primaryContainer,
+                    color: completedSteps.contains(i)
+                        ? palette.success.background
+                        : colorScheme.primaryContainer,
                     shape: BoxShape.circle,
                   ),
-                  child: Text(
-                    '${i + 1}',
-                    style: textTheme.labelLarge?.copyWith(
-                      color: colorScheme.onPrimaryContainer,
-                    ),
-                  ),
+                  child: completedSteps.contains(i)
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: 16,
+                          color: palette.success.foreground,
+                        )
+                      : Text(
+                          '${i + 1}',
+                          style: textTheme.labelLarge?.copyWith(
+                            color: colorScheme.onPrimaryContainer,
+                          ),
+                        ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
                     steps[i],
-                    style: textTheme.bodyLarge,
+                    style: textTheme.bodyLarge?.copyWith(
+                      color: completedSteps.contains(i)
+                          ? palette.textTertiary
+                          : null,
+                      decoration: completedSteps.contains(i)
+                          ? TextDecoration.lineThrough
+                          : null,
+                    ),
                   ),
                 ),
               ],
