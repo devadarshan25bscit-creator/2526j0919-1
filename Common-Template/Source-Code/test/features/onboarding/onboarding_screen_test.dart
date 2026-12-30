@@ -3,7 +3,7 @@ import 'package:formly/app/formly_app.dart';
 import 'package:formly/app/router/app_router.dart';
 
 void main() {
-  testWidgets('Onboarding walks through all 3 slides and enters workspace', (
+  testWidgets('Onboarding walks through all 3 slides and opens auth', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -41,10 +41,10 @@ void main() {
     await tester.tap(find.text('Get Started'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Form Workspace'), findsOneWidget);
+    expect(find.text('Welcome back'), findsOneWidget);
   });
 
-  testWidgets('Skip button jumps directly from onboarding to home', (
+  testWidgets('Skip button jumps directly from onboarding to auth', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -55,6 +55,6 @@ void main() {
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Form Workspace'), findsOneWidget);
+    expect(find.text('Welcome back'), findsOneWidget);
   });
 }

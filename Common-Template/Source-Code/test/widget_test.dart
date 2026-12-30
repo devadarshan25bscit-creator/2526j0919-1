@@ -56,7 +56,13 @@ void main() {
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('Account'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Design System'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Design System'), findsOneWidget);
     expect(find.text('Indigo'), findsOneWidget);
     expect(find.text('Blue'), findsOneWidget);
@@ -72,11 +78,8 @@ void main() {
       of: find.byType(SegmentedButton<ThemeMode>),
       matching: find.text('Dark'),
     );
-    await tester.scrollUntilVisible(
-      darkThemeButton,
-      -200,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await tester.ensureVisible(darkThemeButton);
+    await tester.pumpAndSettle();
     await tester.tap(darkThemeButton);
     await tester.pumpAndSettle();
 

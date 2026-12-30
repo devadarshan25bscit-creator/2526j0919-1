@@ -1,4 +1,4 @@
-/// Reusable input validators for forms across the application.
+/// Reusable input validators for forms and authentication across Formly.
 abstract final class Validators {
   static String? requiredText(
     String? value, {
@@ -42,6 +42,28 @@ abstract final class Validators {
     final pattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
     if (!pattern.hasMatch(value!.trim())) {
       return 'Enter a valid email address.';
+    }
+    return null;
+  }
+
+  static String? strongPassword(String? value) {
+    final requiredError = requiredText(value, fieldName: 'Password');
+    if (requiredError != null) return requiredError;
+    final text = value!;
+    if (text.length < 8) {
+      return 'Password must be at least 8 characters.';
+    }
+    if (!RegExp('[A-Za-z]').hasMatch(text) || !RegExp(r'\d').hasMatch(text)) {
+      return 'Include at least one letter and one number.';
+    }
+    return null;
+  }
+
+  static String? confirmPassword(String? value, String original) {
+    final requiredError = requiredText(value, fieldName: 'Confirm password');
+    if (requiredError != null) return requiredError;
+    if (value != original) {
+      return 'Passwords do not match.';
     }
     return null;
   }

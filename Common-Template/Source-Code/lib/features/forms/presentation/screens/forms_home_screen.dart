@@ -48,15 +48,21 @@ class _FormsHomeScreenState extends State<FormsHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final controller = AppScope.of(context).formsController;
+    final scope = AppScope.of(context);
+    final controller = scope.formsController;
+    final auth = scope.authController;
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
     final palette = FormlyPalette.of(context);
 
     return ListenableBuilder(
-      listenable: controller,
+      listenable: Listenable.merge([controller, auth]),
       builder: (context, _) {
         final items = controller.filteredItems;
+        final user = auth.currentUser;
+        final heroTitle = user == null
+            ? 'Form Workspace'
+            : 'Welcome, ${user.firstName}';
 
         return AppScaffold(
           titleWidget: FormlyWordmark(
@@ -105,11 +111,35 @@ class _FormsHomeScreenState extends State<FormsHomeScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Form Workspace',
+                                      heroTitle,
                                       style: textTheme.titleLarge?.copyWith(
                                         color: Colors.white,
                                       ),
                                     ),
+                                    if (user?.isGuest ?? false) ...[
+                                      const SizedBox(height: 4),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white.withValues(
+                                            alpha: 0.2,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            AppSpacing.radiusPill,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          'Guest session',
+                                          style: textTheme.labelSmall?.copyWith(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                     const SizedBox(height: 2),
                                     Text(
                                       AppConstants.appTagline,

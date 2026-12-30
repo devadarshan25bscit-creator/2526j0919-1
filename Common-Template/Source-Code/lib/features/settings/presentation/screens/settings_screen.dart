@@ -19,7 +19,9 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeController = AppScope.of(context).themeController;
+    final scope = AppScope.of(context);
+    final themeController = scope.themeController;
+    final auth = scope.authController;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final palette = FormlyPalette.of(context);
@@ -27,11 +29,73 @@ class SettingsScreen extends StatelessWidget {
     return AppScaffold(
       title: 'Settings',
       body: ListenableBuilder(
-        listenable: themeController,
+        listenable: Listenable.merge([themeController, auth]),
         builder: (context, _) {
+          final user = auth.currentUser;
           return ListView(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
             children: [
+              const AppSectionHeader(
+                title: 'Account',
+                subtitle: 'Manage your Formly session',
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              AppCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        AppIconBadge(
+                          icon: (user?.isGuest ?? true)
+                              ? Icons.person_outline_rounded
+                              : Icons.verified_user_rounded,
+                          size: 42,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                user?.displayName ?? 'Not signed in',
+                                style: textTheme.titleSmall,
+                              ),
+                              Text(
+                                user == null
+                                    ? 'Sign in or explore as a guest'
+                                    : (user.isGuest
+                                          ? 'Guest session (local only)'
+                                          : (user.email ?? '')),
+                                style: textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppButton(
+                      label: user == null
+                          ? 'Sign In or Register'
+                          : (user.isGuest ? 'Switch to Account' : 'Sign Out'),
+                      icon: user == null
+                          ? Icons.login_rounded
+                          : Icons.logout_rounded,
+                      variant: AppButtonVariant.secondary,
+                      expand: true,
+                      onPressed: () {
+                        auth.signOut();
+                        Navigator.of(context).pushNamedAndRemoveUntil(
+                          AppRouter.auth,
+                          (_) => false,
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
               const AppSectionHeader(
                 title: 'Appearance',
                 subtitle: 'Switch between light, dark, or system theme',

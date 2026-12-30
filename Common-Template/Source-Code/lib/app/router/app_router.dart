@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:formly/features/auth/presentation/screens/auth_screen.dart';
+import 'package:formly/features/auth/presentation/screens/guest_access_screen.dart';
 import 'package:formly/features/forms/domain/form_item.dart';
 import 'package:formly/features/forms/presentation/screens/form_editor_screen.dart';
 import 'package:formly/features/forms/presentation/screens/forms_home_screen.dart';
@@ -10,6 +12,8 @@ import 'package:formly/features/splash/presentation/screens/splash_screen.dart';
 abstract final class AppRouter {
   static const String splash = '/splash';
   static const String onboarding = '/onboarding';
+  static const String auth = '/auth';
+  static const String guestAccess = '/auth/guest';
   static const String home = '/';
   static const String formEditor = '/forms/editor';
   static const String settings = '/settings';
@@ -17,38 +21,18 @@ abstract final class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings routeSettings) {
     switch (routeSettings.name) {
       case splash:
-        return PageRouteBuilder<void>(
-          settings: routeSettings,
-          pageBuilder: (_, _, _) => const SplashScreen(),
-          transitionsBuilder: (_, animation, _, child) =>
-              FadeTransition(opacity: animation, child: child),
-        );
+        return _fadeRoute(routeSettings, const SplashScreen());
       case onboarding:
-        return PageRouteBuilder<void>(
-          settings: routeSettings,
-          transitionDuration: const Duration(milliseconds: 360),
-          pageBuilder: (_, _, _) => const OnboardingScreen(),
-          transitionsBuilder: (_, animation, _, child) => FadeTransition(
-            opacity: CurvedAnimation(
-              parent: animation,
-              curve: Curves.easeOutCubic,
-            ),
-            child: child,
-          ),
-        );
+        return _fadeRoute(routeSettings, const OnboardingScreen());
+      case auth:
+        final mode = routeSettings.arguments is AuthMode
+            ? routeSettings.arguments! as AuthMode
+            : AuthMode.login;
+        return _fadeSlideRoute(routeSettings, AuthScreen(initialMode: mode));
+      case guestAccess:
+        return _fadeSlideRoute(routeSettings, const GuestAccessScreen());
       case home:
-        return PageRouteBuilder<void>(
-          settings: routeSettings,
-          transitionDuration: const Duration(milliseconds: 360),
-          pageBuilder: (_, _, _) => const FormsHomeScreen(),
-          transitionsBuilder: (_, animation, _, child) => FadeTransition(
-            opacity: CurvedAnimation(
-              parent: animation,
-              curve: Curves.easeOutCubic,
-            ),
-            child: child,
-          ),
-        );
+        return _fadeRoute(routeSettings, const FormsHomeScreen());
       case formEditor:
         final item = routeSettings.arguments is FormItem
             ? routeSettings.arguments! as FormItem
@@ -63,10 +47,49 @@ abstract final class AppRouter {
           builder: (_) => const SettingsScreen(),
         );
       default:
-        return MaterialPageRoute<void>(
-          settings: routeSettings,
-          builder: (_) => const FormsHomeScreen(),
-        );
+        return _fadeRoute(routeSettings, const FormsHomeScreen());
     }
+  }
+
+  static PageRouteBuilder<void> _fadeRoute(
+    RouteSettings settings,
+    Widget child,
+  ) {
+    return PageRouteBuilder<void>(
+      settings: settings,
+      transitionDuration: const Duration(milliseconds: 340),
+      pageBuilder: (_, _, _) => child,
+      transitionsBuilder: (_, animation, _, page) => FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+        child: page,
+      ),
+    );
+  }
+
+  static PageRouteBuilder<void> _fadeSlideRoute(
+    RouteSettings settings,
+    Widget child,
+  ) {
+    return PageRouteBuilder<void>(
+      settings: settings,
+      transitionDuration: const Duration(milliseconds: 340),
+      pageBuilder: (_, _, _) => child,
+      transitionsBuilder: (_, animation, _, page) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 0.05),
+              end: Offset.zero,
+            ).animate(curved),
+            child: page,
+          ),
+        );
+      },
+    );
   }
 }

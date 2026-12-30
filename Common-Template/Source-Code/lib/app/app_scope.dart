@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:formly/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
 import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
 
@@ -6,11 +7,13 @@ import 'package:formly/features/settings/presentation/controllers/theme_controll
 class AppScope extends InheritedWidget {
   const AppScope({
     super.key,
+    required this.authController,
     required this.formsController,
     required this.themeController,
     required super.child,
   });
 
+  final AuthController authController;
   final FormsController formsController;
   final ThemeController themeController;
 
@@ -22,7 +25,8 @@ class AppScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(covariant AppScope oldWidget) {
-    return formsController != oldWidget.formsController ||
+    return authController != oldWidget.authController ||
+        formsController != oldWidget.formsController ||
         themeController != oldWidget.themeController;
   }
 }

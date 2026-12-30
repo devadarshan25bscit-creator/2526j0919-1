@@ -29,6 +29,13 @@ lib/
     │   └── presentation/
     │       ├── screens/          # OnboardingScreen (Skip, Back, Next / Get Started)
     │       └── widgets/          # OnboardingIllustrations & animated page indicator
+    ├── auth/
+    │   ├── data/                 # AuthRepository contract & InMemoryAuthRepository
+    │   ├── domain/               # AuthUser model & AuthException
+    │   └── presentation/
+    │       ├── controllers/      # AuthController (signIn, register, guest, signOut)
+    │       ├── screens/          # AuthScreen (Login / Register) & GuestAccessScreen
+    │       └── widgets/          # AuthHeader, AuthErrorBanner, PasswordField
     ├── forms/
     │   ├── data/                 # Repository interface, in-memory impl, seed data
     │   ├── domain/               # Immutable FormItem model and FormStatus enum

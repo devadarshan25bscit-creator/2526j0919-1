@@ -3,6 +3,8 @@ import 'package:formly/app/app_scope.dart';
 import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_constants.dart';
 import 'package:formly/core/theme/app_theme.dart';
+import 'package:formly/features/auth/data/auth_repository.dart';
+import 'package:formly/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:formly/features/forms/data/forms_repository.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
 import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
@@ -11,10 +13,12 @@ import 'package:formly/features/settings/presentation/controllers/theme_controll
 class FormlyApp extends StatefulWidget {
   const FormlyApp({
     super.key,
+    this.authRepository,
     this.formsRepository,
     this.initialRoute = AppRouter.splash,
   });
 
+  final AuthRepository? authRepository;
   final FormsRepository? formsRepository;
   final String initialRoute;
 
@@ -23,12 +27,16 @@ class FormlyApp extends StatefulWidget {
 }
 
 class _FormlyAppState extends State<FormlyApp> {
+  late final AuthController _authController;
   late final FormsController _formsController;
   late final ThemeController _themeController;
 
   @override
   void initState() {
     super.initState();
+    _authController = AuthController(
+      repository: widget.authRepository ?? InMemoryAuthRepository(),
+    );
     _formsController = FormsController(
       repository: widget.formsRepository ?? InMemoryFormsRepository(),
     );
@@ -37,6 +45,7 @@ class _FormlyAppState extends State<FormlyApp> {
 
   @override
   void dispose() {
+    _authController.dispose();
     _formsController.dispose();
     _themeController.dispose();
     super.dispose();
@@ -45,6 +54,7 @@ class _FormlyAppState extends State<FormlyApp> {
   @override
   Widget build(BuildContext context) {
     return AppScope(
+      authController: _authController,
       formsController: _formsController,
       themeController: _themeController,
       child: ListenableBuilder(
