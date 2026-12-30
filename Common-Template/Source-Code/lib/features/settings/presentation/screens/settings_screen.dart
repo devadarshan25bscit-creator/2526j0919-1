@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:formly/app/app_scope.dart';
+import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_constants.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/core/theme/app_colors.dart';
 import 'package:formly/core/theme/formly_palette.dart';
+import 'package:formly/shared/widgets/app_button.dart';
 import 'package:formly/shared/widgets/app_card.dart';
 import 'package:formly/shared/widgets/app_icon_badge.dart';
 import 'package:formly/shared/widgets/app_scaffold.dart';
@@ -159,6 +161,16 @@ class SettingsScreen extends StatelessWidget {
                     Text(
                       AppConstants.appTagline,
                       style: textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppButton(
+                      label: 'Replay Intro Tour',
+                      icon: Icons.explore_outlined,
+                      variant: AppButtonVariant.tonal,
+                      expand: true,
+                      onPressed: () {
+                        Navigator.of(context).pushNamed(AppRouter.onboarding);
+                      },
                     ),
                   ],
                 ),

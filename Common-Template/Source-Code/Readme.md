@@ -24,6 +24,11 @@ lib/
 └── features/
     ├── splash/
     │   └── presentation/screens/ # Branded animated SplashScreen
+    ├── onboarding/
+    │   ├── domain/               # OnboardingPageData & 3 curated intro slides
+    │   └── presentation/
+    │       ├── screens/          # OnboardingScreen (Skip, Back, Next / Get Started)
+    │       └── widgets/          # OnboardingIllustrations & animated page indicator
     ├── forms/
     │   ├── data/                 # Repository interface, in-memory impl, seed data
     │   ├── domain/               # Immutable FormItem model and FormStatus enum

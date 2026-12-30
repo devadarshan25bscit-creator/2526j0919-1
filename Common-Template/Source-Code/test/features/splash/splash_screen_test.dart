@@ -4,7 +4,7 @@ import 'package:formly/core/constants/app_constants.dart';
 import 'package:formly/shared/widgets/formly_logo.dart';
 
 void main() {
-  testWidgets('Splash screen shows Formly branding and navigates home', (
+  testWidgets('Splash screen shows Formly branding and opens onboarding', (
     tester,
   ) async {
     await tester.pumpWidget(const FormlyApp());
@@ -18,7 +18,8 @@ void main() {
     await tester.pump(AppConstants.splashDuration);
     await tester.pumpAndSettle();
 
-    expect(find.text('Form Workspace'), findsOneWidget);
-    expect(find.text('Customer Feedback'), findsOneWidget);
+    expect(find.text('Smart forms, cleanly organized'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
   });
 }

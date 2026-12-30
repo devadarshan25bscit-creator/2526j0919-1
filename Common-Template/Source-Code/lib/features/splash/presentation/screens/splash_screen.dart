@@ -80,7 +80,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   void _handleStatusChanged(AnimationStatus status) {
     if (status == AnimationStatus.completed && widget.autoNavigate && mounted) {
-      Navigator.of(context).pushReplacementNamed(AppRouter.home);
+      Navigator.of(context).pushReplacementNamed(AppRouter.onboarding);
     }
   }
 
