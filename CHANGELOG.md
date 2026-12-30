@@ -2,6 +2,27 @@
 
 ---
 
+## [335c97f] - 2026-12-30 12:02:00 IST
+
+- **Progression**: `7e234cf` --> `5f34197` --> `335c97f`
+- **Old Commit Hash**: `7e234cf`
+- **New Commit Hash**: `335c97f`
+- **Timestamp (IST)**: `2026-12-30 12:02:00 IST`
+- **Commit Message**: `feat: add 3-screen onboarding flow with custom illustrations`
+
+### Progression Summary
+Added a 3-step onboarding journey (`OnboardingPageData`, `OnboardingScreen`, `OnboardingPageIndicator`) introducing Formly, its benefits, and how to read forms at a glance.
+Created 3 bespoke theme-aware vector illustrations (`OnboardingIllustration`) matching Formly's blue, white, and indigo visual identity in light and dark modes.
+Wired `AppRouter.onboarding` after the splash screen, added a **Replay Intro Tour** button in Settings, and included `Skip`, `Back`, `Next`, and `Get Started` controls.
+Verified clean `flutter analyze`, 14/14 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (47.4 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [7e234cf] - 2026-12-30 11:57:00 IST
 
 - **Progression**: `adb7bd8` --> `123564c` --> `7e234cf`
