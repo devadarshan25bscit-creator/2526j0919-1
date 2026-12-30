@@ -4,6 +4,7 @@ import 'package:formly/features/dashboard/presentation/controllers/dashboard_con
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
 import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
 import 'package:formly/features/quiz/presentation/controllers/quiz_controller.dart';
+import 'package:formly/features/search/presentation/controllers/formly_search_controller.dart';
 import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
 
 /// Holds app-level controllers and exposes them down the widget tree.
@@ -15,6 +16,7 @@ class AppScope extends InheritedWidget {
     required this.dashboardController,
     required this.formsController,
     required this.quizController,
+    required this.searchController,
     required this.themeController,
     required super.child,
   });
@@ -24,6 +26,7 @@ class AppScope extends InheritedWidget {
   final DashboardController dashboardController;
   final FormsController formsController;
   final QuizController quizController;
+  final FormlySearchController searchController;
   final ThemeController themeController;
 
   static AppScope of(BuildContext context) {
@@ -39,6 +42,7 @@ class AppScope extends InheritedWidget {
         dashboardController != oldWidget.dashboardController ||
         formsController != oldWidget.formsController ||
         quizController != oldWidget.quizController ||
+        searchController != oldWidget.searchController ||
         themeController != oldWidget.themeController;
   }
 }

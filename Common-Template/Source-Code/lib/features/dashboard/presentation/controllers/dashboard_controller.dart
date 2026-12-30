@@ -51,7 +51,8 @@ class DashboardController extends ChangeNotifier {
           query.isEmpty ||
           guide.title.toLowerCase().contains(query) ||
           guide.subtitle.toLowerCase().contains(query) ||
-          guide.category.label.toLowerCase().contains(query);
+          guide.category.label.toLowerCase().contains(query) ||
+          guide.keywords.any((k) => k.toLowerCase().contains(query));
       return matchesCategory && matchesQuery;
     }).toList(growable: false);
   }

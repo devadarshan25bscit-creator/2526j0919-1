@@ -72,6 +72,7 @@ class FormGuide {
     required this.isFeatured,
     required this.checklist,
     required this.keySteps,
+    this.keywords = const [],
     this.lastViewedAt,
   });
 
@@ -84,6 +85,7 @@ class FormGuide {
   final bool isFeatured;
   final List<String> checklist;
   final List<String> keySteps;
+  final List<String> keywords;
   final DateTime? lastViewedAt;
 
   FormGuide copyWith({
@@ -99,6 +101,7 @@ class FormGuide {
       isFeatured: isFeatured,
       checklist: checklist,
       keySteps: keySteps,
+      keywords: keywords,
       lastViewedAt: lastViewedAt ?? this.lastViewedAt,
     );
   }

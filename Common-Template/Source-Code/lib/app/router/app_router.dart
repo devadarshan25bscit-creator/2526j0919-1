@@ -8,6 +8,7 @@ import 'package:formly/features/forms/domain/form_item.dart';
 import 'package:formly/features/forms/presentation/screens/form_editor_screen.dart';
 import 'package:formly/features/forms/presentation/screens/forms_home_screen.dart';
 import 'package:formly/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:formly/features/search/presentation/screens/formly_search_screen.dart';
 import 'package:formly/features/settings/presentation/screens/settings_screen.dart';
 import 'package:formly/features/splash/presentation/screens/splash_screen.dart';
 
@@ -18,6 +19,7 @@ abstract final class AppRouter {
   static const String auth = '/auth';
   static const String guestAccess = '/auth/guest';
   static const String home = '/';
+  static const String search = '/search';
   static const String forms = '/forms';
   static const String guideDetail = '/guides/detail';
   static const String formEditor = '/forms/editor';
@@ -38,6 +40,14 @@ abstract final class AppRouter {
         return _fadeSlideRoute(routeSettings, const GuestAccessScreen());
       case home:
         return _fadeRoute(routeSettings, const MainShellScreen());
+      case search:
+        final initialQuery = routeSettings.arguments is String
+            ? routeSettings.arguments! as String
+            : null;
+        return _fadeSlideRoute(
+          routeSettings,
+          FormlySearchScreen(initialQuery: initialQuery),
+        );
       case forms:
         return MaterialPageRoute<void>(
           settings: routeSettings,

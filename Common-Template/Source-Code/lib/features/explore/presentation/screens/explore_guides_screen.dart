@@ -55,6 +55,17 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
 
         return AppScaffold(
           title: 'Explore Guides',
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: AppSpacing.xs),
+              child: IconButton(
+                tooltip: 'Open full search',
+                icon: const Icon(Icons.manage_search_rounded),
+                onPressed: () =>
+                    Navigator.of(context).pushNamed(AppRouter.search),
+              ),
+            ),
+          ],
           body: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(

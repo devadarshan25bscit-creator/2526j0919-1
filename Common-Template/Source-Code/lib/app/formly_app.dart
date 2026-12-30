@@ -11,6 +11,7 @@ import 'package:formly/features/forms/data/forms_repository.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
 import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
 import 'package:formly/features/quiz/presentation/controllers/quiz_controller.dart';
+import 'package:formly/features/search/presentation/controllers/formly_search_controller.dart';
 import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
 
 /// Root widget wiring app-wide scope, theming, and navigation.
@@ -38,6 +39,7 @@ class _FormlyAppState extends State<FormlyApp> {
   late final DashboardController _dashboardController;
   late final FormsController _formsController;
   late final QuizController _quizController;
+  late final FormlySearchController _searchController;
   late final ThemeController _themeController;
 
   @override
@@ -54,6 +56,7 @@ class _FormlyAppState extends State<FormlyApp> {
       repository: widget.formsRepository ?? InMemoryFormsRepository(),
     );
     _quizController = QuizController();
+    _searchController = FormlySearchController();
     _themeController = ThemeController();
   }
 
@@ -64,6 +67,7 @@ class _FormlyAppState extends State<FormlyApp> {
     _dashboardController.dispose();
     _formsController.dispose();
     _quizController.dispose();
+    _searchController.dispose();
     _themeController.dispose();
     super.dispose();
   }
@@ -76,6 +80,7 @@ class _FormlyAppState extends State<FormlyApp> {
       dashboardController: _dashboardController,
       formsController: _formsController,
       quizController: _quizController,
+      searchController: _searchController,
       themeController: _themeController,
       child: ListenableBuilder(
         listenable: _themeController,

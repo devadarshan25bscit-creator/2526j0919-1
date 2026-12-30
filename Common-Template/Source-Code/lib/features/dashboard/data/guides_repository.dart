@@ -49,6 +49,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Fill name fields exactly as printed on official IDs.',
           'Save your appointment reference number after submitting.',
         ],
+        keywords: const ['passport', 'renewal', 'travel', 'visa', 'id', 'citizenship'],
       ),
       const FormGuide(
         id: 'guide-voter-id',
@@ -69,6 +70,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Check spelling of parents or guardian names carefully.',
           'Keep the acknowledgment slip to track card dispatch.',
         ],
+        keywords: ['voter', 'election', 'id', 'address', 'government'],
       ),
 
       // Education (2)
@@ -92,6 +94,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Draft short-answer essays separately and proofread.',
           'Upload legible PDF or image scans under file limits.',
         ],
+        keywords: const ['scholarship', 'grant', 'financial aid', 'student', 'tuition', 'college'],
       ),
       const FormGuide(
         id: 'guide-admission',
@@ -112,6 +115,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Enter grades accurately as shown on your mark sheet.',
           'Download the confirmed application PDF before closing.',
         ],
+        keywords: ['admission', 'university', 'college', 'enrollment', 'transcript', 'student'],
       ),
 
       // Employment (2)
@@ -134,6 +138,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Use concise bullet points for key achievements.',
           'Verify phone number and email before final review.',
         ],
+        keywords: ['job', 'resume', 'cv', 'career', 'interview', 'hiring', 'references'],
       ),
       const FormGuide(
         id: 'guide-onboarding',
@@ -154,6 +159,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Review policy acknowledgments before signing digitally.',
           'Submit forms prior to your start date to avoid payroll lag.',
         ],
+        keywords: ['onboarding', 'hr', 'payroll', 'direct deposit', 'employee', 'tax'],
       ),
 
       // Banking (2)
@@ -177,6 +183,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Complete KYC verification accurately for fast approval.',
           'Add a nominee so account records stay complete.',
         ],
+        keywords: const ['bank', 'kyc', 'savings', 'checking', 'nominee', 'account'],
       ),
       const FormGuide(
         id: 'guide-loan',
@@ -197,6 +204,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Compare interest rates and tenure terms carefully.',
           'Review total repayment summary before accepting.',
         ],
+        keywords: ['loan', 'credit', 'mortgage', 'emi', 'income', 'bank statement'],
       ),
 
       // Certificates (2)
@@ -219,6 +227,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Ensure parent names match their ID proofs verbatim.',
           'Choose digital copy, postal delivery, or office pickup.',
         ],
+        keywords: ['birth', 'certificate', 'hospital', 'parents', 'official record'],
       ),
       const FormGuide(
         id: 'guide-income-cert',
@@ -239,6 +248,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Verify certificate validity period for your target form.',
           'Save your application ID to download once issued.',
         ],
+        keywords: ['income', 'residence', 'domicile', 'certificate', 'address proof', 'subsidy'],
       ),
 
       // Personal Documents (2)
@@ -262,6 +272,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'List dates of service alongside itemized invoice totals.',
           'Retain a copy of the submitted claim for follow-ups.',
         ],
+        keywords: const ['health', 'insurance', 'claim', 'medical', 'hospital', 'reimbursement'],
       ),
       const FormGuide(
         id: 'guide-lease',
@@ -282,6 +293,7 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Note lease duration and renewal notice window.',
           'Keep a signed copy of both lease and move-in photos.',
         ],
+        keywords: ['lease', 'rent', 'rental', 'tenant', 'deposit', 'apartment', 'housing'],
       ),
     ];
   }

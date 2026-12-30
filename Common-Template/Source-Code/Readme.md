@@ -53,6 +53,10 @@ lib/
     │       └── widgets/          # CategoryBrowseCard (2-column visual category cards)
     ├── saved/
     │   └── presentation/screens/ # SavedGuidesScreen (bookmarked guides)
+    ├── search/
+    │   └── presentation/
+    │       ├── controllers/      # FormlySearchController (instant search, suggestions, recents)
+    │       └── screens/          # FormlySearchScreen (multi-field search & empty states)
     ├── quiz/
     │   ├── domain/               # QuizQuestion & curated form knowledge quiz
     │   └── presentation/         # QuizController & QuizScreen

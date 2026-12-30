@@ -161,6 +161,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
             showShadow: true,
           ),
           actions: [
+            IconButton.outlined(
+              tooltip: 'Open search',
+              style: IconButton.styleFrom(
+                side: BorderSide(color: palette.border),
+                backgroundColor: colorScheme.surface,
+              ),
+              icon: const Icon(Icons.search_rounded, size: AppSpacing.iconMd),
+              onPressed: () =>
+                  Navigator.of(context).pushNamed(AppRouter.search),
+            ),
+            const SizedBox(width: AppSpacing.xs),
             Padding(
               padding: const EdgeInsets.only(right: AppSpacing.xs),
               child: IconButton.outlined(
