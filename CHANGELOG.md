@@ -2,6 +2,27 @@
 
 ---
 
+## [0584e9b] - 2026-12-30 15:03:24 IST
+
+- **Progression**: `6e6fe49` --> `3888656` --> `0584e9b`
+- **Old Commit Hash**: `6e6fe49`
+- **New Commit Hash**: `0584e9b`
+- **Timestamp (IST)**: `2026-12-30 15:03:24 IST`
+- **Commit Message**: `feat: add personal dashboard with learning progress and persisted quiz stats`
+
+### Progression Summary
+Added `readQuizStatsJson()` / `writeQuizStatsJson()` to `FormlyLocalStore` (`InMemoryLocalStore` & `SharedPreferencesLocalStore`) and upgraded `QuizController` with `QuizAttempt`, persisted best scores, per-topic bests, recent attempts history, and mastery/average metrics.
+Created modular personal dashboard widgets under `features/profile/presentation/widgets/` (`PersonalLearningProgressCard`, `PersonalGuidesSection`, `PersonalQuizScoresSection`, `PersonalSavedFormsSection`).
+Upgraded `ProfileScreen` into **My Dashboard** with live updates for completed/in-progress guides, quiz scores, saved forms, bookmarked guides, and learning progress while keeping preferences and shortcuts intact.
+Added `personal_dashboard_test.dart`, updated `main_shell_test.dart` and `Readme.md`, verified clean `flutter analyze`, 39/39 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (50.7 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [6e6fe49] - 2026-12-30 14:53:30 IST
 
 - **Progression**: `8663057` --> `3b66502` --> `6e6fe49`
