@@ -36,6 +36,13 @@ lib/
     │       ├── controllers/      # AuthController (signIn, register, guest, signOut)
     │       ├── screens/          # AuthScreen (Login / Register) & GuestAccessScreen
     │       └── widgets/          # AuthHeader, AuthErrorBanner, PasswordField
+    ├── dashboard/
+    │   ├── data/                 # GuidesRepository & curated seed guides
+    │   ├── domain/               # GuideCategory & FormGuide models
+    │   └── presentation/
+    │       ├── controllers/      # DashboardController (search, category, recently viewed)
+    │       ├── screens/          # DashboardScreen & GuideDetailScreen
+    │       └── widgets/          # GreetingBanner, QuickActions, CategoryChip, Featured/Recent cards
     ├── forms/
     │   ├── data/                 # Repository interface, in-memory impl, seed data
     │   ├── domain/               # Immutable FormItem model and FormStatus enum

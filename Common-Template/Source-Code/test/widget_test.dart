@@ -7,7 +7,7 @@ void main() {
   testWidgets('Formly home renders seeded forms and supports creating a form', (
     tester,
   ) async {
-    await tester.pumpWidget(const FormlyApp(initialRoute: AppRouter.home));
+    await tester.pumpWidget(const FormlyApp(initialRoute: AppRouter.forms));
 
     expect(find.text('Formly'), findsOneWidget);
     expect(find.text('Customer Feedback'), findsOneWidget);

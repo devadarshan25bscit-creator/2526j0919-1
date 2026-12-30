@@ -5,6 +5,8 @@ import 'package:formly/core/constants/app_constants.dart';
 import 'package:formly/core/theme/app_theme.dart';
 import 'package:formly/features/auth/data/auth_repository.dart';
 import 'package:formly/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:formly/features/dashboard/data/guides_repository.dart';
+import 'package:formly/features/dashboard/presentation/controllers/dashboard_controller.dart';
 import 'package:formly/features/forms/data/forms_repository.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
 import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
@@ -14,11 +16,13 @@ class FormlyApp extends StatefulWidget {
   const FormlyApp({
     super.key,
     this.authRepository,
+    this.guidesRepository,
     this.formsRepository,
     this.initialRoute = AppRouter.splash,
   });
 
   final AuthRepository? authRepository;
+  final GuidesRepository? guidesRepository;
   final FormsRepository? formsRepository;
   final String initialRoute;
 
@@ -28,6 +32,7 @@ class FormlyApp extends StatefulWidget {
 
 class _FormlyAppState extends State<FormlyApp> {
   late final AuthController _authController;
+  late final DashboardController _dashboardController;
   late final FormsController _formsController;
   late final ThemeController _themeController;
 
@@ -36,6 +41,9 @@ class _FormlyAppState extends State<FormlyApp> {
     super.initState();
     _authController = AuthController(
       repository: widget.authRepository ?? InMemoryAuthRepository(),
+    );
+    _dashboardController = DashboardController(
+      repository: widget.guidesRepository ?? InMemoryGuidesRepository(),
     );
     _formsController = FormsController(
       repository: widget.formsRepository ?? InMemoryFormsRepository(),
@@ -46,6 +54,7 @@ class _FormlyAppState extends State<FormlyApp> {
   @override
   void dispose() {
     _authController.dispose();
+    _dashboardController.dispose();
     _formsController.dispose();
     _themeController.dispose();
     super.dispose();
@@ -55,6 +64,7 @@ class _FormlyAppState extends State<FormlyApp> {
   Widget build(BuildContext context) {
     return AppScope(
       authController: _authController,
+      dashboardController: _dashboardController,
       formsController: _formsController,
       themeController: _themeController,
       child: ListenableBuilder(

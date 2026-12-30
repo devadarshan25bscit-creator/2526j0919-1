@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:formly/features/auth/presentation/screens/auth_screen.dart';
 import 'package:formly/features/auth/presentation/screens/guest_access_screen.dart';
+import 'package:formly/features/dashboard/domain/guide_models.dart';
+import 'package:formly/features/dashboard/presentation/screens/dashboard_screen.dart';
+import 'package:formly/features/dashboard/presentation/screens/guide_detail_screen.dart';
 import 'package:formly/features/forms/domain/form_item.dart';
 import 'package:formly/features/forms/presentation/screens/form_editor_screen.dart';
 import 'package:formly/features/forms/presentation/screens/forms_home_screen.dart';
@@ -15,6 +18,8 @@ abstract final class AppRouter {
   static const String auth = '/auth';
   static const String guestAccess = '/auth/guest';
   static const String home = '/';
+  static const String forms = '/forms';
+  static const String guideDetail = '/guides/detail';
   static const String formEditor = '/forms/editor';
   static const String settings = '/settings';
 
@@ -32,7 +37,18 @@ abstract final class AppRouter {
       case guestAccess:
         return _fadeSlideRoute(routeSettings, const GuestAccessScreen());
       case home:
-        return _fadeRoute(routeSettings, const FormsHomeScreen());
+        return _fadeRoute(routeSettings, const DashboardScreen());
+      case forms:
+        return MaterialPageRoute<void>(
+          settings: routeSettings,
+          builder: (_) => const FormsHomeScreen(),
+        );
+      case guideDetail:
+        final guide = routeSettings.arguments! as FormGuide;
+        return MaterialPageRoute<void>(
+          settings: routeSettings,
+          builder: (_) => GuideDetailScreen(guide: guide),
+        );
       case formEditor:
         final item = routeSettings.arguments is FormItem
             ? routeSettings.arguments! as FormItem
@@ -47,7 +63,7 @@ abstract final class AppRouter {
           builder: (_) => const SettingsScreen(),
         );
       default:
-        return _fadeRoute(routeSettings, const FormsHomeScreen());
+        return _fadeRoute(routeSettings, const DashboardScreen());
     }
   }
 
