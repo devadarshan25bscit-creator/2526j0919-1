@@ -12,9 +12,11 @@ class FormlyApp extends StatefulWidget {
   const FormlyApp({
     super.key,
     this.formsRepository,
+    this.initialRoute = AppRouter.splash,
   });
 
   final FormsRepository? formsRepository;
+  final String initialRoute;
 
   @override
   State<FormlyApp> createState() => _FormlyAppState();
@@ -54,7 +56,7 @@ class _FormlyAppState extends State<FormlyApp> {
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: _themeController.themeMode,
-            initialRoute: AppRouter.home,
+            initialRoute: widget.initialRoute,
             onGenerateRoute: AppRouter.onGenerateRoute,
           );
         },

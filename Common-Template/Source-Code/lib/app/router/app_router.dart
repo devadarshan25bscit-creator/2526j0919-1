@@ -3,19 +3,36 @@ import 'package:formly/features/forms/domain/form_item.dart';
 import 'package:formly/features/forms/presentation/screens/form_editor_screen.dart';
 import 'package:formly/features/forms/presentation/screens/forms_home_screen.dart';
 import 'package:formly/features/settings/presentation/screens/settings_screen.dart';
+import 'package:formly/features/splash/presentation/screens/splash_screen.dart';
 
 /// Centralized named route configuration for Formly.
 abstract final class AppRouter {
+  static const String splash = '/splash';
   static const String home = '/';
   static const String formEditor = '/forms/editor';
   static const String settings = '/settings';
 
   static Route<dynamic> onGenerateRoute(RouteSettings routeSettings) {
     switch (routeSettings.name) {
-      case home:
-        return MaterialPageRoute<void>(
+      case splash:
+        return PageRouteBuilder<void>(
           settings: routeSettings,
-          builder: (_) => const FormsHomeScreen(),
+          pageBuilder: (_, _, _) => const SplashScreen(),
+          transitionsBuilder: (_, animation, _, child) =>
+              FadeTransition(opacity: animation, child: child),
+        );
+      case home:
+        return PageRouteBuilder<void>(
+          settings: routeSettings,
+          transitionDuration: const Duration(milliseconds: 360),
+          pageBuilder: (_, _, _) => const FormsHomeScreen(),
+          transitionsBuilder: (_, animation, _, child) => FadeTransition(
+            opacity: CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeOutCubic,
+            ),
+            child: child,
+          ),
         );
       case formEditor:
         final item = routeSettings.arguments is FormItem

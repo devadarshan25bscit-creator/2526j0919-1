@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:formly/app/formly_app.dart';
+import 'package:formly/app/router/app_router.dart';
 
 void main() {
   testWidgets('Formly home renders seeded forms and supports creating a form', (
     tester,
   ) async {
-    await tester.pumpWidget(const FormlyApp());
+    await tester.pumpWidget(const FormlyApp(initialRoute: AppRouter.home));
 
     expect(find.text('Formly'), findsOneWidget);
     expect(find.text('Customer Feedback'), findsOneWidget);
@@ -50,7 +51,7 @@ void main() {
   testWidgets('Settings screen shows design system tokens and switches theme', (
     tester,
   ) async {
-    await tester.pumpWidget(const FormlyApp());
+    await tester.pumpWidget(const FormlyApp(initialRoute: AppRouter.home));
 
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
@@ -60,7 +61,23 @@ void main() {
     expect(find.text('Indigo'), findsOneWidget);
     expect(find.text('Blue'), findsOneWidget);
 
-    await tester.tap(find.text('Dark'));
+    await tester.scrollUntilVisible(
+      find.text('Brand Identity'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Brand Identity'), findsOneWidget);
+
+    final darkThemeButton = find.descendant(
+      of: find.byType(SegmentedButton<ThemeMode>),
+      matching: find.text('Dark'),
+    );
+    await tester.scrollUntilVisible(
+      darkThemeButton,
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(darkThemeButton);
     await tester.pumpAndSettle();
 
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));

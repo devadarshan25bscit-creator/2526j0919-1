@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:formly/app/app_scope.dart';
 import 'package:formly/core/constants/app_constants.dart';
 import 'package:formly/core/constants/app_spacing.dart';
+import 'package:formly/core/theme/app_colors.dart';
 import 'package:formly/core/theme/formly_palette.dart';
 import 'package:formly/shared/widgets/app_card.dart';
 import 'package:formly/shared/widgets/app_icon_badge.dart';
 import 'package:formly/shared/widgets/app_scaffold.dart';
 import 'package:formly/shared/widgets/app_section_header.dart';
+import 'package:formly/shared/widgets/formly_logo.dart';
 
 /// Application settings screen featuring theme selection, palette preview,
 /// and app metadata.
@@ -113,37 +115,50 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
+              const AppSectionHeader(
+                title: 'Brand Identity',
+                subtitle: 'Consistent Formly mark across light, dark & brand surfaces',
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              const AppCard(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _LogoPreviewTile(
+                      label: 'Primary',
+                      backgroundColor: AppColors.lightSurfaceMuted,
+                      variant: FormlyLogoVariant.branded,
+                    ),
+                    _LogoPreviewTile(
+                      label: 'On Brand',
+                      backgroundColor: AppColors.indigo700,
+                      variant: FormlyLogoVariant.light,
+                    ),
+                    _LogoPreviewTile(
+                      label: 'Dark',
+                      backgroundColor: AppColors.darkBackground,
+                      variant: FormlyLogoVariant.dark,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
               const AppSectionHeader(title: 'About'),
               const SizedBox(height: AppSpacing.sm),
               AppCard(
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const AppIconBadge(
-                      icon: Icons.dynamic_form_rounded,
-                      style: AppIconBadgeStyle.gradient,
-                      size: 48,
-                      iconSize: AppSpacing.iconLg,
+                    FormlyWordmark(
+                      logoSize: 48,
+                      showShadow: true,
+                      subtitle: 'Version ${AppConstants.appVersion}',
+                      subtitleColor: colorScheme.primary,
                     ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(AppConstants.appName, style: textTheme.titleMedium),
-                          const SizedBox(height: 2),
-                          Text(
-                            AppConstants.appTagline,
-                            style: textTheme.bodySmall,
-                          ),
-                          const SizedBox(height: AppSpacing.xxs),
-                          Text(
-                            'Version ${AppConstants.appVersion}',
-                            style: textTheme.labelSmall?.copyWith(
-                              color: colorScheme.primary,
-                            ),
-                          ),
-                        ],
-                      ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      AppConstants.appTagline,
+                      style: textTheme.bodyMedium,
                     ),
                   ],
                 ),
@@ -152,6 +167,47 @@ class SettingsScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _LogoPreviewTile extends StatelessWidget {
+  const _LogoPreviewTile({
+    required this.label,
+    required this.backgroundColor,
+    required this.variant,
+  });
+
+  final String label;
+  final Color backgroundColor;
+  final FormlyLogoVariant variant;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FormlyPalette.of(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 72,
+          height: 72,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: backgroundColor,
+            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+            border: Border.all(color: palette.border),
+          ),
+          child: FormlyLogoMark(
+            size: 42,
+            variant: variant,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          label,
+          style: Theme.of(context).textTheme.labelSmall,
+        ),
+      ],
     );
   }
 }

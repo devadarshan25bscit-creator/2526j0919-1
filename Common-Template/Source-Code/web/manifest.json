@@ -3,9 +3,9 @@
     "short_name": "Formly",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#4F46E5",
-    "theme_color": "#4F46E5",
-    "description": "Formly - A clean, modular Flutter application for building and managing forms.",
+    "background_color": "#3730A3",
+    "theme_color": "#4338CA",
+    "description": "Formly - Structured, reliable forms you can trust.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

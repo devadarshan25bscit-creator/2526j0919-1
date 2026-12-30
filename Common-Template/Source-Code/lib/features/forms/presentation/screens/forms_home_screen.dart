@@ -8,11 +8,11 @@ import 'package:formly/features/forms/domain/form_item.dart';
 import 'package:formly/features/forms/presentation/widgets/form_item_card.dart';
 import 'package:formly/features/forms/presentation/widgets/summary_stat_tile.dart';
 import 'package:formly/shared/widgets/app_card.dart';
-import 'package:formly/shared/widgets/app_icon_badge.dart';
 import 'package:formly/shared/widgets/app_scaffold.dart';
 import 'package:formly/shared/widgets/app_section_header.dart';
 import 'package:formly/shared/widgets/app_text_field.dart';
 import 'package:formly/shared/widgets/empty_state_view.dart';
+import 'package:formly/shared/widgets/formly_logo.dart';
 
 /// Primary dashboard screen showcasing Formly's blue, white, and indigo design system.
 class FormsHomeScreen extends StatefulWidget {
@@ -59,33 +59,10 @@ class _FormsHomeScreenState extends State<FormsHomeScreen> {
         final items = controller.filteredItems;
 
         return AppScaffold(
-          titleWidget: Row(
-            children: [
-              const AppIconBadge(
-                icon: Icons.dynamic_form_rounded,
-                style: AppIconBadgeStyle.gradient,
-                size: 36,
-                iconSize: 18,
-                borderRadius: AppSpacing.radiusSm,
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    AppConstants.appName,
-                    style: textTheme.titleLarge,
-                  ),
-                  Text(
-                    'Workspace',
-                    style: textTheme.labelSmall?.copyWith(
-                      color: palette.textTertiary,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+          titleWidget: FormlyWordmark(
+            subtitle: 'Workspace',
+            subtitleColor: palette.textTertiary,
+            showShadow: true,
           ),
           actions: [
             Padding(

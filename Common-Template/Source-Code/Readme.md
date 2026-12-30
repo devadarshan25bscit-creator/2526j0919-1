@@ -20,8 +20,10 @@ lib/
 ├── shared/
 │   └── widgets/                  # Reusable UI components (AppButton, AppCard, AppIconBadge,
 │                                 # AppScaffold, AppSectionHeader, AppTextField, EmptyStateView,
-│                                 # StatusBadge)
+│                                 # FormlyLogoMark/Wordmark, StatusBadge)
 └── features/
+    ├── splash/
+    │   └── presentation/screens/ # Branded animated SplashScreen
     ├── forms/
     │   ├── data/                 # Repository interface, in-memory impl, seed data
     │   ├── domain/               # Immutable FormItem model and FormStatus enum
