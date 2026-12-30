@@ -57,12 +57,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Score: 1'), findsOneWidget);
 
-      // Switch to Profile tab.
+      // Switch to Profile tab (Personal Dashboard).
       await tester.tap(
         find.descendant(of: navBar, matching: find.text('Profile')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Preferences'), findsOneWidget);
+      expect(find.text('My Dashboard'), findsOneWidget);
+      expect(find.text('Learning progress'), findsOneWidget);
 
       // Return to Quiz tab and verify state was preserved.
       await tester.tap(

@@ -1,4 +1,8 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:formly/core/storage/formly_local_store.dart';
 import 'package:formly/features/quiz/domain/quiz_models.dart';
 
 /// Performance totals for a single [QuizTopic] in the current session.
@@ -16,15 +20,83 @@ class TopicPerformance {
   double get ratio => total <= 0 ? 0 : correct / total;
 }
 
+/// Persisted snapshot of a completed Formly quiz attempt.
+class QuizAttempt {
+  const QuizAttempt({
+    required this.topicLabel,
+    this.topic,
+    required this.score,
+    required this.total,
+    required this.completedAt,
+  });
+
+  final String topicLabel;
+  final QuizTopic? topic;
+  final int score;
+  final int total;
+  final DateTime completedAt;
+
+  double get accuracyPercent => total <= 0 ? 0 : (score / total) * 100;
+
+  Map<String, Object?> toJson() => {
+    'topicLabel': topicLabel,
+    'topic': topic?.name,
+    'score': score,
+    'total': total,
+    'completedAt': completedAt.millisecondsSinceEpoch,
+  };
+
+  static QuizAttempt? fromJson(Object? raw) {
+    if (raw is! Map<Object?, Object?>) return null;
+    final topicLabel = raw['topicLabel'];
+    final score = raw['score'];
+    final total = raw['total'];
+    final completedAt = raw['completedAt'];
+    if (topicLabel is! String ||
+        score is! int ||
+        total is! int ||
+        completedAt is! int) {
+      return null;
+    }
+    final topicName = raw['topic'];
+    QuizTopic? parsedTopic;
+    if (topicName is String) {
+      for (final candidate in QuizTopic.values) {
+        if (candidate.name == topicName) {
+          parsedTopic = candidate;
+          break;
+        }
+      }
+    }
+    return QuizAttempt(
+      topicLabel: topicLabel,
+      topic: parsedTopic,
+      score: score,
+      total: total,
+      completedAt: DateTime.fromMillisecondsSinceEpoch(completedAt),
+    );
+  }
+}
+
 /// Manages multi-topic Formly quizzes, full answer review history,
-/// per-topic performance summaries, best scores, and retry-missed rounds.
+/// per-topic performance summaries, persisted best scores, attempt history,
+/// and retry-missed rounds.
 class QuizController extends ChangeNotifier {
-  QuizController({List<QuizQuestion>? questions})
-    : _allQuestions = questions ?? formlyQuizQuestions;
+  QuizController({
+    List<QuizQuestion>? questions,
+    FormlyLocalStore? localStore,
+  }) : _allQuestions = questions ?? formlyQuizQuestions,
+       _localStore = localStore ?? InMemoryLocalStore() {
+    _hydrate();
+  }
+
+  static const int _maxStoredAttempts = 20;
 
   final List<QuizQuestion> _allQuestions;
+  final FormlyLocalStore _localStore;
   final Map<QuizTopic, int> _bestByTopic = {};
   final Map<String, int> _answersByQuestionId = {};
+  final List<QuizAttempt> _attempts = [];
 
   QuizTopic? _activeTopic;
   bool _isRetryMissedRound = false;
@@ -35,6 +107,61 @@ class QuizController extends ChangeNotifier {
   int _score = 0;
   int _bestScore = 0;
   bool _completed = false;
+
+  void _hydrate() {
+    final raw = _localStore.readQuizStatsJson();
+    if (raw == null || raw.isEmpty) return;
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<Object?, Object?>) return;
+
+      final bestScore = decoded['bestScore'];
+      if (bestScore is int && bestScore >= 0) {
+        _bestScore = bestScore;
+      }
+
+      final bestByTopic = decoded['bestByTopic'];
+      if (bestByTopic is Map<Object?, Object?>) {
+        for (final entry in bestByTopic.entries) {
+          final key = entry.key;
+          final value = entry.value;
+          if (key is! String || value is! int || value < 0) continue;
+          for (final topic in QuizTopic.values) {
+            if (topic.name == key) {
+              _bestByTopic[topic] = value;
+              break;
+            }
+          }
+        }
+      }
+
+      final rawAttempts = decoded['attempts'];
+      if (rawAttempts is List<Object?>) {
+        for (final item in rawAttempts) {
+          final parsed = QuizAttempt.fromJson(item);
+          if (parsed != null) {
+            _attempts.add(parsed);
+          }
+        }
+      }
+    } on FormatException {
+      // Ignore corrupt local quiz stats.
+    }
+  }
+
+  void _persist() {
+    final encoded = jsonEncode({
+      'bestScore': _bestScore,
+      'bestByTopic': {
+        for (final entry in _bestByTopic.entries) entry.key.name: entry.value,
+      },
+      'attempts': [
+        for (final attempt in _attempts.take(_maxStoredAttempts))
+          attempt.toJson(),
+      ],
+    });
+    unawaited(_localStore.writeQuizStatsJson(encoded));
+  }
 
   List<QuizQuestion> get allQuestions => _allQuestions;
   List<QuizQuestion> get questions =>
@@ -57,6 +184,40 @@ class QuizController extends ChangeNotifier {
   bool get hasAnswered => _selectedOption != null;
   QuizQuestion get currentQuestion => questions[_currentIndex];
   bool get isLastQuestion => _currentIndex == questions.length - 1;
+
+  List<QuizAttempt> get recentAttempts => List.unmodifiable(_attempts);
+  int get totalAttempts => _attempts.length;
+  QuizAttempt? get latestAttempt => _attempts.isEmpty ? null : _attempts.first;
+
+  int get masteredTopicsCount => QuizTopic.values.where((topic) {
+    final total = questionCountFor(topic);
+    return total > 0 && bestScoreFor(topic) / total >= 0.75;
+  }).length;
+
+  double get averageAccuracyPercent {
+    if (_attempts.isEmpty) return 0;
+    final sum = _attempts.fold<double>(
+      0,
+      (acc, attempt) => acc + attempt.accuracyPercent,
+    );
+    return sum / _attempts.length;
+  }
+
+  double get bestTopicAveragePercent {
+    var totalBest = 0;
+    var totalPossible = 0;
+    for (final topic in QuizTopic.values) {
+      final count = questionCountFor(topic);
+      if (count <= 0) continue;
+      final best = bestScoreFor(topic);
+      if (best > 0) {
+        totalBest += best;
+        totalPossible += count;
+      }
+    }
+    if (totalPossible == 0) return 0;
+    return (totalBest / totalPossible) * 100;
+  }
 
   int? answerFor(String questionId) => _answersByQuestionId[questionId];
 
@@ -150,6 +311,20 @@ class QuizController extends ChangeNotifier {
         if (topic != null && _score > (_bestByTopic[topic] ?? 0)) {
           _bestByTopic[topic] = _score;
         }
+        _attempts.insert(
+          0,
+          QuizAttempt(
+            topicLabel: activeTopicLabel,
+            topic: topic,
+            score: _score,
+            total: questions.length,
+            completedAt: DateTime.now(),
+          ),
+        );
+        if (_attempts.length > _maxStoredAttempts) {
+          _attempts.removeRange(_maxStoredAttempts, _attempts.length);
+        }
+        _persist();
       }
     } else {
       _currentIndex++;

@@ -27,6 +27,9 @@ abstract interface class FormlyLocalStore {
 
   String? readNotificationPrefsJson();
   Future<void> writeNotificationPrefsJson(String json);
+
+  String? readQuizStatsJson();
+  Future<void> writeQuizStatsJson(String json);
 }
 
 /// Safe in-memory [FormlyLocalStore] used as a default fallback and in unit tests.
@@ -39,6 +42,7 @@ class InMemoryLocalStore implements FormlyLocalStore {
   List<String>? _recentSearches;
   String? _remindersJson;
   String? _notificationPrefsJson;
+  String? _quizStatsJson;
 
   @override
   List<String>? readSavedGuideIds() => _savedGuideIds == null
@@ -126,6 +130,14 @@ class InMemoryLocalStore implements FormlyLocalStore {
   Future<void> writeNotificationPrefsJson(String json) async {
     _notificationPrefsJson = json;
   }
+
+  @override
+  String? readQuizStatsJson() => _quizStatsJson;
+
+  @override
+  Future<void> writeQuizStatsJson(String json) async {
+    _quizStatsJson = json;
+  }
 }
 
 /// Persistent [FormlyLocalStore] backed by [SharedPreferences].
@@ -140,6 +152,7 @@ class SharedPreferencesLocalStore implements FormlyLocalStore {
   static const String _kRecentSearches = 'formly.recent_searches';
   static const String _kReminders = 'formly.reminders';
   static const String _kNotificationPrefs = 'formly.notification_prefs';
+  static const String _kQuizStats = 'formly.quiz_stats';
 
   final SharedPreferences _prefs;
 
@@ -299,5 +312,13 @@ class SharedPreferencesLocalStore implements FormlyLocalStore {
   @override
   Future<void> writeNotificationPrefsJson(String json) async {
     await _prefs.setString(_kNotificationPrefs, json);
+  }
+
+  @override
+  String? readQuizStatsJson() => _prefs.getString(_kQuizStats);
+
+  @override
+  Future<void> writeQuizStatsJson(String json) async {
+    await _prefs.setString(_kQuizStats, json);
   }
 }

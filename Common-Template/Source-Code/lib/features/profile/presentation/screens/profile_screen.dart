@@ -3,16 +3,22 @@ import 'package:formly/app/app_scope.dart';
 import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/core/theme/formly_palette.dart';
+import 'package:formly/features/dashboard/domain/guide_models.dart';
 import 'package:formly/features/forms/presentation/widgets/summary_stat_tile.dart';
 import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
+import 'package:formly/features/profile/presentation/widgets/personal_guides_section.dart';
+import 'package:formly/features/profile/presentation/widgets/personal_learning_progress_card.dart';
+import 'package:formly/features/profile/presentation/widgets/personal_quiz_scores_card.dart';
+import 'package:formly/features/profile/presentation/widgets/personal_saved_forms_section.dart';
+import 'package:formly/features/quiz/domain/quiz_models.dart';
 import 'package:formly/shared/widgets/app_button.dart';
 import 'package:formly/shared/widgets/app_card.dart';
 import 'package:formly/shared/widgets/app_icon_badge.dart';
 import 'package:formly/shared/widgets/app_scaffold.dart';
 import 'package:formly/shared/widgets/app_section_header.dart';
 
-/// Profile tab combining user/guest info, live Formly stats, theme switch,
-/// and navigation shortcuts.
+/// Personal dashboard & profile tab displaying completed guides, quiz scores,
+/// saved forms, overall learning progress, theme preferences, and shortcuts.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -21,27 +27,90 @@ class ProfileScreen extends StatelessWidget {
     final scope = AppScope.of(context);
     final auth = scope.authController;
     final dashboard = scope.dashboardController;
+    final guideProgress = scope.guideProgressController;
+    final checklist = scope.documentChecklistController;
     final forms = scope.formsController;
     final quiz = scope.quizController;
+    final reminders = scope.remindersController;
     final themeController = scope.themeController;
     final textTheme = Theme.of(context).textTheme;
     final palette = FormlyPalette.of(context);
 
     return AppScaffold(
-      title: 'Profile',
+      title: 'My Dashboard',
+      actions: [
+        IconButton(
+          tooltip: 'Reminders',
+          icon: const Icon(Icons.notifications_outlined),
+          onPressed: () =>
+              Navigator.of(context).pushNamed(AppRouter.reminders),
+        ),
+        IconButton(
+          tooltip: 'Settings',
+          icon: const Icon(Icons.settings_outlined),
+          onPressed: () =>
+              Navigator.of(context).pushNamed(AppRouter.settings),
+        ),
+      ],
       body: ListenableBuilder(
         listenable: Listenable.merge([
           auth,
           dashboard,
+          guideProgress,
+          checklist,
           forms,
           quiz,
+          reminders,
           themeController,
         ]),
         builder: (context, _) {
           final user = auth.currentUser;
+          final allGuides = dashboard.allGuides;
+
+          final completedGuides = <FormGuide>[];
+          final inProgressGuides = <FormGuide>[];
+          var totalSteps = 0;
+          var completedSteps = 0;
+          var readyDocs = 0;
+          var applicableDocs = 0;
+
+          for (final guide in allGuides) {
+            final stepCount = guide.keySteps.length;
+            final doneCount = guideProgress.completedCount(guide.id);
+            totalSteps += stepCount;
+            completedSteps += doneCount.clamp(0, stepCount);
+
+            if (guideProgress.isGuideCompleted(guide.id, stepCount)) {
+              completedGuides.add(guide);
+            } else if (doneCount > 0) {
+              inProgressGuides.add(guide);
+            }
+
+            if (checklist.hasAnySelection(guide.id)) {
+              readyDocs += checklist.readyCount(guide.id);
+              applicableDocs += checklist.applicableTotal(
+                guide.id,
+                guide.checklist.length,
+              );
+            }
+          }
+
+          final snapshot = LearningProgressSnapshot(
+            completedGuides: completedGuides.length,
+            totalGuides: allGuides.length,
+            inProgressGuides: inProgressGuides.length,
+            completedSteps: completedSteps,
+            totalSteps: totalSteps,
+            readyDocuments: readyDocs,
+            applicableDocuments: applicableDocs,
+            masteredQuizTopics: quiz.masteredTopicsCount,
+            totalQuizTopics: QuizTopic.values.length,
+          );
+
           return ListView(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
             children: [
+              // User Hero Card
               AppCard(
                 variant: AppCardVariant.gradient,
                 borderRadius: AppSpacing.radiusXl,
@@ -104,9 +173,9 @@ class ProfileScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: SummaryStatTile(
-                            label: 'Saved',
-                            value: '${dashboard.savedCount}',
-                            icon: Icons.bookmark_outline_rounded,
+                            label: 'Completed',
+                            value: '${completedGuides.length}',
+                            icon: Icons.task_alt_rounded,
                           ),
                         ),
                         const SizedBox(width: AppSpacing.xs + 2),
@@ -120,9 +189,9 @@ class ProfileScreen extends StatelessWidget {
                         const SizedBox(width: AppSpacing.xs + 2),
                         Expanded(
                           child: SummaryStatTile(
-                            label: 'Best Quiz',
-                            value: '${quiz.bestScore}/${quiz.questions.length}',
-                            icon: Icons.emoji_events_outlined,
+                            label: 'Saved',
+                            value: '${dashboard.savedCount}',
+                            icon: Icons.bookmark_outline_rounded,
                           ),
                         ),
                       ],
@@ -130,7 +199,75 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: AppSpacing.md),
+
+              // Learning Progress Overview
+              PersonalLearningProgressCard(snapshot: snapshot),
               const SizedBox(height: AppSpacing.lg),
+
+              // Completed & In-Progress Guides
+              PersonalGuidesSection(
+                completedGuides: completedGuides,
+                inProgressGuides: inProgressGuides,
+                progressController: guideProgress,
+                onOpenGuide: (guide) {
+                  dashboard.markGuideViewed(guide.id);
+                  Navigator.of(context).pushNamed(
+                    AppRouter.guideDetail,
+                    arguments: guide,
+                  );
+                },
+                onResumeWalkthrough: (guide) {
+                  dashboard.markGuideViewed(guide.id);
+                  Navigator.of(context).pushNamed(
+                    AppRouter.guideWalkthrough,
+                    arguments: guide,
+                  );
+                },
+                onExploreGuides: () =>
+                    scope.navigationController.selectTab(AppTab.explore),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+
+              // Quiz Scores & History
+              PersonalQuizScoresSection(
+                quiz: quiz,
+                onStartTopic: (topic) {
+                  quiz.startQuiz(topic);
+                  scope.navigationController.selectTab(AppTab.quiz);
+                },
+                onOpenQuizHub: () {
+                  quiz.exitToHub();
+                  scope.navigationController.selectTab(AppTab.quiz);
+                },
+              ),
+              const SizedBox(height: AppSpacing.lg),
+
+              // Saved Forms & Bookmarked Guides
+              PersonalSavedFormsSection(
+                savedForms: forms.allItems,
+                savedGuides: dashboard.savedGuides,
+                onOpenForm: (item) => Navigator.of(context).pushNamed(
+                  AppRouter.formEditor,
+                  arguments: item,
+                ),
+                onManageForms: () =>
+                    Navigator.of(context).pushNamed(AppRouter.forms),
+                onCreateForm: () =>
+                    Navigator.of(context).pushNamed(AppRouter.formEditor),
+                onOpenGuide: (guide) {
+                  dashboard.markGuideViewed(guide.id);
+                  Navigator.of(context).pushNamed(
+                    AppRouter.guideDetail,
+                    arguments: guide,
+                  );
+                },
+                onOpenSavedGuides: () =>
+                    scope.navigationController.selectTab(AppTab.saved),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+
+              // Preferences
               const AppSectionHeader(title: 'Preferences'),
               const SizedBox(height: AppSpacing.sm),
               AppCard(
@@ -178,6 +315,8 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
+
+              // Shortcuts
               const AppSectionHeader(title: 'Shortcuts'),
               const SizedBox(height: AppSpacing.sm),
               AppCard(
@@ -191,16 +330,16 @@ class ProfileScreen extends StatelessWidget {
                       onTap: () =>
                           Navigator.of(context).pushNamed(AppRouter.forms),
                     ),
-                    Divider(color: palette.border),
+                    Divider(color: palette.border, height: 1),
                     _ProfileActionRow(
                       icon: Icons.notifications_outlined,
                       title: 'Reminders & Notifications',
                       subtitle:
-                          '${scope.remindersController.upcomingCount} upcoming • optional alerts',
+                          '${reminders.upcomingCount} upcoming • optional alerts',
                       onTap: () =>
                           Navigator.of(context).pushNamed(AppRouter.reminders),
                     ),
-                    Divider(color: palette.border),
+                    Divider(color: palette.border, height: 1),
                     _ProfileActionRow(
                       icon: Icons.settings_outlined,
                       title: 'Settings & Design System',
@@ -208,7 +347,7 @@ class ProfileScreen extends StatelessWidget {
                       onTap: () =>
                           Navigator.of(context).pushNamed(AppRouter.settings),
                     ),
-                    Divider(color: palette.border),
+                    Divider(color: palette.border, height: 1),
                     _ProfileActionRow(
                       icon: Icons.explore_outlined,
                       title: 'Replay Intro Tour',

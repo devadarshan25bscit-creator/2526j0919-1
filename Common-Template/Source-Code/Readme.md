@@ -63,7 +63,9 @@ lib/
     │   ├── domain/               # QuizTopic (4 topics) & 16 multiple-choice questions
     │   └── presentation/         # QuizController, QuizScreen & animated QuizResultsView
     ├── profile/
-    │   └── presentation/screens/ # ProfileScreen (stats, theme, shortcuts, account)
+    │   └── presentation/
+    │       ├── screens/          # ProfileScreen (My Dashboard: progress, guides, scores, saved forms)
+    │       └── widgets/          # LearningProgressCard, GuidesSection, QuizScores & SavedForms sections
     ├── reminders/
     │   ├── domain/               # ReminderItem, ReminderType & NotificationPreferences
     │   └── presentation/         # RemindersController, RemindersScreen & AddReminderSheet

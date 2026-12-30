@@ -74,7 +74,7 @@ class _FormlyAppState extends State<FormlyApp> {
     _formsController = FormsController(
       repository: widget.formsRepository ?? InMemoryFormsRepository(),
     );
-    _quizController = QuizController();
+    _quizController = QuizController(localStore: _localStore);
     _searchController = FormlySearchController(localStore: _localStore);
     _themeController = ThemeController();
   }
