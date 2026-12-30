@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:formly/features/auth/presentation/screens/auth_screen.dart';
 import 'package:formly/features/auth/presentation/screens/guest_access_screen.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
-import 'package:formly/features/dashboard/presentation/screens/dashboard_screen.dart';
 import 'package:formly/features/dashboard/presentation/screens/guide_detail_screen.dart';
+import 'package:formly/features/navigation/presentation/screens/main_shell_screen.dart';
 import 'package:formly/features/forms/domain/form_item.dart';
 import 'package:formly/features/forms/presentation/screens/form_editor_screen.dart';
 import 'package:formly/features/forms/presentation/screens/forms_home_screen.dart';
@@ -37,7 +37,7 @@ abstract final class AppRouter {
       case guestAccess:
         return _fadeSlideRoute(routeSettings, const GuestAccessScreen());
       case home:
-        return _fadeRoute(routeSettings, const DashboardScreen());
+        return _fadeRoute(routeSettings, const MainShellScreen());
       case forms:
         return MaterialPageRoute<void>(
           settings: routeSettings,
@@ -63,7 +63,7 @@ abstract final class AppRouter {
           builder: (_) => const SettingsScreen(),
         );
       default:
-        return _fadeRoute(routeSettings, const DashboardScreen());
+        return _fadeRoute(routeSettings, const MainShellScreen());
     }
   }
 

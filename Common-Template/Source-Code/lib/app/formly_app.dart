@@ -9,6 +9,8 @@ import 'package:formly/features/dashboard/data/guides_repository.dart';
 import 'package:formly/features/dashboard/presentation/controllers/dashboard_controller.dart';
 import 'package:formly/features/forms/data/forms_repository.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
+import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
+import 'package:formly/features/quiz/presentation/controllers/quiz_controller.dart';
 import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
 
 /// Root widget wiring app-wide scope, theming, and navigation.
@@ -31,14 +33,17 @@ class FormlyApp extends StatefulWidget {
 }
 
 class _FormlyAppState extends State<FormlyApp> {
+  late final NavigationController _navigationController;
   late final AuthController _authController;
   late final DashboardController _dashboardController;
   late final FormsController _formsController;
+  late final QuizController _quizController;
   late final ThemeController _themeController;
 
   @override
   void initState() {
     super.initState();
+    _navigationController = NavigationController();
     _authController = AuthController(
       repository: widget.authRepository ?? InMemoryAuthRepository(),
     );
@@ -48,14 +53,17 @@ class _FormlyAppState extends State<FormlyApp> {
     _formsController = FormsController(
       repository: widget.formsRepository ?? InMemoryFormsRepository(),
     );
+    _quizController = QuizController();
     _themeController = ThemeController();
   }
 
   @override
   void dispose() {
+    _navigationController.dispose();
     _authController.dispose();
     _dashboardController.dispose();
     _formsController.dispose();
+    _quizController.dispose();
     _themeController.dispose();
     super.dispose();
   }
@@ -63,9 +71,11 @@ class _FormlyAppState extends State<FormlyApp> {
   @override
   Widget build(BuildContext context) {
     return AppScope(
+      navigationController: _navigationController,
       authController: _authController,
       dashboardController: _dashboardController,
       formsController: _formsController,
+      quizController: _quizController,
       themeController: _themeController,
       child: ListenableBuilder(
         listenable: _themeController,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:formly/app/app_scope.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/core/theme/formly_palette.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
@@ -24,9 +25,25 @@ class GuideDetailScreen extends StatelessWidget {
     final palette = FormlyPalette.of(context);
     final tone = guide.category.toneFor(palette);
 
-    return AppScaffold(
-      title: 'Guide',
-      body: ListView(
+    final dashboard = AppScope.of(context).dashboardController;
+
+    return ListenableBuilder(
+      listenable: dashboard,
+      builder: (context, _) {
+        final saved = dashboard.isSaved(guide.id);
+        return AppScaffold(
+          title: 'Guide',
+          actions: [
+            IconButton(
+              tooltip: saved ? 'Remove bookmark' : 'Save guide',
+              icon: Icon(
+                saved ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded,
+                color: saved ? colorScheme.primary : null,
+              ),
+              onPressed: () => dashboard.toggleSaved(guide.id),
+            ),
+          ],
+          body: ListView(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
         children: [
           AppCard(
@@ -157,6 +174,8 @@ class GuideDetailScreen extends StatelessWidget {
           ],
         ],
       ),
+        );
+      },
     );
   }
 }

@@ -40,9 +40,22 @@ lib/
     │   ├── data/                 # GuidesRepository & curated seed guides
     │   ├── domain/               # GuideCategory & FormGuide models
     │   └── presentation/
-    │       ├── controllers/      # DashboardController (search, category, recently viewed)
+    │       ├── controllers/      # DashboardController (search, category, recents, saved)
     │       ├── screens/          # DashboardScreen & GuideDetailScreen
     │       └── widgets/          # GreetingBanner, QuickActions, CategoryChip, Featured/Recent cards
+    ├── navigation/
+    │   └── presentation/
+    │       ├── controllers/      # NavigationController (5 bottom tabs)
+    │       └── screens/          # MainShellScreen (IndexedStack + NavigationBar)
+    ├── explore/
+    │   └── presentation/screens/ # ExploreGuidesScreen (catalog + bookmarking)
+    ├── saved/
+    │   └── presentation/screens/ # SavedGuidesScreen (bookmarked guides)
+    ├── quiz/
+    │   ├── domain/               # QuizQuestion & curated form knowledge quiz
+    │   └── presentation/         # QuizController & QuizScreen
+    ├── profile/
+    │   └── presentation/screens/ # ProfileScreen (stats, theme, shortcuts, account)
     ├── forms/
     │   ├── data/                 # Repository interface, in-memory impl, seed data
     │   ├── domain/               # Immutable FormItem model and FormStatus enum

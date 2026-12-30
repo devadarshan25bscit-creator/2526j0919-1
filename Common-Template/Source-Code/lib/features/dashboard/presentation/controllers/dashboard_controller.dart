@@ -2,19 +2,31 @@ import 'package:flutter/foundation.dart';
 import 'package:formly/features/dashboard/data/guides_repository.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
 
-/// Manages dashboard search, popular category filtering, and recently viewed guides.
+/// Manages dashboard search, popular category filtering, recently viewed guides,
+/// and saved (bookmarked) guides.
 class DashboardController extends ChangeNotifier {
   DashboardController({required this._repository})
-    : _guides = _repository.fetchAll();
+    : _guides = _repository.fetchAll(),
+      _savedIds = {'guide-tax', 'guide-passport'};
 
   final GuidesRepository _repository;
   List<FormGuide> _guides;
+  final Set<String> _savedIds;
   String _searchQuery = '';
   GuideCategory? _selectedCategory;
 
   List<FormGuide> get allGuides => _guides;
   String get searchQuery => _searchQuery;
   GuideCategory? get selectedCategory => _selectedCategory;
+
+  Set<String> get savedIds => Set.unmodifiable(_savedIds);
+
+  int get savedCount => _savedIds.length;
+
+  bool isSaved(String guideId) => _savedIds.contains(guideId);
+
+  List<FormGuide> get savedGuides =>
+      _guides.where((g) => _savedIds.contains(g.id)).toList(growable: false);
 
   List<FormGuide> get featuredGuides {
     final matching = _filteredGuides.where((g) => g.isFeatured).toList();
@@ -27,6 +39,8 @@ class DashboardController extends ChangeNotifier {
           ..sort((a, b) => b.lastViewedAt!.compareTo(a.lastViewedAt!));
     return List.unmodifiable(viewed);
   }
+
+  List<FormGuide> get filteredGuides => List.unmodifiable(_filteredGuides);
 
   List<FormGuide> get _filteredGuides {
     final query = _searchQuery.trim().toLowerCase();
@@ -64,6 +78,13 @@ class DashboardController extends ChangeNotifier {
     if (_searchQuery.isEmpty && _selectedCategory == null) return;
     _searchQuery = '';
     _selectedCategory = null;
+    notifyListeners();
+  }
+
+  void toggleSaved(String guideId) {
+    if (!_savedIds.add(guideId)) {
+      _savedIds.remove(guideId);
+    }
     notifyListeners();
   }
 

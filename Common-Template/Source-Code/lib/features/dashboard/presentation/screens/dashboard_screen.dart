@@ -10,6 +10,7 @@ import 'package:formly/features/dashboard/presentation/widgets/featured_guide_ca
 import 'package:formly/features/dashboard/presentation/widgets/quick_actions_grid.dart';
 import 'package:formly/features/dashboard/presentation/widgets/recent_guide_tile.dart';
 import 'package:formly/features/forms/presentation/widgets/form_item_card.dart';
+import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
 import 'package:formly/shared/widgets/app_scaffold.dart';
 import 'package:formly/shared/widgets/app_section_header.dart';
 import 'package:formly/shared/widgets/app_text_field.dart';
@@ -247,6 +248,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           onTap: () {
                             _searchController.clear();
                             dashboard.clearFilters();
+                            scope.navigationController.selectTab(
+                              AppTab.explore,
+                            );
                           },
                         ),
                         QuickActionItem(
