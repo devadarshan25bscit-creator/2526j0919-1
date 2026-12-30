@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:formly/features/achievements/presentation/controllers/learning_rewards_controller.dart';
 import 'package:formly/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:formly/features/dashboard/presentation/controllers/dashboard_controller.dart';
 import 'package:formly/features/dashboard/presentation/controllers/document_checklist_controller.dart';
@@ -20,6 +21,7 @@ class AppScope extends InheritedWidget {
     required this.guideProgressController,
     required this.documentChecklistController,
     required this.remindersController,
+    required this.learningRewardsController,
     required this.formsController,
     required this.quizController,
     required this.searchController,
@@ -33,6 +35,7 @@ class AppScope extends InheritedWidget {
   final GuideProgressController guideProgressController;
   final DocumentChecklistController documentChecklistController;
   final RemindersController remindersController;
+  final LearningRewardsController learningRewardsController;
   final FormsController formsController;
   final QuizController quizController;
   final FormlySearchController searchController;
@@ -52,6 +55,7 @@ class AppScope extends InheritedWidget {
         guideProgressController != oldWidget.guideProgressController ||
         documentChecklistController != oldWidget.documentChecklistController ||
         remindersController != oldWidget.remindersController ||
+        learningRewardsController != oldWidget.learningRewardsController ||
         formsController != oldWidget.formsController ||
         quizController != oldWidget.quizController ||
         searchController != oldWidget.searchController ||

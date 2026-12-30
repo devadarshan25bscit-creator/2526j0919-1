@@ -4,6 +4,7 @@ import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_constants.dart';
 import 'package:formly/core/storage/formly_local_store.dart';
 import 'package:formly/core/theme/app_theme.dart';
+import 'package:formly/features/achievements/presentation/controllers/learning_rewards_controller.dart';
 import 'package:formly/features/auth/data/auth_repository.dart';
 import 'package:formly/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:formly/features/dashboard/data/guides_repository.dart';
@@ -47,10 +48,55 @@ class _FormlyAppState extends State<FormlyApp> {
   late final GuideProgressController _guideProgressController;
   late final DocumentChecklistController _documentChecklistController;
   late final RemindersController _remindersController;
+  late final LearningRewardsController _learningRewardsController;
   late final FormsController _formsController;
   late final QuizController _quizController;
   late final FormlySearchController _searchController;
   late final ThemeController _themeController;
+
+  int _lastCompletedStepsTotal = 0;
+  int _lastReadyDocsTotal = 0;
+  int _lastQuizAttemptsTotal = 0;
+
+  int _countCompletedSteps() {
+    var total = 0;
+    for (final guide in _dashboardController.allGuides) {
+      total += _guideProgressController.completedCount(guide.id);
+    }
+    return total;
+  }
+
+  int _countReadyDocs() {
+    var total = 0;
+    for (final guide in _dashboardController.allGuides) {
+      total += _documentChecklistController.readyCount(guide.id);
+    }
+    return total;
+  }
+
+  void _onGuideProgressChanged() {
+    final next = _countCompletedSteps();
+    if (next > _lastCompletedStepsTotal) {
+      _learningRewardsController.recordActivity();
+    }
+    _lastCompletedStepsTotal = next;
+  }
+
+  void _onChecklistChanged() {
+    final next = _countReadyDocs();
+    if (next > _lastReadyDocsTotal) {
+      _learningRewardsController.recordActivity();
+    }
+    _lastReadyDocsTotal = next;
+  }
+
+  void _onQuizChanged() {
+    final next = _quizController.totalAttempts;
+    if (next > _lastQuizAttemptsTotal) {
+      _learningRewardsController.recordActivity();
+    }
+    _lastQuizAttemptsTotal = next;
+  }
 
   @override
   void initState() {
@@ -71,22 +117,36 @@ class _FormlyAppState extends State<FormlyApp> {
       localStore: _localStore,
     );
     _remindersController = RemindersController(localStore: _localStore);
+    _learningRewardsController = LearningRewardsController(
+      localStore: _localStore,
+    );
     _formsController = FormsController(
       repository: widget.formsRepository ?? InMemoryFormsRepository(),
     );
     _quizController = QuizController(localStore: _localStore);
     _searchController = FormlySearchController(localStore: _localStore);
     _themeController = ThemeController();
+
+    _lastCompletedStepsTotal = _countCompletedSteps();
+    _lastReadyDocsTotal = _countReadyDocs();
+    _lastQuizAttemptsTotal = _quizController.totalAttempts;
+    _guideProgressController.addListener(_onGuideProgressChanged);
+    _documentChecklistController.addListener(_onChecklistChanged);
+    _quizController.addListener(_onQuizChanged);
   }
 
   @override
   void dispose() {
+    _guideProgressController.removeListener(_onGuideProgressChanged);
+    _documentChecklistController.removeListener(_onChecklistChanged);
+    _quizController.removeListener(_onQuizChanged);
     _navigationController.dispose();
     _authController.dispose();
     _dashboardController.dispose();
     _guideProgressController.dispose();
     _documentChecklistController.dispose();
     _remindersController.dispose();
+    _learningRewardsController.dispose();
     _formsController.dispose();
     _quizController.dispose();
     _searchController.dispose();
@@ -103,6 +163,7 @@ class _FormlyAppState extends State<FormlyApp> {
       guideProgressController: _guideProgressController,
       documentChecklistController: _documentChecklistController,
       remindersController: _remindersController,
+      learningRewardsController: _learningRewardsController,
       formsController: _formsController,
       quizController: _quizController,
       searchController: _searchController,

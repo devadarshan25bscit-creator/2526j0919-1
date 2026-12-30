@@ -3,6 +3,8 @@ import 'package:formly/app/app_scope.dart';
 import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/core/theme/formly_palette.dart';
+import 'package:formly/features/achievements/domain/achievement_models.dart';
+import 'package:formly/features/achievements/presentation/widgets/learning_streaks_badges_section.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
 import 'package:formly/features/forms/presentation/widgets/summary_stat_tile.dart';
 import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
@@ -32,6 +34,7 @@ class ProfileScreen extends StatelessWidget {
     final forms = scope.formsController;
     final quiz = scope.quizController;
     final reminders = scope.remindersController;
+    final rewardsController = scope.learningRewardsController;
     final themeController = scope.themeController;
     final textTheme = Theme.of(context).textTheme;
     final palette = FormlyPalette.of(context);
@@ -61,6 +64,7 @@ class ProfileScreen extends StatelessWidget {
           forms,
           quiz,
           reminders,
+          rewardsController,
           themeController,
         ]),
         builder: (context, _) {
@@ -106,6 +110,22 @@ class ProfileScreen extends StatelessWidget {
             masteredQuizTopics: quiz.masteredTopicsCount,
             totalQuizTopics: QuizTopic.values.length,
           );
+
+          final streak = rewardsController.currentStreak();
+          final longestStreak = rewardsController.longestStreak;
+          final metrics = AchievementMetrics(
+            completedSteps: completedSteps,
+            completedGuides: completedGuides.length,
+            readyDocuments: readyDocs,
+            savedGuides: dashboard.savedCount,
+            quizAttempts: quiz.totalAttempts,
+            masteredTopics: quiz.masteredTopicsCount,
+            currentStreak: streak,
+            longestStreak: longestStreak,
+          );
+          final milestone = rewardsController.evaluateMilestone(metrics);
+          final badges = rewardsController.evaluateBadges(metrics);
+          final rewards = rewardsController.evaluateRewards(metrics);
 
           return ListView(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
@@ -203,6 +223,30 @@ class ProfileScreen extends StatelessWidget {
 
               // Learning Progress Overview
               PersonalLearningProgressCard(snapshot: snapshot),
+              const SizedBox(height: AppSpacing.lg),
+
+              // Calm Learning Streaks, Milestones, Badges & Rewards
+              LearningStreaksBadgesSection(
+                currentStreak: streak,
+                longestStreak: longestStreak,
+                recentDays: rewardsController.recentSevenDays(),
+                milestone: milestone,
+                badges: badges,
+                rewards: rewards,
+                onClaimReward: (reward) {
+                  rewardsController.claimReward(reward.id);
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(
+                        behavior: SnackBarBehavior.floating,
+                        content: Text(
+                          'Reward claimed: ${reward.title} (+${reward.points} pts)',
+                        ),
+                      ),
+                    );
+                },
+              ),
               const SizedBox(height: AppSpacing.lg),
 
               // Completed & In-Progress Guides

@@ -70,6 +70,9 @@ lib/
     │   └── presentation/
     │       ├── screens/          # ProfileScreen (My Dashboard: progress, guides, scores, saved forms)
     │       └── widgets/          # LearningProgressCard, GuidesSection, QuizScores & SavedForms sections
+    ├── achievements/
+    │   ├── domain/               # AchievementBadge, LearningMilestone, CompletionReward & DayActivity
+    │   └── presentation/         # LearningRewardsController & calm LearningStreaksBadgesSection
     ├── reminders/
     │   ├── domain/               # ReminderItem, ReminderType & NotificationPreferences
     │   └── presentation/         # RemindersController, RemindersScreen & AddReminderSheet
