@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:formly/core/storage/formly_local_store.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
 import 'package:formly/features/forms/domain/form_item.dart';
 
@@ -18,10 +21,17 @@ class GuideSearchMatch {
 /// Manages instant search across form names, categories, keywords,
 /// live suggestions, and recent search history.
 class FormlySearchController extends ChangeNotifier {
-  FormlySearchController({List<String>? initialRecent})
-    : _recentSearches = List<String>.of(
-        initialRecent ?? const ['Passport', 'KYC'],
-      );
+  FormlySearchController({
+    List<String>? initialRecent,
+    FormlyLocalStore? localStore,
+  }) : _localStore = localStore ?? InMemoryLocalStore(),
+       _recentSearches = List<String>.of(
+         initialRecent ??
+             localStore?.readRecentSearches() ??
+             const ['Passport', 'KYC'],
+       );
+
+  final FormlyLocalStore _localStore;
 
   static const int _maxRecent = 6;
 
@@ -64,6 +74,7 @@ class FormlySearchController extends ChangeNotifier {
     if (_recentSearches.length > _maxRecent) {
       _recentSearches.removeRange(_maxRecent, _recentSearches.length);
     }
+    unawaited(_localStore.writeRecentSearches(_recentSearches));
     notifyListeners();
   }
 
@@ -74,12 +85,14 @@ class FormlySearchController extends ChangeNotifier {
 
   void removeRecent(String term) {
     _recentSearches.remove(term);
+    unawaited(_localStore.writeRecentSearches(_recentSearches));
     notifyListeners();
   }
 
   void clearRecent() {
     if (_recentSearches.isEmpty) return;
     _recentSearches.clear();
+    unawaited(_localStore.writeRecentSearches(_recentSearches));
     notifyListeners();
   }
 

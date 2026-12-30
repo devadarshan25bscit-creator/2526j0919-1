@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:formly/app/app_scope.dart';
 import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_constants.dart';
+import 'package:formly/core/storage/formly_local_store.dart';
 import 'package:formly/core/theme/app_theme.dart';
 import 'package:formly/features/auth/data/auth_repository.dart';
 import 'package:formly/features/auth/presentation/controllers/auth_controller.dart';
@@ -16,16 +17,18 @@ import 'package:formly/features/quiz/presentation/controllers/quiz_controller.da
 import 'package:formly/features/search/presentation/controllers/formly_search_controller.dart';
 import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
 
-/// Root widget wiring app-wide scope, theming, and navigation.
+/// Root widget wiring app-wide scope, local persistence, theming, and navigation.
 class FormlyApp extends StatefulWidget {
   const FormlyApp({
     super.key,
+    this.localStore,
     this.authRepository,
     this.guidesRepository,
     this.formsRepository,
     this.initialRoute = AppRouter.splash,
   });
 
+  final FormlyLocalStore? localStore;
   final AuthRepository? authRepository;
   final GuidesRepository? guidesRepository;
   final FormsRepository? formsRepository;
@@ -36,6 +39,7 @@ class FormlyApp extends StatefulWidget {
 }
 
 class _FormlyAppState extends State<FormlyApp> {
+  late final FormlyLocalStore _localStore;
   late final NavigationController _navigationController;
   late final AuthController _authController;
   late final DashboardController _dashboardController;
@@ -49,20 +53,26 @@ class _FormlyAppState extends State<FormlyApp> {
   @override
   void initState() {
     super.initState();
+    _localStore = widget.localStore ?? InMemoryLocalStore();
     _navigationController = NavigationController();
     _authController = AuthController(
       repository: widget.authRepository ?? InMemoryAuthRepository(),
     );
     _dashboardController = DashboardController(
       repository: widget.guidesRepository ?? InMemoryGuidesRepository(),
+      localStore: _localStore,
     );
-    _guideProgressController = GuideProgressController();
-    _documentChecklistController = DocumentChecklistController();
+    _guideProgressController = GuideProgressController(
+      localStore: _localStore,
+    );
+    _documentChecklistController = DocumentChecklistController(
+      localStore: _localStore,
+    );
     _formsController = FormsController(
       repository: widget.formsRepository ?? InMemoryFormsRepository(),
     );
     _quizController = QuizController();
-    _searchController = FormlySearchController();
+    _searchController = FormlySearchController(localStore: _localStore);
     _themeController = ThemeController();
   }
 

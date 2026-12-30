@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:formly/core/storage/formly_local_store.dart';
 
 /// User-selectable preparation status for each required document.
 enum DocumentStatus {
@@ -13,9 +16,49 @@ enum DocumentStatus {
 }
 
 /// Manages per-guide tri-state document readiness (Ready / Missing / N/A)
-/// across screens in Formly.
+/// persisted locally across app sessions.
 class DocumentChecklistController extends ChangeNotifier {
+  DocumentChecklistController({FormlyLocalStore? localStore})
+    : _localStore = localStore ?? InMemoryLocalStore() {
+    _hydrate();
+  }
+
+  final FormlyLocalStore _localStore;
   final Map<String, Map<int, DocumentStatus>> _statusesByGuide = {};
+
+  void _hydrate() {
+    final raw = _localStore.readDocumentStatuses();
+    for (final entry in raw.entries) {
+      final parsed = <int, DocumentStatus>{};
+      for (final item in entry.value.entries) {
+        final match = DocumentStatus.values.where(
+          (value) => value.name == item.value,
+        );
+        if (match.isNotEmpty) {
+          parsed[item.key] = match.first;
+        }
+      }
+      if (parsed.isNotEmpty) {
+        _statusesByGuide[entry.key] = parsed;
+      }
+    }
+  }
+
+  void _persist() {
+    final encoded = <String, Map<int, String>>{
+      for (final entry in _statusesByGuide.entries)
+        entry.key: {
+          for (final item in entry.value.entries)
+            if (item.value != DocumentStatus.pending)
+              item.key: item.value.name,
+        },
+    };
+    unawaited(_localStore.writeDocumentStatuses(encoded));
+  }
+
+  Set<String> get activeGuideIds => _statusesByGuide.keys
+      .where(hasAnySelection)
+      .toSet();
 
   DocumentStatus statusFor(String guideId, int index) {
     return _statusesByGuide[guideId]?[index] ?? DocumentStatus.pending;
@@ -69,12 +112,14 @@ class DocumentChecklistController extends ChangeNotifier {
     } else {
       map[index] = status;
     }
+    _persist();
     notifyListeners();
   }
 
   void resetGuide(String guideId) {
     if (!_statusesByGuide.containsKey(guideId)) return;
     _statusesByGuide.remove(guideId);
+    _persist();
     notifyListeners();
   }
 }

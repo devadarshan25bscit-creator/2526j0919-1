@@ -1,9 +1,28 @@
-import 'package:flutter/foundation.dart';
+import 'dart:async';
 
-/// Tracks per-guide interactive application step progress across the app.
+import 'package:flutter/foundation.dart';
+import 'package:formly/core/storage/formly_local_store.dart';
+
+/// Tracks per-guide interactive application step progress persisted locally.
 class GuideProgressController extends ChangeNotifier {
+  GuideProgressController({FormlyLocalStore? localStore})
+    : _localStore = localStore ?? InMemoryLocalStore() {
+    _completedByGuide.addAll(_localStore.readCompletedSteps());
+    _activeStepByGuide.addAll(_localStore.readActiveSteps());
+  }
+
+  final FormlyLocalStore _localStore;
   final Map<String, Set<int>> _completedByGuide = {};
   final Map<String, int> _activeStepByGuide = {};
+
+  void _persist() {
+    unawaited(_localStore.writeCompletedSteps(_completedByGuide));
+    unawaited(_localStore.writeActiveSteps(_activeStepByGuide));
+  }
+
+  Set<String> get activeGuideIds => _completedByGuide.keys
+      .where((id) => (_completedByGuide[id]?.isNotEmpty ?? false))
+      .toSet();
 
   Set<int> completedStepsFor(String guideId) {
     return Set.unmodifiable(_completedByGuide[guideId] ?? const <int>{});
@@ -47,6 +66,7 @@ class GuideProgressController extends ChangeNotifier {
     if (index < 0 || index >= totalSteps) return;
     if (_activeStepByGuide[guideId] == index) return;
     _activeStepByGuide[guideId] = index;
+    _persist();
     notifyListeners();
   }
 
@@ -55,6 +75,7 @@ class GuideProgressController extends ChangeNotifier {
     if (!set.add(stepIndex)) {
       set.remove(stepIndex);
     }
+    _persist();
     notifyListeners();
   }
 
@@ -66,10 +87,10 @@ class GuideProgressController extends ChangeNotifier {
     final set = _completedByGuide.putIfAbsent(guideId, () => <int>{});
     set.add(stepIndex);
 
-    // Move to the next incomplete step if one remains.
     for (var i = stepIndex + 1; i < totalSteps; i++) {
       if (!set.contains(i)) {
         _activeStepByGuide[guideId] = i;
+        _persist();
         notifyListeners();
         return;
       }
@@ -77,17 +98,20 @@ class GuideProgressController extends ChangeNotifier {
     for (var i = 0; i < stepIndex; i++) {
       if (!set.contains(i)) {
         _activeStepByGuide[guideId] = i;
+        _persist();
         notifyListeners();
         return;
       }
     }
     _activeStepByGuide[guideId] = stepIndex;
+    _persist();
     notifyListeners();
   }
 
   void resetGuide(String guideId) {
     _completedByGuide.remove(guideId);
     _activeStepByGuide[guideId] = 0;
+    _persist();
     notifyListeners();
   }
 }

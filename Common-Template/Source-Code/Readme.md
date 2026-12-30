@@ -14,6 +14,7 @@ lib/
 │       └── app_router.dart       # Centralized named route definitions
 ├── core/
 │   ├── constants/                # App metadata, breakpoints, spacing, radius & icon tokens
+│   ├── storage/                  # FormlyLocalStore (SharedPreferences + InMemory fallback)
 │   ├── theme/                    # Accessible blue/white/indigo Material 3 themes,
 │   │                             # FormlyPalette extension, AppShadows & typography scale
 │   └── utils/                    # Reusable validators and helpers
@@ -53,7 +54,7 @@ lib/
     │       ├── screens/          # ExploreGuidesScreen (popular, latest, recommended, sort)
     │       └── widgets/          # CategoryBrowseCard, ExploreGuideCard, ExploreSortSheet
     ├── saved/
-    │   └── presentation/screens/ # SavedGuidesScreen (bookmarked guides)
+    │   └── presentation/screens/ # SavedGuidesScreen (Bookmarks, Checklists, Recent tabs)
     ├── search/
     │   └── presentation/
     │       ├── controllers/      # FormlySearchController (instant search, suggestions, recents)
