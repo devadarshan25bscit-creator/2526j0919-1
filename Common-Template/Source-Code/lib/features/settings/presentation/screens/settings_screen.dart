@@ -228,6 +228,16 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     AppButton(
+                      label: 'Reminders & Notifications',
+                      icon: Icons.notifications_outlined,
+                      variant: AppButtonVariant.secondary,
+                      expand: true,
+                      onPressed: () {
+                        Navigator.of(context).pushNamed(AppRouter.reminders);
+                      },
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    AppButton(
                       label: 'Replay Intro Tour',
                       icon: Icons.explore_outlined,
                       variant: AppButtonVariant.tonal,

@@ -14,6 +14,7 @@ import 'package:formly/features/forms/data/forms_repository.dart';
 import 'package:formly/features/forms/presentation/controllers/forms_controller.dart';
 import 'package:formly/features/navigation/presentation/controllers/navigation_controller.dart';
 import 'package:formly/features/quiz/presentation/controllers/quiz_controller.dart';
+import 'package:formly/features/reminders/presentation/controllers/reminders_controller.dart';
 import 'package:formly/features/search/presentation/controllers/formly_search_controller.dart';
 import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
 
@@ -45,6 +46,7 @@ class _FormlyAppState extends State<FormlyApp> {
   late final DashboardController _dashboardController;
   late final GuideProgressController _guideProgressController;
   late final DocumentChecklistController _documentChecklistController;
+  late final RemindersController _remindersController;
   late final FormsController _formsController;
   late final QuizController _quizController;
   late final FormlySearchController _searchController;
@@ -68,6 +70,7 @@ class _FormlyAppState extends State<FormlyApp> {
     _documentChecklistController = DocumentChecklistController(
       localStore: _localStore,
     );
+    _remindersController = RemindersController(localStore: _localStore);
     _formsController = FormsController(
       repository: widget.formsRepository ?? InMemoryFormsRepository(),
     );
@@ -83,6 +86,7 @@ class _FormlyAppState extends State<FormlyApp> {
     _dashboardController.dispose();
     _guideProgressController.dispose();
     _documentChecklistController.dispose();
+    _remindersController.dispose();
     _formsController.dispose();
     _quizController.dispose();
     _searchController.dispose();
@@ -98,6 +102,7 @@ class _FormlyAppState extends State<FormlyApp> {
       dashboardController: _dashboardController,
       guideProgressController: _guideProgressController,
       documentChecklistController: _documentChecklistController,
+      remindersController: _remindersController,
       formsController: _formsController,
       quizController: _quizController,
       searchController: _searchController,

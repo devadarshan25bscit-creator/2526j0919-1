@@ -64,6 +64,9 @@ lib/
     │   └── presentation/         # QuizController & QuizScreen
     ├── profile/
     │   └── presentation/screens/ # ProfileScreen (stats, theme, shortcuts, account)
+    ├── reminders/
+    │   ├── domain/               # ReminderItem, ReminderType & NotificationPreferences
+    │   └── presentation/         # RemindersController, RemindersScreen & AddReminderSheet
     ├── forms/
     │   ├── data/                 # Repository interface, in-memory impl, seed data
     │   ├── domain/               # Immutable FormItem model and FormStatus enum

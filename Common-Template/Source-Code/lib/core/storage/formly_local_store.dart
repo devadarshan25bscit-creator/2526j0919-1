@@ -21,6 +21,12 @@ abstract interface class FormlyLocalStore {
 
   List<String>? readRecentSearches();
   Future<void> writeRecentSearches(List<String> terms);
+
+  String? readRemindersJson();
+  Future<void> writeRemindersJson(String json);
+
+  String? readNotificationPrefsJson();
+  Future<void> writeNotificationPrefsJson(String json);
 }
 
 /// Safe in-memory [FormlyLocalStore] used as a default fallback and in unit tests.
@@ -31,6 +37,8 @@ class InMemoryLocalStore implements FormlyLocalStore {
   Map<String, Set<int>> _completedSteps = {};
   Map<String, int> _activeSteps = {};
   List<String>? _recentSearches;
+  String? _remindersJson;
+  String? _notificationPrefsJson;
 
   @override
   List<String>? readSavedGuideIds() => _savedGuideIds == null
@@ -102,6 +110,22 @@ class InMemoryLocalStore implements FormlyLocalStore {
   Future<void> writeRecentSearches(List<String> terms) async {
     _recentSearches = List<String>.of(terms);
   }
+
+  @override
+  String? readRemindersJson() => _remindersJson;
+
+  @override
+  Future<void> writeRemindersJson(String json) async {
+    _remindersJson = json;
+  }
+
+  @override
+  String? readNotificationPrefsJson() => _notificationPrefsJson;
+
+  @override
+  Future<void> writeNotificationPrefsJson(String json) async {
+    _notificationPrefsJson = json;
+  }
 }
 
 /// Persistent [FormlyLocalStore] backed by [SharedPreferences].
@@ -114,6 +138,8 @@ class SharedPreferencesLocalStore implements FormlyLocalStore {
   static const String _kCompletedSteps = 'formly.completed_steps';
   static const String _kActiveSteps = 'formly.active_steps';
   static const String _kRecentSearches = 'formly.recent_searches';
+  static const String _kReminders = 'formly.reminders';
+  static const String _kNotificationPrefs = 'formly.notification_prefs';
 
   final SharedPreferences _prefs;
 
@@ -257,5 +283,21 @@ class SharedPreferencesLocalStore implements FormlyLocalStore {
   @override
   Future<void> writeRecentSearches(List<String> terms) async {
     await _prefs.setStringList(_kRecentSearches, terms);
+  }
+
+  @override
+  String? readRemindersJson() => _prefs.getString(_kReminders);
+
+  @override
+  Future<void> writeRemindersJson(String json) async {
+    await _prefs.setString(_kReminders, json);
+  }
+
+  @override
+  String? readNotificationPrefsJson() => _prefs.getString(_kNotificationPrefs);
+
+  @override
+  Future<void> writeNotificationPrefsJson(String json) async {
+    await _prefs.setString(_kNotificationPrefs, json);
   }
 }

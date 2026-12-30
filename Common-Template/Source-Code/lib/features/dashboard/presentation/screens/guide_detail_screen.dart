@@ -4,6 +4,7 @@ import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
 import 'package:formly/features/dashboard/presentation/widgets/guide_detail_sections.dart';
+import 'package:formly/features/reminders/presentation/widgets/add_reminder_sheet.dart';
 import 'package:formly/shared/widgets/app_button.dart';
 import 'package:formly/shared/widgets/app_card.dart';
 import 'package:formly/shared/widgets/app_icon_badge.dart';
@@ -52,6 +53,15 @@ class GuideDetailScreen extends StatelessWidget {
         return AppScaffold(
           title: 'Guide Details',
           actions: [
+            IconButton(
+              tooltip: 'Add reminder',
+              icon: const Icon(Icons.notifications_none_rounded),
+              onPressed: () => showAddReminderSheet(
+                context: context,
+                initialTitle: 'Follow up: ${guide.title}',
+                guideId: guide.id,
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.only(right: AppSpacing.xs),
               child: IconButton(

@@ -193,6 +193,15 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     Divider(color: palette.border),
                     _ProfileActionRow(
+                      icon: Icons.notifications_outlined,
+                      title: 'Reminders & Notifications',
+                      subtitle:
+                          '${scope.remindersController.upcomingCount} upcoming • optional alerts',
+                      onTap: () =>
+                          Navigator.of(context).pushNamed(AppRouter.reminders),
+                    ),
+                    Divider(color: palette.border),
+                    _ProfileActionRow(
                       icon: Icons.settings_outlined,
                       title: 'Settings & Design System',
                       subtitle: 'Palette, branding, and app info',
