@@ -38,7 +38,7 @@ void main() {
     await tester.ensureVisible(find.text('Popular categories'));
     await tester.pumpAndSettle();
     expect(
-      find.descendant(of: dashboard, matching: find.text('Tax & Finance')),
+      find.descendant(of: dashboard, matching: find.text('Government')),
       findsWidgets,
     );
 

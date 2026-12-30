@@ -4,7 +4,7 @@ import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/core/theme/formly_palette.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
-import 'package:formly/features/dashboard/presentation/widgets/category_chip_card.dart';
+import 'package:formly/features/explore/presentation/widgets/category_browse_card.dart';
 import 'package:formly/shared/widgets/app_card.dart';
 import 'package:formly/shared/widgets/app_icon_badge.dart';
 import 'package:formly/shared/widgets/app_scaffold.dart';
@@ -13,7 +13,8 @@ import 'package:formly/shared/widgets/app_text_field.dart';
 import 'package:formly/shared/widgets/empty_state_view.dart';
 import 'package:formly/shared/widgets/status_badge.dart';
 
-/// Explore tab for browsing, searching, filtering, and bookmarking all Formly guides.
+/// Explore tab showcasing categorized form guides across Government, Education,
+/// Employment, Banking, Certificates, and Personal Documents.
 class ExploreGuidesScreen extends StatefulWidget {
   const ExploreGuidesScreen({super.key});
 
@@ -40,14 +41,18 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final dashboard = AppScope.of(context).dashboardController;
     final palette = FormlyPalette.of(context);
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = theme.textTheme;
 
     return ListenableBuilder(
       listenable: dashboard,
       builder: (context, _) {
         final guides = dashboard.filteredGuides;
+        const categories = GuideCategory.values;
+
         return AppScaffold(
           title: 'Explore Guides',
           body: CustomScrollView(
@@ -73,9 +78,12 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                               },
                             ),
                     ),
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: AppSpacing.lg),
                     AppSectionHeader(
-                      title: 'Categories',
+                      title: 'Browse by category',
+                      subtitle: dashboard.selectedCategory == null
+                          ? 'Choose a category to filter guides'
+                          : 'Showing ${dashboard.selectedCategory!.label} guides',
                       trailing: dashboard.selectedCategory == null
                           ? null
                           : TextButton(
@@ -83,30 +91,40 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                                 dashboard.clearFilters();
                                 _searchController.clear();
                               },
-                              child: const Text('Clear'),
+                              child: const Text('Show all'),
                             ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      clipBehavior: Clip.none,
-                      child: Row(
-                        children: [
-                          for (final category in GuideCategory.values) ...[
-                            CategoryChipCard(
-                              category: category,
-                              guideCount: dashboard.countForCategory(category),
-                              selected: dashboard.selectedCategory == category,
-                              onTap: () => dashboard.toggleCategory(category),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
+                    // 2-column responsive grid of categorized guide cards
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        const spacing = AppSpacing.sm;
+                        final cardWidth = (constraints.maxWidth - spacing) / 2;
+                        return Wrap(
+                          spacing: spacing,
+                          runSpacing: spacing,
+                          children: [
+                            for (final category in categories)
+                              SizedBox(
+                                width: cardWidth,
+                                child: CategoryBrowseCard(
+                                  category: category,
+                                  guideCount: dashboard.countForCategory(
+                                    category,
+                                  ),
+                                  selected:
+                                      dashboard.selectedCategory == category,
+                                  onTap: () =>
+                                      dashboard.toggleCategory(category),
+                                ),
+                              ),
                           ],
-                        ],
-                      ),
+                        );
+                      },
                     ),
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: AppSpacing.lg),
                     AppSectionHeader(
-                      title: 'All guides',
+                      title: dashboard.selectedCategory?.label ?? 'All guides',
                       subtitle: '${guides.length} available',
                     ),
                     const SizedBox(height: AppSpacing.sm),
@@ -137,7 +155,10 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                     itemBuilder: (context, index) {
                       final guide = guides[index];
                       final saved = dashboard.isSaved(guide.id);
-                      final tone = guide.category.toneFor(palette);
+                      final tone = guide.category.toneFor(
+                        palette,
+                        isDark: isDark,
+                      );
 
                       return AppCard(
                         onTap: () => _openGuide(guide),
@@ -174,13 +195,15 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: saved ? 'Remove bookmark' : 'Save guide',
+                                  tooltip: saved
+                                      ? 'Remove bookmark'
+                                      : 'Save guide',
                                   icon: Icon(
                                     saved
                                         ? Icons.bookmark_rounded
                                         : Icons.bookmark_outline_rounded,
                                     color: saved
-                                        ? Theme.of(context).colorScheme.primary
+                                        ? theme.colorScheme.primary
                                         : palette.textTertiary,
                                   ),
                                   onPressed: () =>
@@ -200,6 +223,7 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                               label: guide.category.label,
                               color: tone.foreground,
                               backgroundColor: tone.background,
+                              icon: guide.category.icon,
                             ),
                           ],
                         ),

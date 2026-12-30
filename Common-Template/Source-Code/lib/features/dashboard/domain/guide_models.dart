@@ -1,28 +1,61 @@
 import 'package:flutter/material.dart';
+import 'package:formly/core/theme/app_colors.dart';
 import 'package:formly/core/theme/formly_palette.dart';
 
-/// Categories used to organize Formly's step-by-step form guides.
+/// Core categories organizing Formly's step-by-step form guides.
 enum GuideCategory {
-  tax('Tax & Finance', Icons.account_balance_wallet_outlined),
-  identity('Identity & ID', Icons.badge_outlined),
-  education('Education', Icons.school_outlined),
-  healthcare('Healthcare', Icons.health_and_safety_outlined),
-  banking('Banking', Icons.savings_outlined),
-  travel('Travel & Visa', Icons.flight_takeoff_outlined);
+  government(
+    'Government',
+    'IDs, passports & public services',
+    Icons.account_balance_rounded,
+  ),
+  education(
+    'Education',
+    'Admissions, aid & exam forms',
+    Icons.school_rounded,
+  ),
+  employment(
+    'Employment',
+    'Job applications & HR onboarding',
+    Icons.work_outline_rounded,
+  ),
+  banking(
+    'Banking',
+    'Accounts, KYC & loan paperwork',
+    Icons.savings_rounded,
+  ),
+  certificates(
+    'Certificates',
+    'Birth, income & official records',
+    Icons.verified_outlined,
+  ),
+  personalDocuments(
+    'Personal Documents',
+    'Claims, leases & everyday forms',
+    Icons.folder_shared_rounded,
+  );
 
-  const GuideCategory(this.label, this.icon);
+  const GuideCategory(this.label, this.description, this.icon);
 
   final String label;
+  final String description;
   final IconData icon;
 
-  SemanticTone toneFor(FormlyPalette palette) {
+  /// Returns an accessible foreground/background tone pair for the current theme.
+  SemanticTone toneFor(FormlyPalette palette, {bool isDark = false}) {
     return switch (this) {
-      GuideCategory.tax => palette.info,
-      GuideCategory.identity => palette.success,
+      GuideCategory.government => SemanticTone(
+        foreground: isDark ? AppColors.indigo300 : AppColors.indigo700,
+        background: isDark ? const Color(0xFF252E5B) : AppColors.indigo50,
+      ),
       GuideCategory.education => palette.warning,
-      GuideCategory.healthcare => palette.danger,
+      GuideCategory.employment => palette.success,
       GuideCategory.banking => palette.info,
-      GuideCategory.travel => palette.neutral,
+      GuideCategory.certificates => SemanticTone(
+        foreground: isDark ? AppColors.blue300 : AppColors.blue700,
+        background: isDark ? const Color(0xFF172D5C) : AppColors.blue50,
+      ),
+      GuideCategory.personalDocuments => palette.danger,
     };
   }
 }

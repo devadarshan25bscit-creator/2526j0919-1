@@ -21,7 +21,10 @@ class RecentGuideTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final palette = FormlyPalette.of(context);
-    final tone = guide.category.toneFor(palette);
+    final tone = guide.category.toneFor(
+      palette,
+      isDark: Theme.of(context).brightness == Brightness.dark,
+    );
 
     return AppCard(
       onTap: onTap,

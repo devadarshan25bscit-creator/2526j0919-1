@@ -54,7 +54,10 @@ class SavedGuidesScreen extends StatelessWidget {
                       const SizedBox(height: AppSpacing.sm),
                   itemBuilder: (context, index) {
                     final guide = saved[index];
-                    final tone = guide.category.toneFor(palette);
+                    final tone = guide.category.toneFor(
+                      palette,
+                      isDark: Theme.of(context).brightness == Brightness.dark,
+                    );
 
                     return AppCard(
                       onTap: () => _openGuide(context, guide),

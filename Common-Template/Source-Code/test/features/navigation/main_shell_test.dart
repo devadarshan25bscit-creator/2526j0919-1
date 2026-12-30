@@ -35,7 +35,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Saved Guides'), findsOneWidget);
-      expect(find.text('Tax Return Forms Made Simple'), findsWidgets);
+      expect(find.text('Passport Application Guide'), findsWidgets);
 
       // Switch to Quiz tab and answer Question 1.
       await tester.tap(

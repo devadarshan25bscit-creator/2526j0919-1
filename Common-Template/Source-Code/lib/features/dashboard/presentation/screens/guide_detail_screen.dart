@@ -23,7 +23,10 @@ class GuideDetailScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
     final palette = FormlyPalette.of(context);
-    final tone = guide.category.toneFor(palette);
+    final tone = guide.category.toneFor(
+      palette,
+      isDark: Theme.of(context).brightness == Brightness.dark,
+    );
 
     final dashboard = AppScope.of(context).dashboardController;
 

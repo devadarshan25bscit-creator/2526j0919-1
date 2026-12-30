@@ -7,7 +7,7 @@ import 'package:formly/features/dashboard/domain/guide_models.dart';
 class DashboardController extends ChangeNotifier {
   DashboardController({required this._repository})
     : _guides = _repository.fetchAll(),
-      _savedIds = {'guide-tax', 'guide-passport'};
+      _savedIds = {'guide-passport', 'guide-bank'};
 
   final GuidesRepository _repository;
   List<FormGuide> _guides;

@@ -25,7 +25,10 @@ class CategoryChipCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final palette = FormlyPalette.of(context);
-    final tone = category.toneFor(palette);
+    final tone = category.toneFor(
+      palette,
+      isDark: theme.brightness == Brightness.dark,
+    );
     final radius = BorderRadius.circular(AppSpacing.radiusMd);
 
     return DecoratedBox(
