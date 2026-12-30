@@ -2,6 +2,26 @@
 
 ---
 
+## [d0e68b5] - 2026-12-30 13:05:00 IST
+
+- **Progression**: `b9d5c64` --> `4680ef8` --> `d0e68b5`
+- **Old Commit Hash**: `b9d5c64`
+- **New Commit Hash**: `d0e68b5`
+- **Timestamp (IST)**: `2026-12-30 13:05:00 IST`
+- **Commit Message**: `feat: add tri-state interactive document checklist (Ready, Missing, N/A)`
+
+### Progression Summary
+Added `DocumentStatus` (`pending`, `ready`, `missing`, `notApplicable`) and `DocumentChecklistController` to persist per-guide document readiness across navigation while excluding `N/A` items from the completion percentage.
+Upgraded `GuideDocumentsSection` with live summary pills (`X Ready`, `Y Missing`, `Z N/A`), readiness progress bar, **Reset** action, and tactile **Ready** / **Missing** / **N/A** pill controls on every required document card.
+Wired the controller into `AppScope`, `FormlyApp`, and `GuideDetailScreen`, with clean `flutter analyze`, 30/30 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (48.7 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [b9d5c64] - 2026-12-30 13:00:00 IST
 
 - **Progression**: `e92cc81` --> `5367865` --> `b9d5c64`
