@@ -2,6 +2,27 @@
 
 ---
 
+## [9e06470] - 2026-12-30 12:11:00 IST
+
+- **Progression**: `335c97f` --> `5e83197` --> `9e06470`
+- **Old Commit Hash**: `335c97f`
+- **New Commit Hash**: `9e06470`
+- **Timestamp (IST)**: `2026-12-30 12:11:00 IST`
+- **Commit Message**: `feat: add login, registration, and guest access screens`
+
+### Progression Summary
+Added modular authentication (`AuthUser`, `AuthRepository`, `InMemoryAuthRepository`, `AuthController`) seeded with a demo account (`demo@formly.app` / `Formly123`).
+Built unified Login and Registration (`AuthScreen`) with smooth animated tab switching, `PasswordField` visibility toggles, `AuthErrorBanner`, and strong password validation.
+Created a dedicated `GuestAccessScreen` with optional display name and clear local-session notice, wired `authController` into `AppScope`, and added Account management in Settings.
+Verified clean `flutter analyze`, 19/19 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (47.7 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [335c97f] - 2026-12-30 12:02:00 IST
 
 - **Progression**: `7e234cf` --> `5f34197` --> `335c97f`
