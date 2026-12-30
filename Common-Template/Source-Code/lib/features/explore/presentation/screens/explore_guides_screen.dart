@@ -4,17 +4,17 @@ import 'package:formly/app/router/app_router.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/core/theme/formly_palette.dart';
 import 'package:formly/features/dashboard/domain/guide_models.dart';
+import 'package:formly/features/explore/domain/explore_models.dart';
 import 'package:formly/features/explore/presentation/widgets/category_browse_card.dart';
-import 'package:formly/shared/widgets/app_card.dart';
-import 'package:formly/shared/widgets/app_icon_badge.dart';
+import 'package:formly/features/explore/presentation/widgets/explore_guide_card.dart';
+import 'package:formly/features/explore/presentation/widgets/explore_sort_sheet.dart';
 import 'package:formly/shared/widgets/app_scaffold.dart';
 import 'package:formly/shared/widgets/app_section_header.dart';
 import 'package:formly/shared/widgets/app_text_field.dart';
 import 'package:formly/shared/widgets/empty_state_view.dart';
-import 'package:formly/shared/widgets/status_badge.dart';
 
-/// Explore tab showcasing categorized form guides across Government, Education,
-/// Employment, Banking, Certificates, and Personal Documents.
+/// Explore screen showcasing popular, latest, and recommended guides with
+/// category filter cards, sorting sheet, and clean bookmarkable card layouts.
 class ExploreGuidesScreen extends StatefulWidget {
   const ExploreGuidesScreen({super.key});
 
@@ -24,6 +24,8 @@ class ExploreGuidesScreen extends StatefulWidget {
 
 class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
   final TextEditingController _searchController = TextEditingController();
+  ExploreFeedFilter _feedFilter = ExploreFeedFilter.all;
+  GuideSortOption _sortOption = GuideSortOption.popular;
 
   @override
   void dispose() {
@@ -39,19 +41,77 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
     );
   }
 
+  Future<void> _openSortSheet() async {
+    final selected = await showExploreSortSheet(
+      context: context,
+      currentOption: _sortOption,
+    );
+    if (selected != null && mounted) {
+      setState(() => _sortOption = selected);
+    }
+  }
+
+  List<FormGuide> _applyFeedAndSort(List<FormGuide> base) {
+    final filtered = switch (_feedFilter) {
+      ExploreFeedFilter.all => base,
+      ExploreFeedFilter.popular =>
+        base.where((g) => g.popularityScore >= 88).toList(),
+      ExploreFeedFilter.latest =>
+        base.where((g) => g.publishedDaysAgo <= 3).toList(),
+      ExploreFeedFilter.recommended =>
+        base.where((g) => g.isRecommended).toList(),
+    };
+
+    final effectiveSort = switch (_feedFilter) {
+      ExploreFeedFilter.latest => GuideSortOption.latest,
+      _ => _sortOption,
+    };
+    return effectiveSort.sort(filtered);
+  }
+
+  String? _highlightTagFor(FormGuide guide) {
+    if (_feedFilter == ExploreFeedFilter.popular || guide.popularityScore >= 94) {
+      return '${guide.popularityScore}% helpful';
+    }
+    if (guide.publishedDaysAgo <= 1) {
+      return 'New';
+    }
+    if (guide.isRecommended) {
+      return 'Recommended';
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final dashboard = AppScope.of(context).dashboardController;
     final palette = FormlyPalette.of(context);
-    final textTheme = theme.textTheme;
+    final colorScheme = theme.colorScheme;
 
     return ListenableBuilder(
       listenable: dashboard,
       builder: (context, _) {
-        final guides = dashboard.filteredGuides;
+        final baseGuides = dashboard.filteredGuides;
+        final displayedGuides = _applyFeedAndSort(baseGuides);
         const categories = GuideCategory.values;
+
+        final showCuratedSections =
+            _feedFilter == ExploreFeedFilter.all &&
+            dashboard.selectedCategory == null &&
+            dashboard.searchQuery.trim().isEmpty;
+
+        final popularGuides = GuideSortOption.popular
+            .sort(baseGuides)
+            .take(5)
+            .toList(growable: false);
+        final recommendedGuides = GuideSortOption.popular
+            .sort(baseGuides.where((g) => g.isRecommended).toList())
+            .take(4)
+            .toList(growable: false);
+        final latestGuides = GuideSortOption.latest
+            .sort(baseGuides)
+            .toList(growable: false);
 
         return AppScaffold(
           title: 'Explore Guides',
@@ -73,9 +133,10 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: AppSpacing.xs),
+                    // Search bar
                     AppTextField(
                       controller: _searchController,
-                      hintText: 'Search all form guides...',
+                      hintText: 'Search guides, categories, or keywords...',
                       prefixIcon: const Icon(Icons.search_rounded),
                       onChanged: dashboard.setSearchQuery,
                       suffixIcon: dashboard.searchQuery.isEmpty
@@ -89,7 +150,52 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                               },
                             ),
                     ),
+                    const SizedBox(height: AppSpacing.md),
+
+                    // Feed tabs (All, Popular, Latest, Recommended) + Sort pill
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          for (final tab in ExploreFeedFilter.values) ...[
+                            ChoiceChip(
+                              avatar: Icon(
+                                tab.icon,
+                                size: 16,
+                                color: _feedFilter == tab
+                                    ? colorScheme.onPrimaryContainer
+                                    : palette.textTertiary,
+                              ),
+                              label: Text(tab.label),
+                              selected: _feedFilter == tab,
+                              onSelected: (_) {
+                                setState(() {
+                                  _feedFilter = tab;
+                                  if (tab == ExploreFeedFilter.latest) {
+                                    _sortOption = GuideSortOption.latest;
+                                  } else if (tab == ExploreFeedFilter.popular) {
+                                    _sortOption = GuideSortOption.popular;
+                                  }
+                                });
+                              },
+                            ),
+                            const SizedBox(width: AppSpacing.xs),
+                          ],
+                          ActionChip(
+                            avatar: Icon(
+                              Icons.sort_rounded,
+                              size: 16,
+                              color: colorScheme.primary,
+                            ),
+                            label: Text(_sortOption.label),
+                            onPressed: _openSortSheet,
+                          ),
+                        ],
+                      ),
+                    ),
                     const SizedBox(height: AppSpacing.lg),
+
+                    // Category filter grid
                     AppSectionHeader(
                       title: 'Browse by category',
                       subtitle: dashboard.selectedCategory == null
@@ -106,7 +212,6 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                             ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    // 2-column responsive grid of categorized guide cards
                     LayoutBuilder(
                       builder: (context, constraints) {
                         const spacing = AppSpacing.sm;
@@ -134,25 +239,114 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                       },
                     ),
                     const SizedBox(height: AppSpacing.lg),
-                    AppSectionHeader(
-                      title: dashboard.selectedCategory?.label ?? 'All guides',
-                      subtitle: '${guides.length} available',
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
+
+                    // Curated sections in default All view
+                    if (showCuratedSections) ...[
+                      AppSectionHeader(
+                        title: 'Popular guides',
+                        subtitle: 'Most helpful walkthroughs this week',
+                        trailing: TextButton(
+                          onPressed: () => setState(
+                            () => _feedFilter = ExploreFeedFilter.popular,
+                          ),
+                          child: const Text('See all'),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      SizedBox(
+                        height: 204,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          clipBehavior: Clip.none,
+                          itemCount: popularGuides.length,
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(width: AppSpacing.sm),
+                          itemBuilder: (context, index) {
+                            final guide = popularGuides[index];
+                            return SizedBox(
+                              width: 280,
+                              child: ExploreGuideCard(
+                                guide: guide,
+                                compact: true,
+                                isSaved: dashboard.isSaved(guide.id),
+                                highlightTag:
+                                    '${guide.popularityScore}% helpful',
+                                onTap: () => _openGuide(guide),
+                                onToggleSaved: () =>
+                                    dashboard.toggleSaved(guide.id),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      AppSectionHeader(
+                        title: 'Recommended for you',
+                        subtitle: 'Essential guides picked for clarity',
+                        trailing: TextButton(
+                          onPressed: () => setState(
+                            () => _feedFilter = ExploreFeedFilter.recommended,
+                          ),
+                          child: const Text('See all'),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      for (final guide in recommendedGuides.take(3)) ...[
+                        ExploreGuideCard(
+                          guide: guide,
+                          isSaved: dashboard.isSaved(guide.id),
+                          highlightTag: 'Recommended',
+                          onTap: () => _openGuide(guide),
+                          onToggleSaved: () => dashboard.toggleSaved(guide.id),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                      ],
+                      const SizedBox(height: AppSpacing.md),
+                      AppSectionHeader(
+                        title: 'Latest guides',
+                        subtitle: 'Recently added and updated walkthroughs',
+                        trailing: Text(
+                          '${latestGuides.length} total',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: palette.textTertiary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ] else ...[
+                      AppSectionHeader(
+                        title: dashboard.selectedCategory?.label ??
+                            '${_feedFilter.label} guides',
+                        subtitle:
+                            '${displayedGuides.length} available • ${_sortOption.label}',
+                        trailing: TextButton.icon(
+                          onPressed: _openSortSheet,
+                          icon: const Icon(Icons.sort_rounded, size: 16),
+                          label: const Text('Sort'),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
                   ],
                 ),
               ),
-              if (guides.isEmpty)
+              if ((showCuratedSections ? latestGuides : displayedGuides)
+                  .isEmpty)
                 SliverFillRemaining(
                   hasScrollBody: false,
                   child: EmptyStateView(
                     icon: Icons.explore_off_outlined,
                     title: 'No guides found',
-                    message: 'Try a different keyword or reset the category.',
+                    message:
+                        'Try a different keyword, feed tab, or reset the category.',
                     actionLabel: 'Reset filters',
                     onAction: () {
                       _searchController.clear();
                       dashboard.clearFilters();
+                      setState(() {
+                        _feedFilter = ExploreFeedFilter.all;
+                        _sortOption = GuideSortOption.popular;
+                      });
                     },
                   ),
                 )
@@ -160,84 +354,24 @@ class _ExploreGuidesScreenState extends State<ExploreGuidesScreen> {
                 SliverPadding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.xl),
                   sliver: SliverList.separated(
-                    itemCount: guides.length,
+                    itemCount: showCuratedSections
+                        ? latestGuides.length
+                        : displayedGuides.length,
                     separatorBuilder: (_, _) =>
                         const SizedBox(height: AppSpacing.sm),
                     itemBuilder: (context, index) {
-                      final guide = guides[index];
-                      final saved = dashboard.isSaved(guide.id);
-                      final tone = guide.category.toneFor(
-                        palette,
-                        isDark: isDark,
-                      );
-
-                      return AppCard(
+                      final list = showCuratedSections
+                          ? latestGuides
+                          : displayedGuides;
+                      final guide = list[index];
+                      return ExploreGuideCard(
+                        guide: guide,
+                        isSaved: dashboard.isSaved(guide.id),
+                        highlightTag: showCuratedSections
+                            ? (guide.publishedDaysAgo <= 2 ? 'New' : null)
+                            : _highlightTagFor(guide),
                         onTap: () => _openGuide(guide),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                AppIconBadge(
-                                  icon: guide.category.icon,
-                                  color: tone.foreground,
-                                  backgroundColor: tone.background,
-                                  size: 42,
-                                ),
-                                const SizedBox(width: AppSpacing.sm),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        guide.title,
-                                        style: textTheme.titleSmall,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      Text(
-                                        '${guide.readMinutes} min read • ${guide.difficulty}',
-                                        style: textTheme.bodySmall?.copyWith(
-                                          color: palette.textTertiary,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                IconButton(
-                                  tooltip: saved
-                                      ? 'Remove bookmark'
-                                      : 'Save guide',
-                                  icon: Icon(
-                                    saved
-                                        ? Icons.bookmark_rounded
-                                        : Icons.bookmark_outline_rounded,
-                                    color: saved
-                                        ? theme.colorScheme.primary
-                                        : palette.textTertiary,
-                                  ),
-                                  onPressed: () =>
-                                      dashboard.toggleSaved(guide.id),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: AppSpacing.xs + 2),
-                            Text(
-                              guide.subtitle,
-                              style: textTheme.bodyMedium,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: AppSpacing.xs + 2),
-                            StatusBadge(
-                              label: guide.category.label,
-                              color: tone.foreground,
-                              backgroundColor: tone.background,
-                              icon: guide.category.icon,
-                            ),
-                          ],
-                        ),
+                        onToggleSaved: () => dashboard.toggleSaved(guide.id),
                       );
                     },
                   ),

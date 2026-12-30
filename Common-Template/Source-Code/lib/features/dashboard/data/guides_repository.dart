@@ -50,6 +50,9 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Save your appointment reference number after submitting.',
         ],
         keywords: const ['passport', 'renewal', 'travel', 'visa', 'id', 'citizenship'],
+        popularityScore: 98,
+        publishedDaysAgo: 4,
+        isRecommended: true,
       ),
       const FormGuide(
         id: 'guide-voter-id',
@@ -71,6 +74,8 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Keep the acknowledgment slip to track card dispatch.',
         ],
         keywords: ['voter', 'election', 'id', 'address', 'government'],
+        popularityScore: 81,
+        publishedDaysAgo: 1,
       ),
 
       // Education (2)
@@ -95,6 +100,9 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Upload legible PDF or image scans under file limits.',
         ],
         keywords: const ['scholarship', 'grant', 'financial aid', 'student', 'tuition', 'college'],
+        popularityScore: 94,
+        publishedDaysAgo: 5,
+        isRecommended: true,
       ),
       const FormGuide(
         id: 'guide-admission',
@@ -116,6 +124,8 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Download the confirmed application PDF before closing.',
         ],
         keywords: ['admission', 'university', 'college', 'enrollment', 'transcript', 'student'],
+        popularityScore: 84,
+        publishedDaysAgo: 2,
       ),
 
       // Employment (2)
@@ -139,6 +149,9 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Verify phone number and email before final review.',
         ],
         keywords: ['job', 'resume', 'cv', 'career', 'interview', 'hiring', 'references'],
+        popularityScore: 96,
+        publishedDaysAgo: 6,
+        isRecommended: true,
       ),
       const FormGuide(
         id: 'guide-onboarding',
@@ -160,6 +173,8 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Submit forms prior to your start date to avoid payroll lag.',
         ],
         keywords: ['onboarding', 'hr', 'payroll', 'direct deposit', 'employee', 'tax'],
+        popularityScore: 79,
+        publishedDaysAgo: 1,
       ),
 
       // Banking (2)
@@ -184,6 +199,9 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Add a nominee so account records stay complete.',
         ],
         keywords: const ['bank', 'kyc', 'savings', 'checking', 'nominee', 'account'],
+        popularityScore: 92,
+        publishedDaysAgo: 8,
+        isRecommended: true,
       ),
       const FormGuide(
         id: 'guide-loan',
@@ -205,6 +223,8 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Review total repayment summary before accepting.',
         ],
         keywords: ['loan', 'credit', 'mortgage', 'emi', 'income', 'bank statement'],
+        popularityScore: 82,
+        publishedDaysAgo: 3,
       ),
 
       // Certificates (2)
@@ -228,6 +248,8 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Choose digital copy, postal delivery, or office pickup.',
         ],
         keywords: ['birth', 'certificate', 'hospital', 'parents', 'official record'],
+        popularityScore: 88,
+        publishedDaysAgo: 2,
       ),
       const FormGuide(
         id: 'guide-income-cert',
@@ -249,6 +271,9 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Save your application ID to download once issued.',
         ],
         keywords: ['income', 'residence', 'domicile', 'certificate', 'address proof', 'subsidy'],
+        popularityScore: 86,
+        publishedDaysAgo: 3,
+        isRecommended: true,
       ),
 
       // Personal Documents (2)
@@ -273,6 +298,9 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Retain a copy of the submitted claim for follow-ups.',
         ],
         keywords: const ['health', 'insurance', 'claim', 'medical', 'hospital', 'reimbursement'],
+        popularityScore: 90,
+        publishedDaysAgo: 10,
+        isRecommended: true,
       ),
       const FormGuide(
         id: 'guide-lease',
@@ -294,6 +322,8 @@ class InMemoryGuidesRepository implements GuidesRepository {
           'Keep a signed copy of both lease and move-in photos.',
         ],
         keywords: ['lease', 'rent', 'rental', 'tenant', 'deposit', 'apartment', 'housing'],
+        popularityScore: 76,
+        publishedDaysAgo: 0,
       ),
     ];
   }

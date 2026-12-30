@@ -73,6 +73,9 @@ class FormGuide {
     required this.checklist,
     required this.keySteps,
     this.keywords = const [],
+    this.popularityScore = 75,
+    this.publishedDaysAgo = 7,
+    this.isRecommended = false,
     this.lastViewedAt,
   });
 
@@ -86,6 +89,9 @@ class FormGuide {
   final List<String> checklist;
   final List<String> keySteps;
   final List<String> keywords;
+  final int popularityScore;
+  final int publishedDaysAgo;
+  final bool isRecommended;
   final DateTime? lastViewedAt;
 
   FormGuide copyWith({
@@ -102,6 +108,9 @@ class FormGuide {
       checklist: checklist,
       keySteps: keySteps,
       keywords: keywords,
+      popularityScore: popularityScore,
+      publishedDaysAgo: publishedDaysAgo,
+      isRecommended: isRecommended,
       lastViewedAt: lastViewedAt ?? this.lastViewedAt,
     );
   }

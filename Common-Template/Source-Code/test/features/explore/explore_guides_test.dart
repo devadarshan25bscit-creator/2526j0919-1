@@ -7,7 +7,7 @@ import 'package:formly/features/explore/presentation/widgets/category_browse_car
 
 void main() {
   testWidgets(
-    'Explore shows all 6 category cards and filters guides on tap',
+    'Explore shows popular, latest, recommended sections, categories, and sort',
     (tester) async {
       await tester.pumpWidget(const FormlyApp(initialRoute: AppRouter.home));
       await tester.pumpAndSettle();
@@ -20,27 +20,75 @@ void main() {
       await tester.pumpAndSettle();
 
       final explore = find.byType(ExploreGuidesScreen);
+      final scrollable = find
+          .descendant(of: explore, matching: find.byType(Scrollable))
+          .first;
+
+      // Feed tabs exist.
+      for (final tab in ['All', 'Popular', 'Latest', 'Recommended']) {
+        expect(
+          find.descendant(
+            of: explore,
+            matching: find.widgetWithText(ChoiceChip, tab),
+          ),
+          findsOneWidget,
+        );
+      }
+
+      // All 6 category browse cards render.
       expect(
         find.descendant(of: explore, matching: find.byType(CategoryBrowseCard)),
         findsNWidgets(6),
       );
 
-      for (final category in [
-        'Government',
-        'Education',
-        'Employment',
-        'Banking',
-        'Certificates',
-        'Personal Documents',
-      ]) {
-        expect(
-          find.descendant(
-            of: find.byType(CategoryBrowseCard),
-            matching: find.text(category),
-          ),
-          findsOneWidget,
-        );
-      }
+      // Curated sections appear in default All view.
+      await tester.scrollUntilVisible(
+        find.text('Popular guides'),
+        200,
+        scrollable: scrollable,
+      );
+      expect(find.text('Popular guides'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Recommended for you'),
+        200,
+        scrollable: scrollable,
+      );
+      expect(find.text('Recommended for you'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Latest guides'),
+        200,
+        scrollable: scrollable,
+      );
+      expect(find.text('Latest guides'), findsOneWidget);
+
+      // Scroll back up and open sort sheet.
+      await tester.drag(
+        find.descendant(of: explore, matching: find.byType(CustomScrollView)),
+        const Offset(0, 1200),
+      );
+      await tester.pumpAndSettle();
+
+      final sortChip = find.descendant(
+        of: explore,
+        matching: find.widgetWithText(ActionChip, 'Most Popular'),
+      );
+      await tester.ensureVisible(sortChip);
+      await tester.pumpAndSettle();
+      await tester.tap(sortChip);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Sort guides by'), findsOneWidget);
+      await tester.tap(find.text('Quickest Read'));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: explore,
+          matching: find.widgetWithText(ActionChip, 'Quickest Read'),
+        ),
+        findsOneWidget,
+      );
 
       // Filter by Certificates category card.
       final certificatesCard = find.ancestor(
@@ -56,7 +104,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Showing Certificates guides'), findsOneWidget);
-      expect(find.text('2 available'), findsOneWidget);
+      expect(find.text('2 available • Quickest Read'), findsOneWidget);
     },
   );
 }

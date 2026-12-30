@@ -48,9 +48,10 @@ lib/
     │       ├── controllers/      # NavigationController (5 bottom tabs)
     │       └── screens/          # MainShellScreen (IndexedStack + NavigationBar)
     ├── explore/
+    │   ├── domain/               # ExploreFeedFilter & GuideSortOption
     │   └── presentation/
-    │       ├── screens/          # ExploreGuidesScreen (6 categories, 12 guides, bookmarking)
-    │       └── widgets/          # CategoryBrowseCard (2-column visual category cards)
+    │       ├── screens/          # ExploreGuidesScreen (popular, latest, recommended, sort)
+    │       └── widgets/          # CategoryBrowseCard, ExploreGuideCard, ExploreSortSheet
     ├── saved/
     │   └── presentation/screens/ # SavedGuidesScreen (bookmarked guides)
     ├── search/
