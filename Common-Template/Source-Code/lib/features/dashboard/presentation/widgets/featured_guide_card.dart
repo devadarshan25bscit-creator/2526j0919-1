@@ -59,11 +59,13 @@ class FeaturedGuideCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: AppSpacing.xxs + 1),
-            Text(
-              guide.subtitle,
-              style: textTheme.bodySmall,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+            Flexible(
+              child: Text(
+                guide.subtitle,
+                style: textTheme.bodySmall,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
             const Spacer(),
             const SizedBox(height: AppSpacing.xs),

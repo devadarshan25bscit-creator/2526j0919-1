@@ -26,6 +26,15 @@ class DashboardController extends ChangeNotifier {
   final Set<String> _savedIds;
   String _searchQuery = '';
   GuideCategory? _selectedCategory;
+  List<FormGuide>? _filteredCache;
+  List<FormGuide>? _featuredCache;
+  List<FormGuide>? _recentCache;
+
+  void _invalidateCaches() {
+    _filteredCache = null;
+    _featuredCache = null;
+    _recentCache = null;
+  }
 
   void _hydrateRecentlyViewed() {
     final stored = _localStore.readRecentlyViewedMillis();
@@ -37,6 +46,7 @@ class DashboardController extends ChangeNotifier {
       );
     }
     _guides = _repository.fetchAll();
+    _invalidateCaches();
   }
 
   List<FormGuide> get allGuides => _guides;
@@ -57,32 +67,37 @@ class DashboardController extends ChangeNotifier {
   }
 
   List<FormGuide> get featuredGuides {
-    final matching = _filteredGuides.where((g) => g.isFeatured).toList();
-    return List.unmodifiable(matching);
+    return _featuredCache ??= List.unmodifiable(
+      _filteredGuides.where((g) => g.isFeatured),
+    );
   }
 
   List<FormGuide> get recentlyViewedGuides {
+    if (_recentCache != null) return _recentCache!;
     final viewed =
         _filteredGuides.where((g) => g.lastViewedAt != null).toList()
           ..sort((a, b) => b.lastViewedAt!.compareTo(a.lastViewedAt!));
-    return List.unmodifiable(viewed);
+    return _recentCache = List.unmodifiable(viewed);
   }
 
-  List<FormGuide> get filteredGuides => List.unmodifiable(_filteredGuides);
+  List<FormGuide> get filteredGuides => _filteredGuides;
 
   List<FormGuide> get _filteredGuides {
+    if (_filteredCache != null) return _filteredCache!;
     final query = _searchQuery.trim().toLowerCase();
-    return _guides.where((guide) {
-      final matchesCategory =
-          _selectedCategory == null || guide.category == _selectedCategory;
-      final matchesQuery =
-          query.isEmpty ||
-          guide.title.toLowerCase().contains(query) ||
-          guide.subtitle.toLowerCase().contains(query) ||
-          guide.category.label.toLowerCase().contains(query) ||
-          guide.keywords.any((k) => k.toLowerCase().contains(query));
-      return matchesCategory && matchesQuery;
-    }).toList(growable: false);
+    return _filteredCache = List.unmodifiable(
+      _guides.where((guide) {
+        final matchesCategory =
+            _selectedCategory == null || guide.category == _selectedCategory;
+        final matchesQuery =
+            query.isEmpty ||
+            guide.title.toLowerCase().contains(query) ||
+            guide.subtitle.toLowerCase().contains(query) ||
+            guide.category.label.toLowerCase().contains(query) ||
+            guide.keywords.any((k) => k.toLowerCase().contains(query));
+        return matchesCategory && matchesQuery;
+      }),
+    );
   }
 
   bool get hasResults =>
@@ -95,11 +110,13 @@ class DashboardController extends ChangeNotifier {
   void setSearchQuery(String query) {
     if (_searchQuery == query) return;
     _searchQuery = query;
+    _invalidateCaches();
     notifyListeners();
   }
 
   void toggleCategory(GuideCategory category) {
     _selectedCategory = _selectedCategory == category ? null : category;
+    _invalidateCaches();
     notifyListeners();
   }
 
@@ -107,6 +124,7 @@ class DashboardController extends ChangeNotifier {
     if (_searchQuery.isEmpty && _selectedCategory == null) return;
     _searchQuery = '';
     _selectedCategory = null;
+    _invalidateCaches();
     notifyListeners();
   }
 
@@ -122,6 +140,7 @@ class DashboardController extends ChangeNotifier {
     final now = DateTime.now();
     _repository.markViewed(guideId, now);
     _guides = _repository.fetchAll();
+    _invalidateCaches();
     final map = <String, int>{
       for (final guide in _guides)
         if (guide.lastViewedAt != null)

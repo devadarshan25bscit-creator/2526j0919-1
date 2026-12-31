@@ -354,7 +354,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                         const SizedBox(height: AppSpacing.sm),
                         SizedBox(
-                          height: 196,
+                          height: 204 +
+                              (MediaQuery.textScalerOf(context).scale(1.0) -
+                                      1.0)
+                                  .clamp(0.0, 0.6) *
+                                  120,
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             clipBehavior: Clip.none,

@@ -70,13 +70,19 @@ abstract final class AppRouter {
           builder: (_) => const FormsHomeScreen(),
         );
       case guideDetail:
-        final guide = routeSettings.arguments! as FormGuide;
+        final guide = routeSettings.arguments;
+        if (guide is! FormGuide) {
+          return _fadeRoute(routeSettings, const MainShellScreen());
+        }
         return MaterialPageRoute<void>(
           settings: routeSettings,
           builder: (_) => GuideDetailScreen(guide: guide),
         );
       case guideWalkthrough:
-        final guide = routeSettings.arguments! as FormGuide;
+        final guide = routeSettings.arguments;
+        if (guide is! FormGuide) {
+          return _fadeRoute(routeSettings, const MainShellScreen());
+        }
         return _fadeSlideRoute(
           routeSettings,
           GuideWalkthroughScreen(guide: guide),
