@@ -104,9 +104,12 @@ flutter build apk --release
 
 Note: If `flutter` is not on your `PATH`, invoke `D:\flutter\bin\flutter.bat` or add `D:\flutter\bin` to your user `PATH`.
 
-## Android Compatibility
+## Android Compatibility & Release
 
 - Package / Application ID: `com.formly.formly`
 - Display label: `Formly`
-- Gradle Kotlin DSL configured with Java 17 / Kotlin JVM 17 and Flutter's managed `minSdk`, `compileSdk`, and `targetSdk` versions.
-- Release builds currently use the debug signing key; configure a release keystore in `android/app/build.gradle.kts` before store publishing.
+- Version: `1.0.0` (`versionCode: 1`), synced from `pubspec.yaml`
+- App icons: adaptive launcher icon (`mipmap-anydpi-v26/ic_launcher.xml`) plus legacy density mipmaps (`mdpi`–`xxxhdpi`)
+- Permissions: least-privilege offline manifest (`allowBackup="false"`, `usesCleartextTraffic="false"`, no unnecessary runtime permissions)
+- Gradle Kotlin DSL configured with Java 17 / Kotlin JVM 17, R8 code shrinking, resource shrinking, and `android/app/proguard-rules.pro`.
+- Release signing: copy `android/key.properties.example` to `android/key.properties` (gitignored) and provide your upload keystore to sign production builds; falls back to debug signing when `key.properties` is absent.

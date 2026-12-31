@@ -17,6 +17,7 @@ Thumbs.db
 **/coverage/
 
 # Keystores / secrets
+**/android/key.properties
 *.jks
 *.keystore
 *.p12
