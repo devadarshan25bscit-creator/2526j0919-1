@@ -2,6 +2,27 @@
 
 ---
 
+## [0e9b4c4] - 2026-12-31 06:55:30 IST
+
+- **Progression**: `db5ed00` --> `a534d2a` --> `0e9b4c4`
+- **Old Commit Hash**: `db5ed00`
+- **New Commit Hash**: `0e9b4c4`
+- **Timestamp (IST)**: `2026-12-31 06:55:30 IST`
+- **Commit Message**: `fix: harden routes, cache dashboard lists, fix text-scale overflow, and drop cupertino_icons`
+
+### Progression Summary
+Removed unused `cupertino_icons` dependency from `pubspec.yaml` / `pubspec.lock` after verifying zero references across all 113 Dart files (also trimmed ~50 KB from the release APK).
+Replaced unsafe `routeSettings.arguments! as FormGuide` force-unwraps in `AppRouter` with type-safe fallbacks to `MainShellScreen`.
+Added memoized caching (`_filteredCache`, `_featuredCache`, `_recentCache`) in `DashboardController` and fixed a 9px bottom overflow in `FeaturedGuideCard` / `DashboardScreen` under `Large` text scaling.
+Added `test/app_qa_smoke_test.dart` covering corrupt JSON recovery across all `SharedPreferencesLocalStore` keys, quiz double-tap guards, retry-missed best-score preservation, router fallback safety, and dark high-contrast rendering across 8 core routes (54/54 tests passing, clean `flutter analyze`).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [db5ed00] - 2026-12-31 06:46:39 IST
 
 - **Progression**: `fc20f84` --> `fbc1707` --> `db5ed00`
