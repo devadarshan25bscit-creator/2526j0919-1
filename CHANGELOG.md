@@ -2,6 +2,27 @@
 
 ---
 
+## [db5ed00] - 2026-12-31 06:46:39 IST
+
+- **Progression**: `fc20f84` --> `fbc1707` --> `db5ed00`
+- **Old Commit Hash**: `fc20f84`
+- **New Commit Hash**: `db5ed00`
+- **Timestamp (IST)**: `2026-12-31 06:46:39 IST`
+- **Commit Message**: `feat: complete light/dark/high-contrast themes, scalable text, and responsive layouts`
+
+### Progression Summary
+Added `readDisplayPrefsJson()` / `writeDisplayPrefsJson()` to `FormlyLocalStore` and upgraded `ThemeController` with persisted `themeMode`, `AppTextScale` (`Default`, `Large`, `XL`), and `highContrast` settings.
+Completed `AppTheme` with `lightHighContrast` and `darkHighContrast` variants, dialog/sheet/switch/listTile/button/iconButton/tooltip themes, accessible tap-target defaults, and clamped global `textScaler` in `FormlyApp`.
+Added `ResponsiveLayout` breakpoints and adaptive horizontal padding in `AppScaffold`, plus **Text size** and **High contrast** controls in `SettingsScreen`.
+Expanded `app_theme_test.dart` (WCAG AA >= 4.5:1 across all 4 theme variants including `textTertiary`, controller persistence, and responsive layout checks), updated `widget_test.dart`, verified clean `flutter analyze`, 50/50 passing tests, and rebuilt `Common-Template/apk/formly-1.0.0.apk` (51.1 MB).
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [fc20f84] - 2026-12-30 15:21:54 IST
 
 - **Progression**: `924493d` --> `958a4a9` --> `fc20f84`
