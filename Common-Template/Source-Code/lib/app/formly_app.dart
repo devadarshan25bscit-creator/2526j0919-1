@@ -128,7 +128,7 @@ class _FormlyAppState extends State<FormlyApp> {
     );
     _quizController = QuizController(localStore: _localStore);
     _searchController = FormlySearchController(localStore: _localStore);
-    _themeController = ThemeController();
+    _themeController = ThemeController(localStore: _localStore);
 
     _lastCompletedStepsTotal = _countCompletedSteps();
     _lastReadyDocsTotal = _countReadyDocs();
@@ -176,14 +176,29 @@ class _FormlyAppState extends State<FormlyApp> {
       child: ListenableBuilder(
         listenable: _themeController,
         builder: (context, _) {
+          final highContrast = _themeController.highContrast;
+          final userScale = _themeController.textScale.factor;
+
           return MaterialApp(
             title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            darkTheme: AppTheme.dark,
+            theme: highContrast ? AppTheme.lightHighContrast : AppTheme.light,
+            darkTheme: highContrast ? AppTheme.darkHighContrast : AppTheme.dark,
             themeMode: _themeController.themeMode,
             initialRoute: widget.initialRoute,
             onGenerateRoute: AppRouter.onGenerateRoute,
+            builder: (context, child) {
+              final mediaQuery = MediaQuery.of(context);
+              final combinedFactor = (mediaQuery.textScaler.scale(1.0) *
+                      userScale)
+                  .clamp(0.9, 1.55);
+              return MediaQuery(
+                data: mediaQuery.copyWith(
+                  textScaler: TextScaler.linear(combinedFactor),
+                ),
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
           );
         },
       ),

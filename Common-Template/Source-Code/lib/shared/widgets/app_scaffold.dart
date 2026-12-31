@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:formly/core/constants/app_constants.dart';
-import 'package:formly/core/constants/app_spacing.dart';
+import 'package:formly/core/utils/responsive_layout.dart';
 
-/// Responsive scaffold shell that handles safe areas and max readable width.
+/// Responsive scaffold shell handling safe areas, adaptive horizontal padding
+/// across mobile/tablet/desktop widths, and max readable content width.
 class AppScaffold extends StatelessWidget {
   const AppScaffold({
     super.key,
@@ -11,7 +12,7 @@ class AppScaffold extends StatelessWidget {
     this.actions,
     required this.body,
     this.floatingActionButton,
-    this.padding = const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+    this.padding,
   });
 
   final String? title;
@@ -19,10 +20,15 @@ class AppScaffold extends StatelessWidget {
   final List<Widget>? actions;
   final Widget body;
   final Widget? floatingActionButton;
-  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
+    final resolvedPadding = padding ??
+        EdgeInsets.symmetric(
+          horizontal: ResponsiveLayout.horizontalPaddingOf(context),
+        );
+
     return Scaffold(
       appBar: (title != null || titleWidget != null)
           ? AppBar(
@@ -38,7 +44,7 @@ class AppScaffold extends StatelessWidget {
               maxWidth: AppConstants.maxContentWidth,
             ),
             child: Padding(
-              padding: padding,
+              padding: resolvedPadding,
               child: body,
             ),
           ),

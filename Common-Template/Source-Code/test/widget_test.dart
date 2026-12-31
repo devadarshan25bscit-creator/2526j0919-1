@@ -78,7 +78,11 @@ void main() {
       of: find.byType(SegmentedButton<ThemeMode>),
       matching: find.text('Dark'),
     );
-    await tester.ensureVisible(darkThemeButton);
+    await tester.scrollUntilVisible(
+      darkThemeButton,
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(darkThemeButton);
     await tester.pumpAndSettle();

@@ -5,6 +5,7 @@ import 'package:formly/core/constants/app_constants.dart';
 import 'package:formly/core/constants/app_spacing.dart';
 import 'package:formly/core/theme/app_colors.dart';
 import 'package:formly/core/theme/formly_palette.dart';
+import 'package:formly/features/settings/presentation/controllers/theme_controller.dart';
 import 'package:formly/shared/widgets/app_button.dart';
 import 'package:formly/shared/widgets/app_card.dart';
 import 'package:formly/shared/widgets/app_icon_badge.dart';
@@ -98,7 +99,7 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               const AppSectionHeader(
                 title: 'Appearance',
-                subtitle: 'Switch between light, dark, or system theme',
+                subtitle: 'Theme, text size, and high-contrast accessibility',
               ),
               const SizedBox(height: AppSpacing.sm),
               AppCard(
@@ -142,6 +143,58 @@ class SettingsScreen extends StatelessWidget {
                           themeController.setThemeMode(selection.first);
                         },
                       ),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Divider(color: palette.border, height: 1),
+                    const SizedBox(height: AppSpacing.md),
+                    Row(
+                      children: [
+                        const AppIconBadge(
+                          icon: Icons.text_fields_rounded,
+                          size: 38,
+                          iconSize: 18,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Text size', style: textTheme.titleSmall),
+                              Text(
+                                'Scale Formly text comfortably',
+                                style: textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<AppTextScale>(
+                        segments: [
+                          for (final scale in AppTextScale.values)
+                            ButtonSegment(
+                              value: scale,
+                              label: Text(scale.label),
+                            ),
+                        ],
+                        selected: {themeController.textScale},
+                        onSelectionChanged: (selection) {
+                          themeController.setTextScale(selection.first);
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('High contrast'),
+                      subtitle: const Text(
+                        'Stronger borders, focus rings & text contrast',
+                      ),
+                      value: themeController.highContrast,
+                      onChanged: themeController.setHighContrast,
                     ),
                   ],
                 ),
