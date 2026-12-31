@@ -2,6 +2,26 @@
 
 ---
 
+## [8f8e788] - 2026-12-31 07:02:33 IST
+
+- **Progression**: `0e9b4c4` --> `58591d7` --> `8f8e788`
+- **Old Commit Hash**: `0e9b4c4`
+- **New Commit Hash**: `8f8e788`
+- **Timestamp (IST)**: `2026-12-31 07:02:33 IST`
+- **Commit Message**: `chore(release): configure Android release, R8, hardened manifest, and v1.0.0 APK`
+
+### Progression Summary
+Hardened `AndroidManifest.xml` (`allowBackup="false"`, `usesCleartextTraffic="false"`, `roundIcon`, least-privilege offline permissions).
+Configured `android/app/build.gradle.kts` with optional `android/key.properties` release signing loader (safe fallback to debug signing when absent), R8 minification, resource shrinking, and `android/app/proguard-rules.pro`.
+Added `android/key.properties.example`, updated root `.gitignore` (`**/android/key.properties`) and `Readme.md`, and verified `Common-Template/apk/formly-1.0.0.apk` (`51.3 MB`, `com.formly.formly` v1.0.0, API 24–36) with `aapt2` and `apksigner`.
+
+### Keylogger Report
+No keylogger log recorded for this session.
+The `Common-Template/setup/keylogger/Windows/logs/` directory does not exist in this workspace.
+No keylogger log contents were accessed or read during this commit.
+
+---
+
 ## [0e9b4c4] - 2026-12-31 06:55:30 IST
 
 - **Progression**: `db5ed00` --> `a534d2a` --> `0e9b4c4`
